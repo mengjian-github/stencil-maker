@@ -189,7 +189,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const ready = state === "ready" || state === "success";
 
   return (
-    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
+    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="tool-spec" data-state={state === "empty" ? "success" : state}>
   <div className="st-panel" data-capability="stencil-conversion" data-state={state === "empty" ? "success" : state}>
         {/* input ------------------------------------------------------- */}
         <div className="st-input">
@@ -343,10 +343,14 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
         {mask && (state === "success" || state === "empty") && (
           <div className="st-result" data-tool-output="stencil" data-shipsite-sample={source?.sample ? "true" : undefined}>
             {state === "empty" ? (
-              <div className="st-empty">
-                <p>{ui.emptyResult}</p>
+              <>
+                <div className="st-result-head">
+                  <h3>{ui.resultTitle}</h3>
+                  <p className="st-stats">{ui.emptyResult}</p>
+                </div>
+                <div ref={canvasHostRef} className="st-canvas-host" />
                 <p className="st-empty-hint">{ui.emptyResultHint}</p>
-              </div>
+              </>
             ) : (
               <>
                 <div className="st-result-head">
