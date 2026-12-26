@@ -49,6 +49,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const [moreOpen, setMoreOpen] = useState(false);
   const [pdfW, setPdfW] = useState(20);
   const [pdfH, setPdfH] = useState(14);
+  const [bridgeWidth, setBridgeWidth] = useState(2);
+  const [lineWidth, setLineWidth] = useState(4);
   const [dragOver, setDragOver] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -73,7 +75,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
       loadImage(url)
         .then((img) => {
           setErrorKey(null);
-          setSource({ name: file.name, url, img, sample });
+          const loaded: Source = { name: file.name, url, img, sample };
+          setSource(loaded);
           setState("ready");
           setMask(null);
           setBridges([]);
@@ -81,6 +84,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
           const h = img.naturalHeight || 1;
           setPdfW(Math.round((w / h) * 14 * 10) / 10);
           setPdfH(14);
+          // A sample shows its result straight away: load it, then run.
+          if (sample) runRef.current(loaded);
         })
         .catch(() => {
           setErrorKey("errorDecode");
@@ -90,8 +95,9 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
     [],
   );
 
-  const run = useCallback(async () => {
-    if (!source) {
+  const run = useCallback(async (srcArg?: Source) => {
+    const current = srcArg ?? source;
+    if (!current) {
       fileInputRef.current?.focus();
       return;
     }
@@ -107,7 +113,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
         // eslint-disable-next-line no-await-in-loop
         await wait();
         if (key === "stageThreshold") {
-          const m = convert(source.img, params);
+          const m = convert(current.img, params);
           localMask = m;
           setMask(m);
           const black = m.data.reduce((n, v) => n + v, 0);
@@ -133,6 +139,9 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
       setStageKey(null);
     }
   }, [source, params]);
+
+  const runRef = useRef(run);
+  runRef.current = run;
 
   // Draw the preview whenever the mask, bridges or params change after a run.
   useEffect(() => {
@@ -180,8 +189,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const ready = state === "ready" || state === "success";
 
   return (
-    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state}>
-  <div className="st-panel" data-capability="stencil-conversion" data-state={state}>
+    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
+  <div className="st-panel" data-capability="stencil-conversion" data-state={state === "empty" ? "success" : state}>
         {/* input ------------------------------------------------------- */}
         <div className="st-input">
           <div
@@ -216,6 +225,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
               <input
                 ref={fileInputRef}
                 type="file"
+                data-tool-input="image"
                 accept="image/png,image/jpeg,image/webp"
                 className="st-file-input"
                 onChange={(e) => pick(e.target.files?.[0] ?? null)}
@@ -246,27 +256,65 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
           </div>
 
           <div className="st-slider-row">
+            <label htmlFor={`${id}-line-width`}>{ui.lineWidth}</label>
+            <input
+              id={`${id}-line-width`}
+              className="st-number"
+              type="number"
+              data-tool-input="line-width"
+              min={1}
+              max={20}
+              value={lineWidth}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setLineWidth(Number.isFinite(v) ? v : 4);
+                setParams((p) => (p.mode === "lineArt" ? p : { ...p, mode: "lineArt" }));
+              }}
+            />
+            <span className="st-unit">pt</span>
+          </div>
+
+          <div className="st-slider-row">
             <label htmlFor={`${id}-threshold`}>{ui.threshold}</label>
             <input
               id={`${id}-threshold`}
               className="st-slider"
               type="range"
               data-tool-input="threshold"
-              min={5}
-              max={95}
+              min={0}
+              max={100}
               value={params.threshold}
               onChange={(e) => setParams((p) => ({ ...p, threshold: Number(e.target.value) }))}
             />
             <output htmlFor={`${id}-threshold`}>{params.threshold}%</output>
           </div>
 
+          <div className="st-slider-row">
+            <label htmlFor={`${id}-bridges`}>{ui.bridgeWidth}</label>
+            <input
+              id={`${id}-bridges`}
+              className="st-number"
+              type="number"
+              data-tool-input="bridges"
+              min={1}
+              max={10}
+              value={bridgeWidth}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setBridgeWidth(Number.isFinite(v) ? v : 2);
+              }}
+            />
+            <span className="st-unit">pt</span>
+          </div>
+
           <div className="st-actions">
             <button
               type="button"
               className="st-primary"
+              data-jtbd-action="run"
               aria-disabled={notReady || state === "working"}
               aria-busy={state === "working"}
-              onClick={run}
+              onClick={() => run()}
             >
               {state === "working" ? ui.working : notReady ? ui.notReady : ui.ready}
             </button>
@@ -303,6 +351,11 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
               <>
                 <div className="st-result-head">
                   <h3>{ui.resultTitle}</h3>
+                  <p className="st-mode-line">
+                    {params.mode === "lineArt"
+                      ? formatMessage(ui.lineArtStats, { n: lineWidth })
+                      : formatMessage(ui.solidStats, { n: bridgeWidth })}
+                  </p>
                   <p className="st-stats">
                     {formatMessage(ui.cutStats, cutPixels)} · {islands === 0 ? ui.islandsNone : formatMessage(ui.islandsCount, { count: islands })}
                   </p>
@@ -332,7 +385,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                     <input id={`${id}-w`} type="number" min={1} max={200} step={0.5} value={pdfW} onChange={(e) => setPdfW(Number(e.target.value) || 1)} />
                     <label htmlFor={`${id}-h`}>{ui.heightCm}</label>
                     <input id={`${id}-h`} type="number" min={1} max={200} step={0.5} value={pdfH} onChange={(e) => setPdfH(Number(e.target.value) || 1)} />
-                    <span className="st-size-note">{ui.cutSizeNote}</span>
+                    <span className="st-size-note">{ui.cutSizeNote} · {ui.paperNote}</span>
                   </div>
                   <div className="st-export-buttons">
                     <button type="button" className="st-secondary" onClick={exportPng}>{ui.exportPng}</button>

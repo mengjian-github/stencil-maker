@@ -48,6 +48,13 @@ export function Steps({ steps }: { steps: PageSection["steps"] }) {
         <li key={step.title ?? i}>
           <h3>{step.title}</h3>
           <p>{inlineBody(step.body)}</p>
+          {step.image ? (
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={step.image.src} alt={step.image.alt} loading="lazy" />
+              {step.image.credit ? <figcaption>{step.image.credit}</figcaption> : null}
+            </figure>
+          ) : null}
         </li>
       ))}
     </ol>

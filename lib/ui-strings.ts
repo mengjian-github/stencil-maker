@@ -31,6 +31,8 @@ const primary = {
   modeSolid: "Solid",
   modeLineArt: "Line art",
   threshold: "Threshold",
+  lineWidth: "Line width (line art)",
+  bridgeWidth: "Bridge width",
   denoise: "Denoise",
   smoothing: "Smoothing",
   detail: "Detail",
@@ -59,9 +61,9 @@ const primary = {
   stageExport: "Writing the file",
 
   // ---- tool: result ----------------------------------------------------
-  resultTitle: "Your stencil",
+  resultTitle: "Stencil preview",
   islandsCount: "{count} islands need bridges to stay attached",
-  islandsNone: "Everything in this stencil is attached — safe to cut",
+  islandsNone: "Everything attached — 0 bridges needed, safe to cut",
   exportPng: "Download PNG",
   exportSvg: "Download SVG",
   exportPdf: "Download PDF (actual size)",
@@ -73,8 +75,11 @@ const primary = {
   startOver: "Start over",
 
   // ---- tool: states ----------------------------------------------------
-  emptyResult: "Nothing to cut at this threshold — lower it until the outline appears.",
-  emptyResultHint: "Dark pictures cut with a high threshold; light pictures need a lower one.",
+  emptyResult: "The picture cuts empty at this threshold — lower it until the outline appears.",
+  emptyResultHint: "Dark pictures cut with a high threshold; light ones need a lower setting. Still empty? The picture may be blank — PNG, JPEG and WebP are the accepted formats.",
+  lineArtStats: "Line art mode — printable line art, {n}pt lines",
+  solidStats: "Solid cutout mode — one dark shape, {n}pt bridge bars",
+  paperNote: "PDF exports at actual size for A4 and Letter paper.",
   errorType: "Use a PNG, JPEG or WebP file.",
   errorSize: "This file is over {limit}. Trim it or pick a smaller one.",
   errorDecode: "This image could not be read. Try re-saving it as a PNG or JPEG.",
