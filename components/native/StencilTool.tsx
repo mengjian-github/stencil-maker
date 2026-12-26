@@ -180,7 +180,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const ready = state === "ready" || state === "success";
 
   return (
-    <section id={id} className="st-tool" data-capability="stencil-conversion" data-operation="file-transform" data-state={state === "ready" ? "idle" : state}>
+    <section id={id} className="st-tool" data-capability="stencil-conversion" data-operation="file-transform" data-state={state}>
       <div className="st-panel">
         {/* input ------------------------------------------------------- */}
         <div className="st-input">
@@ -245,10 +245,11 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             </button>
           </div>
 
-          <div className="st-slider">
+          <div className="st-slider-row">
             <label htmlFor={`${id}-threshold`}>{ui.threshold}</label>
             <input
               id={`${id}-threshold`}
+              className="st-slider"
               type="range"
               min={5}
               max={95}
