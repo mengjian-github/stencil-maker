@@ -1007,6 +1007,118 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
 .st-quiet:active { background: #d3ded8; }
 .st-quiet:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+.st-tool { display: grid; }
+.st-panel {
+  display: grid;
+  gap: 22px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+.st-input { display: grid; gap: 16px; }
+.st-drop {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-height: 140px;
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--surface-alt);
+  border: 2px dashed var(--line-dark);
+  border-radius: var(--radius-small);
+}
+.st-drop.is-over { background: var(--accent-soft); border-color: var(--accent-line); }
+.st-drop.has-file { border-style: solid; }
+.st-drop-label { margin: 0; font-weight: 700; color: var(--text); }
+.st-drop-hint { margin: 0; font-size: 14px; color: var(--text-muted); }
+.st-file { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.st-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line-dark); }
+.st-filename { font-weight: 700; overflow-wrap: anywhere; }
+.st-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.st-choose {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  background: var(--secondary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.st-choose:hover { background: #234940; }
+.st-choose:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.st-modes { display: flex; flex-wrap: wrap; gap: 10px; }
+.st-number {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line-dark);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  min-height: 46px;
+  width: 5.5ch;
+}
+.st-number:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--text); }
+.st-unit { font-size: 14px; color: var(--text-muted); }
+.st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.st-progress { display: grid; gap: 8px; }
+.st-stage { font-weight: 700; color: var(--text); }
+.st-bar {
+  height: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.st-bar-fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width 220ms ease-out; }
+.st-error { margin: 0; font-weight: 700; color: var(--bad); }
+.st-result-head h3 { margin: 0 0 6px; }
+.st-mode-line, .st-stats, .st-empty-hint, .st-bridges-hint, .st-size-note { margin: 0; font-size: 14px; color: var(--text-muted); }
+.st-mode-line { font-size: 15px; color: var(--text); }
+.st-canvas-host {
+  background: #fff;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+.st-canvas-host canvas { display: block; max-width: 100%; height: auto; }
+.st-bridges { display: grid; gap: 8px; }
+.st-bridge-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.st-exports { display: grid; gap: 12px; }
+.st-sizes { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 15px; }
+.st-sizes input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line-dark);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 6ch;
+}
+.st-sizes input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.st-export-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.st-again { display: flex; }
+.st-sample-note { margin: 10px 0 0; font-size: 14px; color: var(--text-muted); }
+@media (max-width: 700px) {
+  .st-panel { padding: 16px; gap: 18px; }
+  .st-input { gap: 14px; }
+  .st-actions { gap: 12px; }
+}
+
 .st-hint {
   font-size: 15px;
   line-height: 1.5;
