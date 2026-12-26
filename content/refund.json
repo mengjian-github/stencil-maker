@@ -1,0 +1,50 @@
+{
+  "title": "Refund Policy – Stencil Maker",
+  "description": "When Stencil Maker returns a payment: refunds within 14 days on first monthly bills and unused packs, and how to request one.",
+  "h1": "Refund Policy",
+  "heroText": "If a plan or pack does not do what you needed, ask for a refund through the contact form. Most requests are answered and processed within a few business days.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "when-refunded",
+      "title": "When a payment is refunded",
+      "body": "A first monthly bill on Starter or Studio is refundable within 14 days of the charge. A 40-credit pack is refundable within 14 days if no credits have been used. Yearly plans are refundable within 14 days of the yearly charge. Later renewal charges are refundable within 7 days if the plan has not been used in the new period.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address on the Stripe receipt and the date of the charge, so the right payment can be found and returned to the same card."
+        },
+        {
+          "title": "When refunds are not due",
+          "body": "Used pack credits are not refundable, and a plan used through most of its period is not refunded pro rata — cancel instead, and the plan simply ends at the period you paid for."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel any time from your account settings. Cancelling stops all future charges immediately and keeps the plan working to the end of the period already paid; no refund is needed for the unused remainder. Cancelling does not remove exports you already downloaded."
+    },
+    {
+      "id": "how-paid",
+      "title": "How the money comes back",
+      "body": "Refunds go through Stripe to the original payment method. Card providers usually post them within 5–10 business days. Charges that Stripe flags as disputed are handled through Stripe's dispute process instead. For anything the policy above does not cover, use the [contact form](/contact/) and describe what happened."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}

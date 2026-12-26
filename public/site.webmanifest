@@ -1,0 +1,10 @@
+{
+  "name": "Stencil Maker",
+  "short_name": "Stencil Maker",
+  "description": "Free online stencil maker: upload a PNG, JPEG or WebP and get a cut-ready stencil with editable bridges — no sign-up, no upload. Export PNG, SVG and A4/Letter PDF.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e8ece6",
+  "theme_color": "#e8ece6",
+  "icons": []
+}

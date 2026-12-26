@@ -1,0 +1,321 @@
+{
+  "title": "Stencil Maker – Free Image to Stencil Tool (PNG, SVG, PDF)",
+  "description": "Turn a photo, logo or drawing into a cut-ready stencil in your browser. Free, no sign-up, nothing uploaded. Export PNG, clean SVG or actual-size PDF.",
+  "h1": "Stencil Maker",
+  "heroText": "Drop in a PNG, JPEG or WebP — a photo, logo or drawing — and this stencil maker turns it into a cut-ready template. Work in two modes: a solid cutout with bridges that hold the islands inside letters, or printable line-art for tattoo transfer. Export a high-resolution PNG, a clean vector SVG or an actual-size PDF, all without signing up. Nothing is uploaded: the conversion runs entirely in your own browser.",
+  "ctas": [
+    {
+      "label": "Make a stencil now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to turn an image into a stencil",
+      "body": "Four steps, and the first three happen on one screen. Every adjustment updates the preview beside your original, so you can see exactly what you will cut.",
+      "steps": [
+        {
+          "title": "Drop in your image",
+          "body": "Upload a PNG, JPEG or WebP, or start from the built-in example to see how a finished stencil looks before you commit your own picture. Transparent backgrounds are kept, so a logo on a clear background comes through as clear.",
+          "image": {
+            "src": "/images/slots/home-upload.png",
+            "alt": "Stencil maker upload area with a sample image loaded beside its black-and-white result",
+            "credit": "Stencil Maker product illustration",
+            "sourceUrl": "https://stencil-maker.org/"
+          }
+        },
+        {
+          "title": "Set the black and the white",
+          "body": "The threshold control decides which parts of your picture become solid stencil and which become open space. Invert swaps them when you need the pattern cut the other way, while denoise, smoothing and detail remove speckles, soften jagged edges or keep fine lines. Watch the comparison view as you move each control, and undo or reset any time."
+        },
+        {
+          "title": "Mark cut and keep regions",
+          "body": "Black areas are cut away and white areas stay, and the tool shows the two clearly before you export. Where an enclosed piece would otherwise fall out — the middle of an O or an A — add a bridge across it, and that island stays attached to the rest of the sheet."
+        },
+        {
+          "title": "Export and cut",
+          "body": "Download a high-resolution PNG, an SVG export made of clean closed vector paths with no embedded raster, or an actual-size PDF for A4 or Letter paper. The PDF prints at the size you set, shown in cm or inches, with a calibration line to check your printer, margins, and overlap marks that line pages up when a design is tiled across several sheets."
+        }
+      ]
+    },
+    {
+      "id": "stencil-islands",
+      "title": "Islands and bridges, without the scrap",
+      "body": "The most common way a homemade stencil is ruined is a piece that drops out the moment you lift the knife. Stencil islands are the enclosed parts of a letter or pattern — the centre of an O, the hole in an A, the background inside a closed loop.",
+      "items": [
+        {
+          "title": "What falls out",
+          "body": "Cut a letter O as plain rings and the centre disc has nothing holding it to the sheet. It shifts, tears, or ends up on the floor halfway through the job."
+        },
+        {
+          "title": "What a bridge does",
+          "body": "A bridge is a thin bar of stencil material left in place across an island, joining it to the rest. The finished print keeps the shape, and the bridge line reads as part of the design."
+        },
+        {
+          "title": "Edit where it matters",
+          "body": "Bridges are editable: place them where they least show, move them, or remove them. You decide which islands stay and which you would rather cut loose and position by hand."
+        }
+      ]
+    },
+    {
+      "id": "two-modes",
+      "title": "Two jobs, two modes",
+      "body": "One tool covers both of the tasks people bring to a stencil maker, and the modes are set apart so you never mix them up.",
+      "items": [
+        {
+          "title": "Solid cutout mode",
+          "body": "For signs, spray paint work, wall art and crafts: a black-and-white cutout with bridges holding every island. Cut it by hand, feed it to a cutting machine, or use it as a screen-printing mask."
+        },
+        {
+          "title": "Line-art mode for tattoo transfer",
+          "body": "Tattoo stencil maker mode turns a reference image into clean printable line-art, with line width control and a mirror option so the transfer lands the right way round on skin. Print it on transfer paper straight from the PDF export."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people make with it",
+      "body": "Any picture with a clear shape works. These are the jobs this picture stencil maker is used for most.",
+      "items": [
+        {
+          "title": "Letter stencils",
+          "body": "Names, house numbers and shop signs cut from fonts or hand lettering, with the islands in B, O, R and D kept in place by bridges."
+        },
+        {
+          "title": "Spray paint stencils",
+          "body": "Multi-layer-ready single cutouts for walls, skate decks and canvas, sized exactly before you cut so the finished piece lands where you planned."
+        },
+        {
+          "title": "Tattoo transfers",
+          "body": "Line-art with mirrored output and adjustable line width, printed actual size on thermal or transfer paper."
+        },
+        {
+          "title": "Cookie and craft stencils",
+          "body": "Patterns for icing, fabric paint, wood burning and etching, resized to fit a cookie, a tote or a board cover."
+        },
+        {
+          "title": "Photo stencils",
+          "body": "Portraits and pet photos reduced to strong shapes with the denoise and detail controls, then cut as one-piece silhouette stencils."
+        },
+        {
+          "title": "Wall-sized designs",
+          "body": "Large murals printed across several A4 or Letter pages that tile together with overlap marks, so a design bigger than any printer is still cut at full size."
+        }
+      ]
+    },
+    {
+      "id": "know-before-you-start",
+      "title": "Good to know before you start",
+      "body": "This tool is honest about what it does and does not do, because a stencil you already cut is the wrong time to find out.",
+      "items": [
+        {
+          "title": "Pictures with clear edges work best",
+          "body": "High-contrast images — dark shapes on a light ground — convert cleanly. A blurry or busy photo still works, but expect to spend longer on the denoise and threshold controls."
+        },
+        {
+          "title": "It makes files, not cuts",
+          "body": "The result is a file you download: PNG, SVG or PDF. It does not drive a cutting machine or a knife directly."
+        },
+        {
+          "title": "No pattern generation",
+          "body": "It converts the picture you give it. It does not invent new designs, and it adds no text-to-pattern features."
+        },
+        {
+          "title": "Your work stays on your device",
+          "body": "Undo, reset and the before-and-after zoom all run locally. If a result ever looks wrong, tell us through the [contact page](/contact/) form and include the image and the setting you used."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free to use, with a paid step up",
+      "body": "The tool, the adjustments and the exports are free and anonymous — no account, and your files are never uploaded. Paid plans exist for people who need larger exports and a higher monthly allowance; the [pricing page](/pricing/) lists what each plan adds."
+    },
+    {
+      "id": "start-now",
+      "title": "Start with your own picture",
+      "body": "The tool is at the top of this page, ready before you scroll.",
+      "items": [
+        {
+          "title": "Try it on a sample first",
+          "body": "Not sure how your photo will convert? Load the built-in example, watch the controls change the result, then drop in your own file. Nothing to install, nothing to cancel."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a family monogram sign",
+      "body": "Here is a real job from start to file, with the settings that made it cuttable. Follow it with the built-in sample open and you will recognise every control.",
+      "steps": [
+        {
+          "title": "The input",
+          "body": "A scanned family monogram: two initials inside a wreath, drawn with a felt tip on white paper, photographed on a phone at 2,400 pixels wide. The scan is slightly grey and the pen lines are uneven, which is exactly the kind of input that produces a messy first result."
+        },
+        {
+          "title": "The pass through the controls",
+          "body": "Threshold moved to about 55% to push the grey paper to white and keep the ink black. Denoise raised two steps to clear the paper texture. Smoothing one step, to take the wobble out of the cut line without rounding the wreath leaves. Detail left high, because the wreath is the part worth keeping."
+        },
+        {
+          "title": "Bridges on the letters",
+          "body": "The first result dropped both counters — the enclosed centres of the initials. Two bridges added across each counter held them, placed along the letters' lower curves where a cut line is least visible on the finished sign."
+        },
+        {
+          "title": "The checked output",
+          "body": "Exported as an actual-size PDF for a 30 cm sign board, printed on Letter paper, and checked against the calibration line before cutting: the printed 10 cm test line measured 10 cm with a ruler, so the scale was right. The SVG export went to a cutting machine as a backup copy of the same design."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-format",
+      "title": "Which export fits the job",
+      "body": "The same stencil exports three ways, and the right one depends on what happens after you download it.",
+      "items": [
+        {
+          "title": "Cutting by hand from paper",
+          "body": "Print the PDF. It carries the exact size, the calibration line and the page overlaps, so what you cut is what you designed at the size you chose."
+        },
+        {
+          "title": "Cutting with a machine",
+          "body": "Take the SVG. Cutting software reads its vector paths directly, so the machine follows the true outline at any size instead of tracing a bitmap."
+        },
+        {
+          "title": "Sharing or editing further",
+          "body": "Use the PNG when the stencil goes into a design program, a social post or a print shop that asks for an image file. It is the high-resolution bitmap of the finished sheet."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the result is not right",
+      "body": "Almost every bad-looking first result is one of these five, and each has a control that fixes it.",
+      "items": [
+        {
+          "title": "Everything came out black",
+          "body": "The threshold sits below your image's brightness range, so the whole picture reads as solid. Raise it until the background opens up; invert if the picture should be the dark part."
+        },
+        {
+          "title": "Everything came out empty",
+          "body": "The opposite setting: the threshold sits above the whole image. Lower it step by step and watch the comparison view for the first black shapes to appear."
+        },
+        {
+          "title": "The edges are jagged",
+          "body": "Speckled, stair-stepped edges clear up with smoothing, and leftover single-pixel dots go with denoise. Keep detail high only where fine lines matter."
+        },
+        {
+          "title": "Islands dropped out of the export",
+          "body": "Compare the preview to the download before you cut. If an enclosed piece is missing from the file that was on the screen, add a bridge there and export again — the download should always match the preview."
+        },
+        {
+          "title": "The PDF printed the wrong size",
+          "body": "Check two things: the print dialog must be set to actual size rather than fit-to-page, and the calibration line on the printed sheet must measure true with a ruler. If the line is off, the printer is scaling the page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my photo uploaded to a server?",
+      "answer": "No. The whole conversion runs in your browser on your own device, and your file never leaves it. That is also why there is no account and no waiting queue. Read the [privacy policy](/privacy/) for the full picture of what the site does and does not store."
+    },
+    {
+      "question": "What kind of picture works best?",
+      "answer": "Dark shapes on a light background, with edges you can trace with your eye. Logos and lettering convert almost instantly. Portraits and pet photos convert too, but plan to spend a minute on the threshold, denoise and detail controls to get a cuttable result."
+    },
+    {
+      "question": "Can I use it on a phone or tablet?",
+      "answer": "Yes. The layout adapts down to a 320-pixel screen, the comparison view stays usable, and the main actions are reachable by keyboard on a desktop. Files save straight to your device from the browser, so nothing else is needed on mobile."
+    },
+    {
+      "question": "What do the paid plans add?",
+      "answer": "Bigger export sizes, more exports per month and, on the higher tier, actual-size PDF printing. The free tool already does the full conversion, so a plan only matters when you outgrow the free allowance. Plan details and prices are on the [pricing page](/pricing/), and refund terms are on the [refund page](/refund/)."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. This is a browser tool: open the page, drop in an image and work. There is no app, no extension and no account, and the same address works on your next visit, so it is worth bookmarking for the next project."
+    },
+    {
+      "question": "How many bridges should a letter have?",
+      "answer": "As few as hold it. A wide counter like an O usually needs one; a narrow one like an e can hold with one thin bridge placed off-centre. Two is common on wide serif letters. Cut a test in paper first: a bridge that looks heavy on screen is easy to thin, but one that fails mid-cut wastes the sheet."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stencil Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://stencil-maker.org/",
+        "description": "Free browser tool that turns a photo, logo or drawing into a cut-ready stencil, with bridges for stencil islands, line-art mode for tattoo transfers, and PNG, SVG and actual-size PDF exports.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "category": "free"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter",
+            "price": "8",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "18",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole conversion runs in your browser on your own device, and your file never leaves it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of picture works best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dark shapes on a light background, with edges you can trace with your eye. Logos and lettering convert almost instantly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on a phone or tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The layout adapts down to a 320-pixel screen and files save straight to your device from the browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the paid plans add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bigger export sizes, more exports per month and, on the higher tier, actual-size PDF printing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is a browser tool: open the page, drop in an image and work."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

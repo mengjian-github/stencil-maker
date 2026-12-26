@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T07:30:08.470Z",
+  "assets": {
+    "/images/slots/home-upload.png": {
+      "path": "/images/slots/home-upload.png",
+      "width": 1880,
+      "height": 1055,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A green self-healing cutting mat with a white sheet taped at amber corners and a dashed drop-zone outline drawn on it.",
+      "subjectTags": [
+        "cutting-mat",
+        "white-sheet",
+        "drop-zone",
+        "dashed-outline",
+        "craft-supplies"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-26T07:30:08.470Z",
+      "sourceEtag": "61fcaab550201bc4e29d5b49d8f2c071"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-26T07:30:08.470Z"
+  }
+}

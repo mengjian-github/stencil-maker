@@ -1,0 +1,970 @@
+{
+  "title": "Stencil Maker — Turn Photos into Cut-Ready Stencils",
+  "description": "Free online stencil maker: upload a PNG, JPEG or WebP and get a cut-ready stencil with editable bridges — no sign-up, no upload. Export PNG, SVG and A4/Letter PDF.",
+  "brandName": "Stencil Maker",
+  "domain": "stencil-maker.org",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Stencil Maker – Free Image to Stencil Tool (PNG, SVG, PDF)",
+    "description": "Turn a photo, logo or drawing into a cut-ready stencil in your browser. Free, no sign-up, nothing uploaded. Export PNG, clean SVG or actual-size PDF.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Stencil Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d2b9cdd67561a29046dbba27a85fa496a5469f772bcd33d0e8faada234d170db",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:fae3eccca57d34837c088b734cb517d3c2d8ac530f5497d1f60cb1ed28872ac7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Stencil Maker",
+    "description": "Write to Stencil Maker about a result that looks wrong, a missing feature, a billing question or a privacy request. The message form reaches the owner directly.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "934bcfb3ab4a8b8c1f42d2b9d26fae2dcc755b38f78888ef22babbb5eb41e404",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b0b4d2d02bda44817e889a77dc19d17acda044e2972be49e202d658b0daf49ae",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Stencil Maker",
+    "description": "How Stencil Maker handles data: images are processed in your browser and never uploaded, and the site stores only what the contact form and payments need.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0397595b624b505198b89c0add93d52416d0a45755a4a9c6b2980a57ceebf116",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f69464dc127a7f012d14de77e227601397a734f694e2e4973fa920f6ab89a1ad",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Stencil Maker",
+    "description": "The terms that govern use of Stencil Maker: acceptable use, your rights to the stencils you make, paid plans, and limits of liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5c5a43dc0d0dc94d3fb8f0552092aaa879656ffb966b77e98ac1b18c7a5cd8bd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cbd68435bab80447d1412140744d6a5839bb3cd08d9052256a461d58cac33815",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Stencil Maker Pricing – Free Tool, Starter & Studio Plans",
+    "description": "Use the free stencil maker in your browser, or upgrade to Starter or Studio for higher resolution exports, PDF printing and more monthly stencils.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Stencil Maker Pricing – Free Tool, Starter & Studio Plans",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e81595793f9056037c1f8e943be75091cecc26afd3a0b65aefdb8a687cf571e4",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:ce1fa435d2d5031a6b2be8ab3558e8e7f52ab47ee01fb1852b38e595e33fb814",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Stencil Maker",
+    "description": "The cookies Stencil Maker sets and why: only what sign-in, checkout and keeping the tool working require. No advertising cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Stencil Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ea24e7de0f6f62d51db3d49b64c61b008f9dbe57ca7d5c0f4c0fd3f05a317b9b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:377806d7063a1fe98ccbef615ac5778078f7e8b929f4a12a0ba6204fe506113a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – Stencil Maker",
+    "description": "When Stencil Maker returns a payment: refunds within 14 days on first monthly bills and unused packs, and how to request one.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy – Stencil Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e3e94ccedb4d0bce00602e52105f3314c5ba592ab2390432413980ca71dd6ef4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6f1a5ceb084464c395328ce94e9485f0c6cb8d4e8666191b4d2e1e80f6434848",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e8ece6",
+  "surface": "#ffffff",
+  "text": "#1e2620",
+  "accent": "#e9a100",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.3333,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 74,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#e8ece6",
+    "surface": "#ffffff",
+    "text": "#1e2620",
+    "accent": "#e9a100",
+    "secondary": "#2c4a3b",
+    "gradient": {
+      "angle": 180,
+      "from": "#e8e3ca",
+      "to": "#e8d6a1"
+    },
+    "font": "'Familjen Grotesk', system-ui, sans-serif",
+    "headingFont": "'Familjen Grotesk', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "table": "",
+    "actions": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.05,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0.12,
+    "motion": {
+      "duration": 0.7,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0,0.1,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The O keeps its island.",
+    "lede": "Upload a photo, set the threshold, download a cut-ready stencil — nothing leaves your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "source": "how-it-works",
+            "capability": "stencil-export"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "stencil-islands"
+          },
+          {
+            "type": "cards",
+            "source": "two-modes"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "cards",
+            "source": "know-before-you-start"
+          },
+          {
+            "type": "prose",
+            "source": "free-and-paid"
+          },
+          {
+            "type": "media",
+            "source": "worked-example"
+          },
+          {
+            "type": "table",
+            "source": "choosing-a-format"
+          },
+          {
+            "type": "cards",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "source": "how-it-works",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "source": "how-it-works",
+              "capability": "stencil-export"
+            },
+            {
+              "type": "prose",
+              "source": "how-it-works"
+            },
+            {
+              "type": "steps",
+              "source": "how-it-works"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "stencil-islands",
+                  "span": 6
+                },
+                {
+                  "type": "cards",
+                  "source": "two-modes",
+                  "span": 6
+                }
+              ]
+            },
+            {
+              "type": "cards",
+              "source": "use-cases"
+            },
+            {
+              "type": "cards",
+              "source": "know-before-you-start"
+            },
+            {
+              "type": "prose",
+              "source": "free-and-paid"
+            },
+            {
+              "type": "media",
+              "source": "worked-example"
+            },
+            {
+              "type": "table",
+              "source": "choosing-a-format"
+            },
+            {
+              "type": "cards",
+              "source": "troubleshooting"
+            },
+            {
+              "type": "actions",
+              "source": "start-now"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "what-to-write"
+            },
+            {
+              "type": "cards",
+              "source": "what-to-write"
+            },
+            {
+              "type": "media",
+              "source": "what-we-cannot-help"
+            },
+            {
+              "type": "cards",
+              "source": "what-we-cannot-help"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "cards",
+              "source": "plans"
+            },
+            {
+              "type": "table",
+              "source": "plans"
+            },
+            {
+              "type": "prose",
+              "source": "checkout"
+            },
+            {
+              "type": "faq",
+              "source": "checkout"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "images"
+            },
+            {
+              "type": "prose",
+              "source": "form-and-payments"
+            },
+            {
+              "type": "prose",
+              "source": "server-logs"
+            },
+            {
+              "type": "prose",
+              "source": "changes"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "your-content"
+            },
+            {
+              "type": "prose",
+              "source": "acceptable-use"
+            },
+            {
+              "type": "prose",
+              "source": "paid-plans"
+            },
+            {
+              "type": "prose",
+              "source": "no-warranty"
+            },
+            {
+              "type": "prose",
+              "source": "independence"
+            },
+            {
+              "type": "prose",
+              "source": "contact-legal"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "essential"
+            },
+            {
+              "type": "prose",
+              "source": "no-advertising"
+            },
+            {
+              "type": "prose",
+              "source": "managing-cookies"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "when-refunded"
+            },
+            {
+              "type": "prose",
+              "source": "cancelling"
+            },
+            {
+              "type": "prose",
+              "source": "how-paid"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "stencil-export",
+    "title": "Stencil export",
+    "jtbd": "Turn a PNG, JPEG or WebP into a cut-ready stencil in the browser and export it as PNG, SVG or an actual-size A4/Letter PDF, without the file ever leaving the device.",
+    "inputs": [
+      {
+        "id": "image",
+        "kind": "file",
+        "label": "Image",
+        "required": true
+      },
+      {
+        "id": "threshold",
+        "kind": "number",
+        "label": "Threshold"
+      },
+      {
+        "id": "denoise",
+        "kind": "number",
+        "label": "Denoise"
+      },
+      {
+        "id": "smoothing",
+        "kind": "number",
+        "label": "Smoothing"
+      },
+      {
+        "id": "detail",
+        "kind": "number",
+        "label": "Detail"
+      },
+      {
+        "id": "bridges",
+        "kind": "number",
+        "label": "Bridges"
+      },
+      {
+        "id": "line-width",
+        "kind": "number",
+        "label": "Line width"
+      }
+    ],
+    "output": {
+      "label": "Stencil file"
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "threshold": "42"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "preview"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "sample.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "islands",
+        "given": {
+          "bridges": "2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "bridge"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "letters.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "blank-and-invalid-input",
+        "given": {
+          "threshold": "42"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "empty"
+          },
+          {
+            "kind": "contains",
+            "value": "accepted formats"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "blank.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "mirror-lineart",
+        "given": {
+          "line-width": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "line art"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "logo.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "actual-size-pdf",
+        "given": {
+          "threshold": "42"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "A4"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "poster.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in this browser. Nothing is uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "efb3e55e694567ed5643a61b336873654917d90e55ae66174f9a8df86ab89815",
+  "assetPlan": [
+  {
+    "path": "/images/entities/monthly-stencils.svg",
+    "subject": "Monthly stencils",
+    "purpose": "",
+    "alt": "Monthly stencils",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Monthly stencils",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/export-formats.svg",
+    "subject": "Export formats",
+    "purpose": "",
+    "alt": "Export formats",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Export formats",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/max-long-edge.svg",
+    "subject": "Max long edge",
+    "purpose": "",
+    "alt": "Max long edge",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Max long edge",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pdf-pages.svg",
+    "subject": "PDF pages",
+    "purpose": "",
+    "alt": "PDF pages",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "PDF pages",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root {\n  --background: #E8ECE6;\n  --surface: #FFFFFF;\n  --surface-alt: #F1F4EF;\n  --text: #1E2620;\n  --text-quiet: #5C6B60;\n  --line: #B9C4BB;\n  --line-soft: #DCE3DB;\n  --accent: #E9A100;\n  --accent-ink: #5C3E00;\n  --accent-hover: #D29200;\n  --accent-pressed: #BF8400;\n  --accent-notready: #F3D79A;\n  --accent-notready-ink: #7A5A12;\n  --focus: #2C4A3B;\n  --error: #B42318;\n  --deep: #1E2620;\n  --radius-frame: 14px;\n  --radius-drop: 12px;\n  --radius-control: 9px;\n  --font: 'Familjen Grotesk', system-ui, sans-serif;\n  --font-mono: 'Space Mono', ui-monospace, monospace;\n}\nhtml, body { background: var(--background); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.6; }\nh1, h2, h3 { font-family: var(--font); font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }\np { text-wrap: pretty; }\n:where(a) { color: var(--text); text-underline-offset: 3px; }\n:where(a):hover { color: var(--accent-ink); }\n:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }\n \n.ss-primary { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); border-radius: var(--radius-control); font-weight: 600; min-height: 52px; }\n.ss-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }\n.ss-primary:active { background: var(--accent-pressed); transform: translateY(2px); }\n.ss-primary[aria-disabled=\"true\"] { background: var(--accent-notready); border-color: var(--accent-notready); color: var(--accent-notready-ink); cursor: not-allowed; }\n \n.ss-secondary { background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: var(--radius-control); min-height: 46px; }\n.ss-secondary:hover { background: var(--surface-alt); border-color: var(--text-quiet); }\n \n.ss-field-control input, .ss-field-control select, .ss-drop { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-control); min-height: 48px; color: var(--text); font-family: var(--font); }\n.ss-field-control input:hover, .ss-field-control select:hover { border-color: var(--text-quiet); }\n.ss-field-control input:focus-visible, .ss-field-control select:focus-visible { outline: 3px solid var(--accent); }\n.ss-drop { border-style: dashed; border-radius: var(--radius-drop); background: var(--surface-alt); min-height: 160px; }\n.ss-drop.is-dragover { border-style: solid; border-color: var(--accent); background: #FDF4E0; }\n \ninput[type=\"range\"] { accent-color: var(--accent); height: 20px; }\n.ss-field-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }\n \n.ss-tool { background: var(--surface); border: 2px solid var(--line-soft); border-radius: var(--radius-frame); }\n.ss-tool-more { border-top: 2px solid var(--line-soft); }\n.ss-tool-more summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; }\n \n.ss-status { font-family: var(--font-mono); font-size: 15px; color: var(--text-quiet); }\n.ss-status[data-tone=\"error\"] { color: var(--error); }\n \n.ss-hero { background-color: var(--background); background-image: linear-gradient(to right, rgba(30,38,32,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(30,38,32,0.10) 1px, transparent 1px); background-size: 48px 48px; }\n \n.ss-section--deep { background: var(--deep); color: #FFFFFF; }\n \ntable { border-collapse: collapse; width: 100%; }\nth { text-align: left; border-bottom: 2px solid var(--text); }\ntd { border-bottom: 1px solid var(--line-soft); padding: 12px 10px; }\ntbody tr:nth-child(even) { background: var(--surface-alt); }\ntd, th { font-variant-numeric: tabular-nums; }\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }\n  .ss-primary:active { transform: none; }\n}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "stencil-export"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"],
+  "ogImage": "/images/slots/home-upload.png",
+  "brandLogo": null,
+  "footerGroups": [
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  }
+],
+  "footerNote": "Stencil Maker is an independent site run by its owner, not affiliated with any cutting-machine brand, stencil shop or tattoo supplier named on it. Files are made on your own device — test-cut a small piece before the final job."
+}

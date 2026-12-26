@@ -1,0 +1,21 @@
+{
+  "title": "Cookie Policy — Stencil Maker",
+  "description": "Cookie Policy for Stencil Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Stencil Maker. Practices change only after this page is updated.",
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are added, they will be listed here with their purpose and their retention before they are set, and this page will carry the date the list changed. The tools run in your browser: the picture you load, the preview and the export never leave your device, and no cookie carries any of them. What the site does store is described in the [privacy policy](/privacy/). To ask about a cookie, use the [contact form](/contact/)."
+    }
+  ],
+  "faq": [],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy — Stencil Maker",
+    "url": "https://stencil-maker.org/cookies/",
+    "dateModified": "2026-12-26"
+  }
+}

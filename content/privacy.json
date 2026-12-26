@@ -1,0 +1,56 @@
+{
+  "title": "Privacy Policy – Stencil Maker",
+  "description": "How Stencil Maker handles data: images are processed in your browser and never uploaded, and the site stores only what the contact form and payments need.",
+  "h1": "Privacy Policy",
+  "heroText": "Stencil Maker is built so that your images stay on your device. This page explains the small amount of data the site itself handles.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "images",
+      "title": "Your images",
+      "body": "All processing for the image to stencil tool runs locally in your browser. Uploaded files are never transmitted to a server, never stored, and never used to train anything. When you close the page, your image is gone."
+    },
+    {
+      "id": "form-and-payments",
+      "title": "Contact form and payments",
+      "body": "Messages sent through the contact form are kept only long enough to read and reply to. Paid plans and credit packs are handled by Stripe; Stripe receives the billing details you enter at checkout under its own [privacy policy](https://stripe.com/privacy). The site itself stores only your account email and the plan records needed to keep a subscription working."
+    },
+    {
+      "id": "server-logs",
+      "title": "Server logs and analytics",
+      "body": "The web server keeps standard, short-lived access logs for security and uptime. These logs record pages requested, not who you are. No advertising trackers are used, and details of any cookies that do get set are on the [cookie policy](/cookies/) page."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the way data is handled changes in a material way, this page is updated and the date below changes. Questions go through the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "Last updated",
+          "body": "December 2026."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}

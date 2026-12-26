@@ -1,0 +1,55 @@
+{
+  "title": "Terms of Use – Stencil Maker",
+  "description": "The terms that govern use of Stencil Maker: acceptable use, your rights to the stencils you make, paid plans, and limits of liability.",
+  "h1": "Terms of Use",
+  "heroText": "By using Stencil Maker you agree to the terms on this page. They are written to be short enough to actually read.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-content",
+      "title": "Your images and your stencils",
+      "body": "You keep all rights to the images you convert and the stencils you export. The site claims no licence over them. You are responsible for using only images you have the right to modify, and for respecting trademark and copyright when you cut a spray paint stencil from someone else's artwork or logo."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service to produce material that is unlawful where you live, and do not attempt to disrupt, overload or reverse the site's own infrastructure. Automated abuse of the free tool may be rate-limited."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and credits",
+      "body": "Paid plans and credit packs are billed through Stripe at the prices shown on the pricing page. Subscriptions renew each period until cancelled, and cancelling stops future charges; see the refund policy for when a payment is returned. Usage allowances reset on the schedule stated on the plan card at the time you bought it."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty and limits",
+      "body": "The stencil generator is provided as-is, without a warranty of any particular result. Output should be test-cut before being used on a final surface, especially for tattoo transfers, where a stencil is a guide and not a substitute for professional judgment. To the extent permitted by law, the site is not liable for indirect losses arising from use of the output."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Stencil Maker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other stencil tool, cutting-machine brand or software company named anywhere on this site."
+    },
+    {
+      "id": "contact-legal",
+      "title": "Questions about these terms",
+      "body": "Write through the [contact form](/contact/) and the owner will answer personally. The [privacy policy](/privacy/) explains how data is handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}
