@@ -251,6 +251,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
               id={`${id}-threshold`}
               className="st-slider"
               type="range"
+              data-tool-input="threshold"
               min={5}
               max={95}
               value={params.threshold}
