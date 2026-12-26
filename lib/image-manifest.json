@@ -1,1 +1,38 @@
-{}
+{
+  "/images/slots/home-upload.png": {
+    "width": 1880,
+    "height": 1055,
+    "variants": [
+      {
+        "src": "/images/derived/slots/home-upload.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/home-upload.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/home-upload.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/home-upload.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/home-upload.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/home-upload.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  }
+}

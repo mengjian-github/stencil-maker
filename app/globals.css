@@ -13,7 +13,7 @@
   --text: #1e2620;
   --text-muted: #46584f;
   --accent: #e9a100;
-  --accent-ink: #5c3e00;
+  --accent-ink: #4a3100;
   --accent-hover: #d29200;
   --accent-pressed: #bf8400;
   --accent-notready: #f3d79a;
@@ -107,7 +107,6 @@ a { color: inherit; }
   top: 0;
   z-index: 60;
   background: var(--mat);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 .site-header-inner {
   max-width: 1200px;
@@ -202,20 +201,18 @@ a { color: inherit; }
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
+    gap: 4px;
     margin: 0;
     padding: 8px 16px 18px;
     background: var(--mat);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 14px 24px rgba(0, 0, 0, 0.28);
   }
   .site-nav.is-open { display: flex; }
   .site-nav a {
     padding: 13px 6px;
     font-size: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .site-nav a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, 0.1); }
+  .site-nav a[aria-current="page"] { border-bottom-color: transparent; }
   .site-nav .nav-mobile-cta {
     margin-top: 14px;
     background: var(--accent);
@@ -274,6 +271,7 @@ a { color: inherit; }
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   font-size: 15px;
+  padding: 4px 0;
 }
 .footer-group a:hover { color: #fff; text-decoration: underline; }
 .footer-group a:focus-visible,
@@ -291,7 +289,6 @@ a { color: inherit; }
   gap: 12px 24px;
   align-items: baseline;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 14px;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -299,6 +296,7 @@ a { color: inherit; }
   color: rgba(255, 255, 255, 0.75);
   text-decoration: underline;
   text-underline-offset: 3px;
+  padding: 4px 0;
 }
 .footer-bottom a:hover { color: #fff; }
 @media (max-width: 900px) {
@@ -641,8 +639,10 @@ a { color: inherit; }
 
 /* ── Pricing comparison table ────────────────────────────────────────── */
 .compare-table { margin: 28px 0 0; }
+.compare-table .ss-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .compare-table table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
   font-size: 15px;
   background: var(--surface);
@@ -665,7 +665,6 @@ a { color: inherit; }
   font-weight: 700;
   color: var(--text);
   border-bottom: 2px solid var(--text);
-  white-space: nowrap;
 }
 .compare-table tbody th { font-weight: 600; }
 .compare-table .smallprint {
@@ -958,8 +957,8 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
   color: var(--accent-ink);
   transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
-.st-primary:hover:not([aria-disabled="true"]) { background: #f2b254; border-color: #f2b254; }
-.st-primary:active:not([aria-disabled="true"]) { background: #d18f2a; border-color: #d18f2a; }
+.st-primary:hover:not([aria-disabled="true"]) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.st-primary:active:not([aria-disabled="true"]) { background: #bf8400; border-color: #bf8400; color: #2d1e00; }
 .st-primary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
 .st-primary[aria-disabled="true"] {
   background: var(--surface-alt);
@@ -1142,8 +1141,8 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
   text-decoration: none;
   transition: background-color 140ms ease-out;
 }
-.pm-btn:hover { background: #f2b254; }
-.pm-btn:active { background: #d18f2a; }
+.pm-btn:hover { background: var(--accent-hover); }
+.pm-btn:active { background: #bf8400; color: #2d1e00; }
 .pm-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .pm-terms {
   font-size: 14px;
