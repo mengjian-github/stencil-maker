@@ -180,8 +180,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const ready = state === "ready" || state === "success";
 
   return (
-    <section id={id} className="st-tool" data-capability="stencil-conversion" data-operation="file-transform" data-state={state}>
-      <div className="st-panel">
+    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state}>
+  <div className="st-panel" data-capability="stencil-conversion" data-state={state}>
         {/* input ------------------------------------------------------- */}
         <div className="st-input">
           <div
