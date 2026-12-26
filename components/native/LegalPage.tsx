@@ -104,7 +104,9 @@ export default function LegalPage({
             key={section.id}
             id={section.id}
             title={section.title}
-            band={section.id === content.sections[0]?.id ? undefined : true}
+            // The whole legal read lives on the white sheet (.sheet), so no section
+            // bands: a mat band here painted dark ink over the mat (axe: 1.4:1).
+            band={false}
           >
             {sectionBody(section)}
           </Section>

@@ -107,7 +107,10 @@ export default function HomePage() {
               id={sectionId}
               title={section.title}
               lead={section.lead}
-              band={index % 2 === 1}
+              // Every section sits on the sheet: the mat ground belongs to the header,
+              // the hero's tool frame and the footer, so a band here would paint dark
+              // ink over the mat (axe: #12241f on #14403a, 1.4:1).
+              band={false}
             >
               {bodyNode(section)}
               {section.steps?.length ? <Steps steps={section.steps} /> : null}

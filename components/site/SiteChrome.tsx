@@ -18,14 +18,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { AccountArea } from "@/components/AccountArea";
-import { Brand } from "@/components/Layout";
 import siteConfig from "@/lib/site-config.json";
 
 /** The chrome takes the config and route the page renderer passes. */
 export type ChromeConfig = {
   brandName: string;
+  brandLogo?: string | null;
   domain: string;
   nav: { label: string; href: string }[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
@@ -37,6 +38,7 @@ export type ChromeRoute = string | { path?: string } | undefined;
 export type ChromeProps = {
   config: ChromeConfig;
   route?: ChromeRoute;
+  currentPath?: string;
   lang?: string;
 };
 
@@ -70,9 +72,9 @@ function StencilMark({ className = "" }: { className?: string }) {
   );
 }
 
-function isCurrent(route: ChromeRoute, href: string): boolean {
+function isCurrent(route: ChromeRoute, href: string, currentPath?: string): boolean {
   const clean = href === "/" ? "/" : href.replace(/\/$/, "");
-  const raw = typeof route === "string" ? route : (route?.path ?? "/");
+  const raw = currentPath ?? (typeof route === "string" ? route : (route?.path ?? "/"));
   const here = raw === "/" ? "/" : raw.replace(/\/$/, "");
   return clean === here;
 }
@@ -94,10 +96,12 @@ function usePhoneMenu(open: boolean, setOpen: (next: boolean) => void) {
   }, [open, setOpen]);
 }
 
-export function SiteHeader({ config, route }: ChromeProps) {
+export function SiteHeader({ config, route, currentPath }: ChromeProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuId = useId();
   usePhoneMenu(open, setOpen);
+  const brandLogo = config.brandLogo ?? (siteConfig as { brandLogo?: string }).brandLogo;
 
   return (
     <>
@@ -106,19 +110,21 @@ export function SiteHeader({ config, route }: ChromeProps) {
       </a>
       <header className="site-header" data-chrome="header">
         <div className="site-header-inner">
-          <Brand
-            className="brand"
-            name={config.brandName}
-            logo={siteConfig.brandLogo}
-            href="/"
-          />
+          <a className="brand ss-brand" href="/" aria-label={config.brandName}>
+            {brandLogo ? (
+              <img className="brand-logo" src={brandLogo} alt="" width={32} height={32} />
+            ) : (
+              <StencilMark className="brand-logo" />
+            )}
+            <span className="brand-name ss-brand-name">{config.brandName}</span>
+          </a>
 
           <nav className={`site-nav${open ? " is-open" : ""}`} id={menuId} aria-label="Main">
             {config.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isCurrent(route, item.href) ? "page" : undefined}
+                aria-current={isCurrent(route, item.href, currentPath ?? pathname ?? undefined) ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

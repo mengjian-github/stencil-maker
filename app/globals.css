@@ -65,6 +65,13 @@ h1, h2, h3, h4 {
   letter-spacing: -0.015em;
   color: var(--text);
 }
+/* On the mat ground (header, hero band, footer) the recipe's light ink wins over
+   this dark-ink rule: axe measured #12241f on #14403a at 1.4:1 where a band or the
+   mat sat behind a heading. */
+.mat :where(h1, h2, h3, h4),
+.ss-band :where(h1, h2, h3, h4) {
+  color: var(--text-on-mat);
+}
 p { text-wrap: pretty; }
 
 a { color: inherit; }
