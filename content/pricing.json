@@ -1,0 +1,127 @@
+{
+  "title": "Stencil Maker Pricing – Free Tool, Starter & Studio Plans",
+  "description": "Use the free stencil maker in your browser, or upgrade to Starter or Studio for higher resolution exports, PDF printing and more monthly stencils.",
+  "h1": "Pricing",
+  "heroText": "Plans for makers who need bigger exports and more stencils per month. The free stencil maker keeps working in your browser either way — every editing control, including threshold adjustment, invert and stencil bridges, is free at every level.",
+  "ctas": [
+    {
+      "label": "Make a stencil free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Starter suits occasional craft and spray paint stencil work; Studio suits sign makers and shops printing at full size. A credit pack covers a one-off run of high-resolution files.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Use the stencil generator in your browser with no account: every control, local conversions with no stated cap, watermark-free PNG and SVG downloads."
+        },
+        {
+          "title": "Starter",
+          "body": "$4 for your first month, then $8 a month. 30 stencils a month, PNG and SVG exports up to 8,000 px on the long edge, one-page PDF output."
+        },
+        {
+          "title": "Starter yearly",
+          "body": "$6.67 a month equivalent — save 17%. Billed $80 yearly. Same 30 stencils a month and export limits as monthly Starter."
+        },
+        {
+          "title": "Studio",
+          "body": "$18 a month. 120 stencils a month, PNG, SVG and PDF exports up to 16,000 px, multi-page PDF with print actual size, A4/Letter tiling, margins and overlap marks."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$15 a month equivalent — save 17%. Billed $180 yearly. The same 120 stencils a month and exports as monthly Studio."
+        },
+        {
+          "title": "40-credit pack",
+          "body": "$20 once. 40 stencils with Studio-grade exports — PNG, SVG, PDF up to 16,000 px and multi-page tiling. Credits never expire, no subscription."
+        }
+      ],
+      "table": {
+        "caption": "What separates the plans",
+        "columns": [
+          "Free",
+          "Starter",
+          "Studio",
+          "40-credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly stencils",
+              "No stated cap on local use",
+              "30",
+              "120"
+            ]
+          },
+          {
+            "cells": [
+              "Export formats",
+              "PNG, SVG",
+              "PNG, SVG",
+              "PNG, SVG, PDF"
+            ]
+          },
+          {
+            "cells": [
+              "Max long edge",
+              "Standard",
+              "8,000 px",
+              "16,000 px"
+            ]
+          },
+          {
+            "cells": [
+              "PDF pages",
+              "—",
+              "1",
+              "Not capped"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "Paying",
+      "body": "Checkout runs on Stripe with the major cards. Subscriptions renew automatically and can be cancelled any time from your account; the [refund policy](/refund/) states when a payment is returned. The photo to stencil work you do stays in your browser on every plan, free or paid."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my credits and files if I cancel a subscription?",
+      "answer": "Cancelling stops the next charge and keeps the plan active to the end of the period you have already paid for. Images already exported stay yours. Files are never stored on the site's servers in the first place, so there is nothing to download-and-rescue at cancellation."
+    },
+    {
+      "question": "Does the 40-credit pack expire?",
+      "answer": "No. Pack credits never expire, and they work on any plan level or none. They cover 40 stencil exports with the same PNG, SVG and multi-page PDF output the Studio plan sells."
+    },
+    {
+      "question": "Who gets the $4 first month?",
+      "answer": "New customers only, on monthly Starter. The first month bills at $4, and from the second month the regular $8 a month applies until you cancel."
+    },
+    {
+      "question": "Can I switch between monthly and yearly?",
+      "answer": "Yes. Switching at renewal is the cleanest moment: the new period starts on its normal price. Yearly Starter and Studio cost the same per feature as their monthly versions, simply at about a 17% discount for the year."
+    },
+    {
+      "question": "Is the free tool really free, with no sign-up?",
+      "answer": "Yes. Conversion, editing and PNG and SVG downloads run locally in your browser with no account, and the site never uploads your image. Paid plans exist for bigger exports, PDF printing at actual size and higher monthly counts."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Stencil Maker pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}

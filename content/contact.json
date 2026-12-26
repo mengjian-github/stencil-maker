@@ -1,0 +1,53 @@
+{
+  "title": "Contact Stencil Maker",
+  "description": "Write to Stencil Maker about a result that looks wrong, a missing feature, a billing question or a privacy request. The message form reaches the owner directly.",
+  "h1": "Contact Stencil Maker",
+  "heroText": "Use the message form on this page. Every message goes to the site's own mailbox, and the owner reads and answers them personally.",
+  "ctas": [
+    {
+      "label": "Open the message form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of four kinds. Whichever yours is, tell us which tool page you were on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the image you started from, the settings you used (threshold adjustment, denoise, smoothing values) and the result you expected, so the problem can be reproduced."
+        },
+        {
+          "title": "A missing feature or a bug",
+          "body": "Describe what you tried to do, your browser, and whether you were on the free stencil maker or a paid plan. Screenshots attached through the form help."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address on the Stripe receipt and the date of the charge. Questions about renewals and refunds are answered fastest this way."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say what data you are asking about. Note that images processed with the photo to stencil tool never leave your browser, so there is usually nothing stored to delete."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Stencil Maker turns images into cut-ready stencils; it does not cut material, sell blades or vinyl, or give advice on cutting machines or tattoo application. Questions about another company's product or service belong with that company. For anything else about this stencil generator, the form is the right way in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Stencil Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/slots/home-upload.png",
+    "/images/vision-manifest.json",
+    "/images/entities/monthly-stencils.svg",
+    "/images/entities/export-formats.svg",
+    "/images/entities/max-long-edge.svg",
+    "/images/entities/pdf-pages.svg"
+  ],
+  "missing": []
+}

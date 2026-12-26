@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Policy – Stencil Maker",
+  "description": "The cookies Stencil Maker sets and why: only what sign-in, checkout and keeping the tool working require. No advertising cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "This site sets as few cookies as it can. Here is the complete list of what is used and why.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "A session cookie keeps you signed in on a paid plan, and a short-lived cookie protects the checkout and contact form against abuse. Without these the account and payment features cannot work, so they cannot be switched off while those features are in use."
+    },
+    {
+      "id": "no-advertising",
+      "title": "No advertising or tracking cookies",
+      "body": "No advertising networks, retargeting pixels or cross-site trackers are used anywhere on the site, including on the free stencil maker pages. Stripe may set its own cookies during checkout under its own policies; those sit on the payment page, not this site."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Your browser's settings control or delete cookies at any time. Blocking the essential ones limits sign-in and checkout but not the tool itself, which runs locally. Questions go through the [contact form](/contact/); the [privacy policy](/privacy/) covers the wider picture."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stencil Maker",
+      "url": "https://stencil-maker.org/"
+    }
+  }
+}
