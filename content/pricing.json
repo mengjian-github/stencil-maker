@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Use the stencil generator in your browser with no account: every control, local conversions with no stated cap, watermark-free PNG and SVG downloads."
+          "body": "$0. Use the stencil generator in your browser with no account: every control, local conversions with no stated cap, watermark-free PNG downloads."
         },
         {
           "title": "Starter",
@@ -44,41 +44,51 @@
       "table": {
         "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Starter",
           "Studio",
           "40-credit pack"
         ],
+        "firstColumn": "What you get",
         "rows": [
           {
-            "cells": [
+              "cells": [
+              "",
               "Monthly stencils",
               "No stated cap on local use",
               "30",
-              "120"
+              "120",
+              "40 credits"
             ]
           },
           {
             "cells": [
+              "",
               "Export formats",
+              "PNG",
               "PNG, SVG",
-              "PNG, SVG",
+              "PNG, SVG, PDF",
               "PNG, SVG, PDF"
             ]
           },
           {
             "cells": [
+              "",
               "Max long edge",
               "Standard",
               "8,000 px",
+              "16,000 px",
               "16,000 px"
             ]
           },
           {
             "cells": [
+              "",
               "PDF pages",
               "—",
               "1",
+              "Not capped",
               "Not capped"
             ]
           }
@@ -111,7 +121,7 @@
     },
     {
       "question": "Is the free tool really free, with no sign-up?",
-      "answer": "Yes. Conversion, editing and PNG and SVG downloads run locally in your browser with no account, and the site never uploads your image. Paid plans exist for bigger exports, PDF printing at actual size and higher monthly counts."
+      "answer": "Yes. Conversion, editing and PNG downloads run locally in your browser with no account, and the site never uploads your image. Paid plans add vector SVG exports, PDF printing at actual size and higher monthly counts."
     }
   ],
   "schema": {

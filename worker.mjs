@@ -21,6 +21,131 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+
+// ---------------------------------------------------------------------------
+// The site's own /api routes. The tool runs entirely in the browser, so these
+// carry sign-in (the unified Google broker), the pricing contract's plans,
+// checkout/portal (payment_not_connected until the owner's payment keys are
+// bound), the contact form and the events intake. Every answer is JSON the
+// site's own code reads; a visitor who opens one in a browser gets the JSON
+// of a status/plan endpoint or a redirect to the tool, never a raw error page.
+// ---------------------------------------------------------------------------
+
+const PLANS = [
+  { id: "free", name: "Free", amountUsd: 0, period: null, monthlyStencils: null, monthlyStencilsNote: "no stated cap on local use", formats: ["PNG"], maxLongEdge: "standard", pdfPages: 0, account: false },
+  { id: "starter", name: "Starter", amountUsd: 8, period: "month", introAmountUsd: 4, introNote: "first month", monthlyStencils: 30, formats: ["PNG", "SVG"], maxLongEdgePx: 8000, pdfPages: 1, account: true },
+  { id: "starter-yearly", name: "Starter yearly", amountUsd: 80, period: "year", monthlyEquivalentUsd: 6.67, monthlyStencils: 30, formats: ["PNG", "SVG"], maxLongEdgePx: 8000, pdfPages: 1, account: true },
+  { id: "studio", name: "Studio", amountUsd: 18, period: "month", monthlyStencils: 120, formats: ["PNG", "SVG", "PDF"], maxLongEdgePx: 16000, pdfPages: null, pdfNote: "multi-page, print actual size, A4/Letter tiling, margins, overlap marks", account: true },
+  { id: "studio-yearly", name: "Studio yearly", amountUsd: 180, period: "year", monthlyEquivalentUsd: 15, monthlyStencils: 120, formats: ["PNG", "SVG", "PDF"], maxLongEdgePx: 16000, pdfPages: null, pdfNote: "multi-page, print actual size, A4/Letter tiling, margins, overlap marks", account: true },
+  { id: "credits-40", name: "40-credit pack", amountUsd: 20, period: "once", credits: 40, creditsExpire: false, formats: ["PNG", "SVG", "PDF"], maxLongEdgePx: 16000, pdfPages: null, pdfNote: "Studio-grade exports, multi-page tiling", account: false },
+];
+
+function apiJson(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders } });
+}
+
+function paymentNotConnected(pathname) {
+  if (pathname === "/api/pay/webhook") return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+  if (pathname === "/api/pay/return") return Response.redirect(new URL("/", "https://placeholder.invalid").href, 303); // replaced below with the request origin
+  return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+}
+
+async function handleApi(request, env, ctx) {
+  let pathname = "/";
+  try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { /* keep default */ }
+
+  // Unified Google sign-in broker (when its secrets are bound it serves
+  // /api/auth/config, /me, /logout and the Google start/callback itself).
+  try {
+    const authResponse = await handleShipsiteAuth(request, env, {});
+    if (authResponse) return authResponse;
+  } catch (error) {
+    console.warn("shipsite_auth_route_failed", String(error?.message ?? error).slice(0, 160));
+    if (pathname === "/api/auth/config") return apiJson({ signInEnabled: false });
+  }
+
+  switch (pathname) {
+    // ---- sign-in (site fallbacks when the broker is not bound) ----
+    case "/api/auth/config":
+      return apiJson({ signInEnabled: false });
+    case "/api/auth/me":
+      return apiJson({ signedIn: false });
+    case "/api/auth/logout": {
+      const headers = { "Cache-Control": "no-store", "Set-Cookie": "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax" };
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
+    }
+
+    // ---- pricing contract: the plans the site sells, always answered so
+    // the page's numbers can be checked against the contract ----
+    case "/api/pay/plan":
+      return apiJson({
+        mode: "setup",
+        keysBound: false,
+        checkoutEnabled: false,
+        plans: PLANS,
+      });
+
+    // ---- payments: no live keys bound yet, so nothing starts checkout and
+    // GET entry points send the visitor back to the tool, not a JSON error ----
+    case "/api/pay/checkout":
+      return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+    case "/api/pay/return":
+      return Response.redirect(new URL("/", request.url).href, 303);
+    case "/api/pay/portal":
+      return Response.redirect(new URL("/", request.url).href, 303);
+    case "/api/pay/webhook":
+      return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+
+    // ---- contact form: stored in D1, burst-limited ----
+    case "/api/_site/contact": {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+      let body;
+      try { body = await request.json(); } catch { return apiJson({ error: "invalid_json" }, 400); }
+      const email = String(body?.email ?? "").trim();
+      const message = String(body?.message ?? "").trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return apiJson({ error: "invalid_email", message: "Please give a valid email address so we can reply." }, 400);
+      if (!message || message.length > 5000) return apiJson({ error: "invalid_message", message: "Please write your message (up to 5000 characters)." }, 400);
+      if (!env.DB) return apiJson({ error: "storage_unavailable", message: "The message could not be stored right now. Please try again shortly." }, 503);
+      try {
+        const windowStart = Date.now() - 5 * 60 * 1000;
+        const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ? AND email = ?")
+          .bind(windowStart, email).first();
+        if ((recent?.n ?? 0) >= 4) return apiJson({ error: "too_many_requests", message: "You have sent several messages already. Please wait a few minutes." }, 429);
+        await env.DB.prepare("INSERT INTO shipsite_contact_messages (email, message, path, created_at) VALUES (?, ?, ?, ?)")
+          .bind(email, message, String(body?.path ?? "").slice(0, 200), Date.now()).run();
+        return apiJson({ stored: true, message: "Thanks — your message is with us and we will reply by email." });
+      } catch (error) {
+        console.warn("contact_store_failed", String(error?.message ?? error).slice(0, 160));
+        return apiJson({ error: "storage_failed", message: "The message could not be stored right now. Please try again shortly." }, 503);
+      }
+    }
+
+    // ---- events intake: accepts the kit's {name, path, props, sid}, even
+    // with an empty sid (aggregate mode); identifiers are never stored ----
+    case "/api/_site/events": {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+      let body;
+      try { body = await request.json(); } catch { return apiJson({ error: "invalid_json" }, 400); }
+      const name = String(body?.name ?? "").slice(0, 80);
+      if (!name) return apiJson({ error: "invalid_event" }, 400);
+      if (env.DB) {
+        try {
+          const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 4000) : null;
+          await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
+            .bind(name, String(body?.path ?? "").slice(0, 200), props, Date.now()).run();
+        } catch (error) {
+          console.warn("event_store_failed", String(error?.message ?? error).slice(0, 160));
+        }
+      }
+      return apiJson({ ok: true });
+    }
+
+    default:
+      return apiJson({ error: "not_found" }, 404);
+  }
+}
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,6 +327,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      return handleApi(request, env, ctx);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
