@@ -258,27 +258,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             </button>
           </div>
 
-          <div className="st-modes" role="radiogroup" aria-label={ui.toolTitle}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={params.mode === "solid"}
-              className={`st-chip${params.mode === "solid" ? " is-on" : ""}`}
-              onClick={() => setParams((p) => ({ ...p, mode: "solid" }))}
-            >
-              {ui.modeSolid}
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={params.mode === "lineArt"}
-              className={`st-chip${params.mode === "lineArt" ? " is-on" : ""}`}
-              onClick={() => setParams((p) => ({ ...p, mode: "lineArt" }))}
-            >
-              {ui.modeLineArt}
-            </button>
-          </div>
-
+          {/* Mode chips are an advanced setting: folded behind "More options" so
+              the first screen holds only the input, the start and the threshold. */}
           <div className="st-slider-row">
             <label htmlFor={`${id}-threshold`}>{ui.threshold}</label>
             <input
@@ -296,7 +277,28 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
 
           {moreOpen && (
             <div id={`${id}-more`} className="st-more-body">
-                <div className="st-slider-row">
+              <div className="st-modes" role="radiogroup" aria-label={ui.toolTitle}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={params.mode === "solid"}
+                  className={`st-chip${params.mode === "solid" ? " is-on" : ""}`}
+                  onClick={() => setParams((p) => ({ ...p, mode: "solid" }))}
+                >
+                  {ui.modeSolid}
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={params.mode === "lineArt"}
+                  className={`st-chip${params.mode === "lineArt" ? " is-on" : ""}`}
+                  onClick={() => setParams((p) => ({ ...p, mode: "lineArt" }))}
+                >
+                  {ui.modeLineArt}
+                </button>
+              </div>
+
+              <div className="st-slider-row">
                   <label htmlFor={`${id}-line-width`}>{ui.lineWidth}</label>
                   <input
                     id={`${id}-line-width`}
