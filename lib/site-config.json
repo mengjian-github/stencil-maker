@@ -978,6 +978,8 @@
     }
   ],
   "footerNote": "Stencil Maker is an independent site run by its owner, not affiliated with any cutting-machine brand, stencil shop or tattoo supplier named on it. Files are made on your own device — test-cut a small piece before the final job.",
+  "contactEmail": "hello@stencil-maker.org",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LBH91F0Y4C",
     "clarity": "zy324w5wor",
