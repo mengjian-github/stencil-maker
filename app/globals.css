@@ -980,11 +980,26 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
 .st-primary:hover:not([aria-disabled="true"]) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .st-primary:active:not([aria-disabled="true"]) { background: #bf8400; border-color: #bf8400; color: #2d1e00; }
 .st-primary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+/* While disabled the start action steps back so the available step
+   (choosing a file) carries the emphasis; after a selection it returns
+   to the filled primary style above. */
 .st-primary[aria-disabled="true"] {
-  background: var(--accent-notready);
-  border-color: var(--accent-notready);
-  color: var(--accent-notready-ink);
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--surface);
+  border-color: var(--line-dark);
+  color: var(--text-muted);
   cursor: not-allowed;
+}
+
+/* No file yet: the choose-file step is the largest, strongest control. */
+.st-tool[data-state="idle"] .st-choose-btn,
+.st-tool[data-state="error"] .st-choose-btn {
+  min-height: 56px;
+  padding: 14px 30px;
+  font-size: 17px;
 }
 .st-primary.is-working { background: var(--secondary); border-color: var(--secondary); color: #fff; }
 
