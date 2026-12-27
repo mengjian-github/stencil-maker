@@ -424,7 +424,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
-        <style data-shipsite-sheet="fonts" dangerouslySetInnerHTML={{ __html: LOCAL_FONT_FACE_CSS }} />
+        <style data-shipsite-sheet="fonts">{LOCAL_FONT_FACE_CSS}</style>
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
