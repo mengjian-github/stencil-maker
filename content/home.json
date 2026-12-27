@@ -37,7 +37,7 @@
         },
         {
           "title": "Mark cut and keep regions",
-          "body": "Black is cut away, white stays. Where an enclosed piece — the middle of an O or an A — would fall out, add a bridge across it and it stays attached to the sheet."
+          "body": "Black is cut away, white stays. Where an enclosed piece — the middle of an O or an A — would fall out, add a bridge across it and it stays attached to the sheet. For bridge widths, placement rules and a worked example, see the [stencil bridges guide](/stencil-bridges/)."
         },
         {
           "title": "Export and cut",

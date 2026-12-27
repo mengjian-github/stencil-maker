@@ -209,12 +209,27 @@
       "copyContractRef": "copy:6f1a5ceb084464c395328ce94e9485f0c6cb8d4e8666191b4d2e1e80f6434848",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/stencil-bridges/",
+      "contentKey": "stencil-bridges",
+      "role": "guide",
+      "title": "Stencil Bridges: Width, Placement and How to Add Them",
+      "description": "Stencil bridges explained: why islands fall out, how wide they should be and where to place them — with a worked example that exports SVG and actual-size PDF.",
+      "index": true,
+      "navLabel": "Stencil bridges",
+      "lastModified": "2026-12-27",
+      "canonical": "/stencil-bridges/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Stencil bridges",
+      "href": "/stencil-bridges/"
     },
     {
       "label": "Contact",
@@ -949,6 +964,15 @@
   "ogImage": "/images/slots/home-upload.png",
   "brandLogo": null,
   "footerGroups": [
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Stencil bridges",
+          "href": "/stencil-bridges/"
+        }
+      ]
+    },
     {
       "title": "Legal",
       "links": [
