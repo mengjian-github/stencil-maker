@@ -79,28 +79,51 @@ function isCurrent(route: ChromeRoute, href: string, currentPath?: string): bool
   return clean === here;
 }
 
-/* The phone menu closes on Escape, on a route change and on the first scroll. */
-function usePhoneMenu(open: boolean, setOpen: (next: boolean) => void) {
+/* The collapsed links precede the trigger in the document. Move focus
+   into the list on open, then back to the trigger on Escape. */
+function usePhoneMenu(open: boolean, setOpen: (next: boolean) => void, menuId: string, pathname: string | null) {
+  useEffect(() => setOpen(false), [pathname, setOpen]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const nav = document.getElementById(menuId);
+    const button = nav?.closest("header")?.querySelector<HTMLButtonElement>(".nav-toggle");
+    if (!nav || !button) return;
+    const desktop = window.matchMedia("(width > 900px)");
+    if (desktop.matches) { setOpen(false); return; }
+    const onSize = () => {
+      if (!desktop.matches) return;
+      if (document.activeElement === button) nav.querySelector("a")?.focus({ preventScroll: true });
+      setOpen(false);
     };
-    const onScroll = () => setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setOpen(false);
+      button.focus({ preventScroll: true });
+    };
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !nav.contains(event.target) && !button.contains(event.target)) setOpen(false);
+    };
+    nav.querySelector("a")?.focus({ preventScroll: true });
     document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    desktop.addEventListener("change", onSize);
     return () => {
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+      desktop.removeEventListener("change", onSize);
     };
-  }, [open, setOpen]);
+  }, [open, setOpen, menuId]);
 }
+
+
 
 export function SiteHeader({ config, route, currentPath }: ChromeProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuId = useId();
-  usePhoneMenu(open, setOpen);
+  usePhoneMenu(open, setOpen, menuId, pathname);
   const brandLogo = config.brandLogo ?? (siteConfig as unknown as { brandLogo?: string | null }).brandLogo;
 
   return (
@@ -150,7 +173,7 @@ export function SiteHeader({ config, route, currentPath }: ChromeProps) {
               </span>
               <span className="sr-only">{open ? "Close menu" : "Menu"}</span>
             </button>
-            <AccountArea />
+            <div className="desktop-account"><AccountArea /></div>
           </div>
         </div>
       </header>
