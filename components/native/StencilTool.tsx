@@ -230,7 +230,16 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                 className="st-file-input"
                 onChange={(e) => pick(e.target.files?.[0] ?? null)}
               />
-              {source ? ui.changeFile : ui.chooseFile}
+              <button
+                type="button"
+                className="st-choose-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }}
+              >
+                {source ? ui.changeFile : ui.chooseFile}
+              </button>
             </label>
           </div>
 

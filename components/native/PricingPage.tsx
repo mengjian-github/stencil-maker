@@ -93,7 +93,7 @@ export default function PricingPage() {
                       <thead>
                         <tr>
                           <th scope="col">{plans.table.firstColumn ?? ""}</th>
-                          {(plans.table.columns ?? []).slice(1).map((column) => (
+                          {(plans.table.columns ?? []).map((column) => (
                             <th key={column} scope="col">
                               {column}
                             </th>
@@ -103,7 +103,7 @@ export default function PricingPage() {
                       <tbody>
                         {plans.table.rows?.map((row, rowIndex) => (
                           <tr key={rowIndex}>
-                            {row.cells.slice(1).map((cell, cellIndex) =>
+                            {row.cells.map((cell, cellIndex) =>
                               cellIndex === 0 ? (
                                 <th key={cellIndex} scope="row">
                                   {cell}

@@ -8,6 +8,11 @@
       "id": "cookies",
       "title": "Cookies",
       "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are added, they will be listed here with their purpose and their retention before they are set, and this page will carry the date the list changed. The tools run in your browser: the picture you load, the preview and the export never leave your device, and no cookie carries any of them. What the site does store is described in the [privacy policy](/privacy/). To ask about a cookie, use the [contact form](/contact/)."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "Stencil Maker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other stencil tool, cutting-machine brand or software company named anywhere on this site."
     }
   ],
   "faq": [],

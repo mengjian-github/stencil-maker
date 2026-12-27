@@ -55,7 +55,8 @@
               "Monthly stencils",
               "No stated cap on local use",
               "30",
-              "120"
+              "120",
+              "40 credits"
             ]
           },
           {
@@ -63,6 +64,7 @@
               "Export formats",
               "PNG, SVG",
               "PNG, SVG",
+              "PNG, SVG, PDF",
               "PNG, SVG, PDF"
             ]
           },
@@ -71,6 +73,7 @@
               "Max long edge",
               "Standard",
               "8,000 px",
+              "16,000 px",
               "16,000 px"
             ]
           },
@@ -79,11 +82,11 @@
               "PDF pages",
               "—",
               "1",
+              "Not capped",
               "Not capped"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
