@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { PageContent, PageSection } from "@/lib/content";
+import { imageDerivatives } from "@/lib/images";
 
 export type PageCta = {
   label: string;
@@ -28,6 +29,37 @@ export function inlineBody(text: string): ReactNode {
   });
 }
 
+/** A step's picture: prebuilt AVIF/WebP variants when the manifest has them, the
+ * original PNG as fallback. The first (hero-slot) image is eager and high
+ * priority so the largest paint is never a lazy-loaded one. */
+export function StepImage({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
+  const derived = imageDerivatives(src);
+  if (!derived) {
+    return <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} />;
+  }
+  return (
+    <picture>
+      {derived.sources.map((source) => (
+        <source
+          key={source.type}
+          type={source.type}
+          srcSet={source.srcSet}
+          sizes="(min-width: 720px) 46vw, 100vw"
+        />
+      ))}
+      <img
+        src={src}
+        alt={alt}
+        width={derived.width}
+        height={derived.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding={priority ? "sync" : "async"}
+      />
+    </picture>
+  );
+}
+
 export function Section({ section, children }: { section: PageSection; children?: ReactNode }) {
   return (
     <section className="ss-section" aria-labelledby={`sec-${section.id}`}>
@@ -50,8 +82,7 @@ export function Steps({ steps }: { steps: PageSection["steps"] }) {
           <p>{inlineBody(step.body)}</p>
           {step.image ? (
             <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={step.image.src} alt={step.image.alt} loading="lazy" />
+              <StepImage src={step.image.src} alt={step.image.alt} priority={i === 0} />
               {step.image.credit ? <figcaption>{step.image.credit}</figcaption> : null}
             </figure>
           ) : null}
