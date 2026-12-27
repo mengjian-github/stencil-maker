@@ -209,12 +209,27 @@
       "copyContractRef": "copy:6f1a5ceb084464c395328ce94e9485f0c6cb8d4e8666191b4d2e1e80f6434848",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/how-to-make-a-stencil/",
+      "contentKey": "how-to-make-a-stencil",
+      "role": "guide",
+      "title": "How to Make a Stencil: Step-by-Step (Free Online Tool)",
+      "description": "Learn how to make a stencil with a free online stencil maker: pick a high-contrast image, set the threshold, add bridges, export PNG, SVG or actual-size PDF.",
+      "index": true,
+      "navLabel": "How to Make a Stencil",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-make-a-stencil/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "How to Make a Stencil",
+      "href": "/how-to-make-a-stencil/"
     },
     {
       "label": "Contact",
