@@ -22,6 +22,7 @@
 const cspManifestCache = new WeakMap();
 
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // ---------------------------------------------------------------------------
 // The site's own /api routes. The tool runs entirely in the browser, so these
@@ -45,36 +46,302 @@ function apiJson(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders } });
 }
 
-function paymentNotConnected(pathname) {
-  if (pathname === "/api/pay/webhook") return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
-  if (pathname === "/api/pay/return") return Response.redirect(new URL("/", "https://placeholder.invalid").href, 303); // replaced below with the request origin
+function paymentNotConnected() {
   return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+}
+
+function cookieValue(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    if (part.slice(0, eq).trim() === name) {
+      const value = part.slice(eq + 1).trim();
+      try { return decodeURIComponent(value); } catch { return value; }
+    }
+  }
+  return null;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function wantsJsonRequest(request) {
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  if (mode === "navigate" || mode === "nested-navigate") return false;
+  return request.headers.get("x-requested-with") === "fetch" ||
+    mode === "cors" ||
+    (request.headers.get("accept") || "").includes("application/json");
+}
+
+function sessionExpired(expiresAt) {
+  if (expiresAt == null || expiresAt === "") return true;
+  const n = Number(expiresAt);
+  if (Number.isFinite(n) && n > 0 && /^\d+(\.\d+)?$/.test(String(expiresAt).trim())) {
+    const ms = n < 1e11 ? n * 1000 : n;
+    return ms <= Date.now();
+  }
+  const ms = Date.parse(String(expiresAt));
+  return !Number.isFinite(ms) || ms <= Date.now();
+}
+
+// Standard sessions written by lib/shipsite-auth.mjs into shipsite_sessions.
+async function handleSiteSessionMe(request, env) {
+  const token = cookieValue(request, "shipsite_session");
+  if (!token || !env.DB) return apiJson({ signedIn: false }, 401);
+  const tokenHash = await sha256Hex(token);
+  let row = null;
+  try {
+    row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE token_hash=? LIMIT 1").bind(tokenHash).first();
+  } catch {
+    try { row = await env.DB.prepare("SELECT * FROM auth_sessions WHERE token_hash=? LIMIT 1").bind(tokenHash).first(); } catch { row = null; }
+  }
+  if (!row || sessionExpired(row.expires_at)) return apiJson({ signedIn: false }, 401);
+
+  let plan = "free";
+  let subscription = false;
+  const refs = [row.id, row.user_sub, row.user_email].filter((v) => typeof v === "string" && v);
+  if (env.DB && refs.length) {
+    try {
+      const placeholders = refs.map(() => "?").join(",");
+      const ent = await env.DB.prepare(`SELECT tier FROM shipsite_plans WHERE client_ref IN (${placeholders}) AND status='active' ORDER BY current_period_end DESC LIMIT 1`)
+        .bind(...refs).first();
+      if (ent?.tier && ent.tier !== "free") { plan = String(ent.tier); subscription = true; }
+    } catch { /* plans table absent: free plan */ }
+  }
+  let name = row.name ?? null;
+  let picture = row.picture ?? null;
+  if ((name === null || picture === null) && row.user_sub) {
+    for (const table of ["shipsite_bridge_identities", "shipsite_identities", "shipsite_auth_identities"]) {
+      try {
+        const prof = table === "shipsite_auth_identities"
+          ? await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE user_id=? LIMIT 1").bind(row.user_sub).first()
+          : await env.DB.prepare(`SELECT name, picture FROM ${table} WHERE user_sub=? LIMIT 1`).bind(row.user_sub).first();
+        if (prof) { name = name ?? prof.name ?? null; picture = picture ?? prof.picture ?? null; break; }
+      } catch { /* identity table optional */ }
+    }
+  }
+  return apiJson({
+    signedIn: true,
+    user: { email: row.user_email ?? null, name, picture },
+    plan,
+    subscription,
+  });
+}
+
+async function handleSiteSessionLogout(request, env) {
+  const token = cookieValue(request, "shipsite_session");
+  if (token && env.DB) {
+    const tokenHash = await sha256Hex(token);
+    try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash=?").bind(tokenHash).run(); } catch { /* already gone */ }
+    try { await env.DB.prepare("DELETE FROM auth_sessions WHERE token_hash=?").bind(tokenHash).run(); } catch { /* legacy table optional */ }
+  }
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax");
+  headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax");
+  if (wantsJsonRequest(request)) {
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  }
+  headers.set("Location", new URL(request.url).origin + "/");
+  return new Response(null, { status: 303, headers });
+}
+
+// Sign-in unavailable on this site when the unified broker is not bound and
+// no direct Google client is configured: never a dead link, never a fallback
+// after a broker error (the broker mount in fetch runs before this).
+function googleUnavailable(request) {
+  if (wantsJsonRequest(request)) {
+    return apiJson({ error: "google_auth_not_configured", message: "Google sign-in is not available on this site right now." }, 409);
+  }
+  return Response.redirect(new URL(request.url).origin + "/?sign_in=google_auth_not_configured", 302);
+}
+
+const SUBSCRIPTION_TIERS = new Set(PLANS.filter((p) => p.account && (p.period === "month" || p.period === "year")).map((p) => p.id));
+const KNOWN_PLAN_IDS = new Set(PLANS.map((p) => p.id));
+
+const billingReady = new WeakMap();
+function ensureBillingTables(db) {
+  let pending = billingReady.get(db);
+  if (!pending) {
+    pending = (async () => {
+      await db.batch([
+        db.prepare("CREATE TABLE IF NOT EXISTS shipsite_payment_events (event_id TEXT PRIMARY KEY, business_key TEXT, type TEXT, created_at INTEGER NOT NULL)"),
+        db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS shipsite_payment_events_biz ON shipsite_payment_events(business_key) WHERE business_key IS NOT NULL"),
+        db.prepare("CREATE TABLE IF NOT EXISTS shipsite_orders (order_id TEXT PRIMARY KEY, session_id TEXT, payment_intent TEXT, customer_id TEXT, email TEXT, tier TEXT, price_id TEXT, currency TEXT, amount_total INTEGER, livemode INTEGER, status TEXT, updated_at INTEGER NOT NULL)"),
+        db.prepare("CREATE TABLE IF NOT EXISTS shipsite_plans (client_ref TEXT PRIMARY KEY, tier TEXT, status TEXT, current_period_end TEXT, updated_at INTEGER)"),
+      ]);
+    })().catch((error) => { billingReady.delete(db); throw error; });
+    billingReady.set(db, pending);
+  }
+  return pending;
+}
+
+function subscriptionPeriodEnd(obj) {
+  const sec = obj?.current_period_end ?? obj?.items?.data?.[0]?.current_period_end;
+  return typeof sec === "number" && Number.isFinite(sec) ? new Date(sec * 1000).toISOString() : null;
+}
+
+// Shared Stripe fulfillment for /api/pay/webhook (signature verified by the
+// caller) and /api/pay/relay (verified by handleShipsiteRelay). Takes an
+// ALREADY VERIFIED Stripe event: no signature or relay secret checks here.
+// Resolves to { received: true } only after DB writes commit; throws (or
+// returns false) on failure. Dedupes by Stripe event id and business effect.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event.id !== "string" || typeof event.type !== "string") throw new Error("invalid_stripe_event");
+  if (!env?.DB) throw new Error("database_unavailable");
+  const db = env.DB;
+  await ensureBillingTables(db);
+
+  const obj = event.data?.object ?? {};
+  const projectId = obj.metadata?.shipsite_project_id;
+  const expectedProject = env.SHIPSITE_PROJECT_ID || "";
+  // Unrelated project: acknowledge without any side effects.
+  if (projectId && expectedProject && projectId !== expectedProject) return { received: true };
+
+  const now = Date.now();
+  const livemode = event.livemode ? 1 : 0;
+  const statements = [];
+  let businessKey = null;
+
+  if (event.type === "checkout.session.completed") {
+    const sessionId = String(obj.id || "");
+    if (!sessionId) return false;
+    const orderId = String(obj.metadata?.order_id || obj.client_reference_id || sessionId);
+    const tier = String(obj.metadata?.shipsite_tier_id || "");
+    if (tier && !KNOWN_PLAN_IDS.has(tier)) return false;
+    const paid = obj.payment_status === "paid";
+    const status = paid ? "paid" : (obj.status === "complete" ? "complete" : "pending");
+    businessKey = `checkout:${sessionId}`;
+    statements.push(
+      db.prepare("INSERT INTO shipsite_orders (order_id, session_id, payment_intent, customer_id, email, tier, price_id, currency, amount_total, livemode, status, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(order_id) DO UPDATE SET status=excluded.status, updated_at=excluded.updated_at WHERE shipsite_orders.status NOT IN ('refunded')")
+        .bind(orderId, sessionId, obj.payment_intent ? String(obj.payment_intent) : null, obj.customer ? String(obj.customer) : null,
+          obj.customer_details?.email || obj.customer_email || null, tier || null,
+          obj.line_items?.data?.[0]?.price?.id ? String(obj.line_items.data[0].price.id) : null,
+          obj.currency ? String(obj.currency).toLowerCase() : null, typeof obj.amount_total === "number" ? obj.amount_total : null,
+          livemode, status, now),
+    );
+    const clientRef = obj.metadata?.user_sub || obj.client_reference_id || obj.customer_details?.email || obj.customer_email;
+    if (paid && SUBSCRIPTION_TIERS.has(tier) && clientRef) {
+      statements.push(
+        db.prepare("INSERT INTO shipsite_plans (client_ref, tier, status, current_period_end, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(client_ref) DO UPDATE SET tier=excluded.tier, status='active', current_period_end=excluded.current_period_end, updated_at=excluded.updated_at")
+          .bind(String(clientRef), tier, "active", null, now),
+      );
+    }
+  } else if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+    const subId = String(obj.id || "");
+    if (!subId) return false;
+    const status = event.type === "customer.subscription.deleted" ? "canceled" : String(obj.status || "active");
+    const tier = String(obj.metadata?.shipsite_tier_id || obj.items?.data?.[0]?.price?.metadata?.shipsite_tier_id || "");
+    const active = status === "active" || status === "trialing";
+    const periodEnd = subscriptionPeriodEnd(obj);
+    businessKey = `subscription:${subId}:${status}:${periodEnd ?? ""}`;
+    if (tier && KNOWN_PLAN_IDS.has(tier)) {
+      const refs = [obj.metadata?.client_ref, obj.metadata?.user_sub, obj.client_reference_id, obj.customer].filter((v) => typeof v === "string" && v);
+      for (const ref of refs) {
+        statements.push(
+          db.prepare("INSERT INTO shipsite_plans (client_ref, tier, status, current_period_end, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(client_ref) DO UPDATE SET tier=excluded.tier, status=excluded.status, current_period_end=excluded.current_period_end, updated_at=excluded.updated_at")
+            .bind(ref, tier, active ? "active" : "canceled", periodEnd, now),
+        );
+      }
+    }
+  } else if (event.type === "charge.refunded" || event.type === "refund.created") {
+    const refundId = String(obj.id || obj.charges?.data?.[0]?.refunds?.data?.[0]?.id || "");
+    const paymentIntent = obj.payment_intent ? String(obj.payment_intent) : null;
+    const businessId = refundId || paymentIntent || String(obj.id || "");
+    if (!businessId) return false;
+    businessKey = `refund:${businessId}`;
+    const fullRefund = event.type === "charge.refunded" && typeof obj.amount === "number" && obj.amount === obj.amount_refunded;
+    if (paymentIntent) {
+      statements.push(
+        db.prepare("UPDATE shipsite_orders SET status=?, updated_at=? WHERE payment_intent=?")
+          .bind(fullRefund ? "refunded" : "partially_refunded", now, paymentIntent),
+      );
+    }
+  } else {
+    // Unhandled Stripe event types: acknowledge without side effects (the
+    // relay's other handlers / future event types stay non-breaking).
+    return { received: true };
+  }
+
+  try {
+    const existing = await db.prepare("SELECT event_id FROM shipsite_payment_events WHERE event_id=? OR business_key=? LIMIT 1")
+      .bind(event.id, businessKey).first();
+    if (existing) return { received: true };
+  } catch { /* table just created */ }
+
+  const all = [
+    db.prepare("INSERT INTO shipsite_payment_events (event_id, business_key, type, created_at) VALUES (?,?,?,?)")
+      .bind(event.id, businessKey, event.type, now),
+    ...statements,
+  ];
+  try {
+    await db.batch(all);
+  } catch (error) {
+    // Concurrent duplicate delivery lost the race: already committed once.
+    if (/unique|constraint/i.test(String(error?.message ?? error))) {
+      const existing = await db.prepare("SELECT event_id FROM shipsite_payment_events WHERE event_id=? LIMIT 1").bind(event.id).first().catch(() => null);
+      if (existing) return { received: true };
+    }
+    throw error;
+  }
+  return { received: true };
+}
+
+async function verifyStripeSignature(rawBody, header, secret) {
+  if (!header || !secret) return null;
+  const parts = String(header).split(",");
+  let timestamp = null;
+  const signatures = [];
+  for (const part of parts) {
+    const [k, ...rest] = part.trim().split("=");
+    if (k === "t") timestamp = rest.join("=");
+    else if (k === "v1") signatures.push(rest.join("="));
+  }
+  const ts = Number(timestamp);
+  if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300) return null;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${rawBody}`));
+  const expected = [...new Uint8Array(sigBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (!signatures.some((s) => s === expected)) return null;
+  try { return JSON.parse(rawBody); } catch { return null; }
+}
+
+async function handleStripeWebhook(request, env) {
+  const secret = env.STRIPE_WEBHOOK_SECRET || (env.SHIPSITE_ENVIRONMENT === "preview" ? env.STRIPE_WEBHOOK_SECRET_TEST : null);
+  if (!secret) return paymentNotConnected();
+  if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+  const rawBody = await request.text();
+  const event = await verifyStripeSignature(rawBody, request.headers.get("stripe-signature"), secret);
+  if (!event) return apiJson({ error: "invalid_signature" }, 400);
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    if (result === false || !result) return apiJson({ error: "fulfillment_failed" }, 500);
+    return apiJson({ received: true });
+  } catch (error) {
+    console.warn("stripe_webhook_fulfill_failed", String(error?.message ?? error).slice(0, 160));
+    return apiJson({ error: "fulfillment_failed" }, 500);
+  }
 }
 
 async function handleApi(request, env, ctx) {
   let pathname = "/";
   try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { /* keep default */ }
 
-  // Unified Google sign-in broker (when its secrets are bound it serves
-  // /api/auth/config, /me, /logout and the Google start/callback itself).
-  try {
-    const authResponse = await handleShipsiteAuth(request, env, {});
-    if (authResponse) return authResponse;
-  } catch (error) {
-    console.warn("shipsite_auth_route_failed", String(error?.message ?? error).slice(0, 160));
-    if (pathname === "/api/auth/config") return apiJson({ signInEnabled: false });
-  }
-
   switch (pathname) {
-    // ---- sign-in (site fallbacks when the broker is not bound) ----
+    // ---- sign-in (site fallbacks, reached only when handleShipsiteAuth
+    // returned null in fetch — never on a broker error) ----
     case "/api/auth/config":
-      return apiJson({ signInEnabled: false });
+      return apiJson({ sign_in_ready: false, signInEnabled: false });
     case "/api/auth/me":
-      return apiJson({ signedIn: false });
-    case "/api/auth/logout": {
-      const headers = { "Cache-Control": "no-store", "Set-Cookie": "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax" };
-      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
-    }
+      return handleSiteSessionMe(request, env);
+    case "/api/auth/logout":
+      return handleSiteSessionLogout(request, env);
+    case "/api/auth/google/start":
+    case "/api/auth/google/callback":
+      return googleUnavailable(request);
 
     // ---- pricing contract: the plans the site sells, always answered so
     // the page's numbers can be checked against the contract ----
@@ -95,7 +362,7 @@ async function handleApi(request, env, ctx) {
     case "/api/pay/portal":
       return Response.redirect(new URL("/", request.url).href, 303);
     case "/api/pay/webhook":
-      return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+      return handleStripeWebhook(request, env);
 
     // ---- contact form: stored in D1, burst-limited ----
     case "/api/_site/contact": {
@@ -327,6 +594,17 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // Platform-owned unified Google sign-in and payment relay (lib/shipsite-*.mjs).
+    // Each module returns null for routes it does not own, or for sign-in when the
+    // broker secrets are not bound (or relay when unconfigured). A broker or relay
+    // error must never fall through to the site's legacy handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return handleApi(request, env, ctx);
     }
