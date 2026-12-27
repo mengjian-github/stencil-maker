@@ -980,14 +980,11 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
 .st-primary:hover:not([aria-disabled="true"]) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .st-primary:active:not([aria-disabled="true"]) { background: #bf8400; border-color: #bf8400; color: #2d1e00; }
 .st-primary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
-/* While disabled the start action steps back so the available step
-   (choosing a file) carries the emphasis; after a selection it returns
-   to the filled primary style above. */
+/* While disabled the start action keeps its exact shape (same size,
+   padding and type) and only lowers its contrast, so it never changes
+   shape when the state flips; after a selection it returns to the
+   filled primary style above. */
 .st-primary[aria-disabled="true"] {
-  min-height: 44px;
-  padding: 10px 20px;
-  font-size: 15px;
-  font-weight: 600;
   background: var(--surface);
   border-color: var(--line-dark);
   color: var(--text-muted);
@@ -1094,7 +1091,7 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
   pointer-events: none;
 }
 .st-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
-.st-actions > .st-primary { min-height: 48px; }
+.st-actions > .st-primary { min-height: 48px; flex: 1 1 auto; }
 .st-input > * + * { margin-top: 12px; }
 .st-quiet-links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 12px; }
 .st-linkbtn {
