@@ -243,9 +243,18 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             </label>
           </div>
 
-          <div className="st-sample-line">
-            <button type="button" className="st-quiet" onClick={() => pick(sampleAsFile(), true)} data-shipsite-sample="trigger">
+          <div className="st-quiet-links">
+            <button type="button" className="st-linkbtn" onClick={() => pick(sampleAsFile(), true)} data-shipsite-sample="trigger">
               {ui.trySample}
+            </button>
+            <button
+              type="button"
+              className="st-linkbtn"
+              aria-expanded={moreOpen}
+              aria-controls={`${id}-more`}
+              onClick={() => setMoreOpen((o) => !o)}
+            >
+              {ui.moreOptions}
             </button>
           </div>
 
@@ -285,18 +294,8 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             <output htmlFor={`${id}-threshold`}>{params.threshold}%</output>
           </div>
 
-          <div className="st-more">
-            <button
-              type="button"
-              className="st-quiet st-more-btn"
-              aria-expanded={moreOpen}
-              aria-controls={`${id}-more`}
-              onClick={() => setMoreOpen((o) => !o)}
-            >
-              {ui.moreOptions}
-            </button>
-            {moreOpen && (
-              <div id={`${id}-more`} className="st-more-body">
+          {moreOpen && (
+            <div id={`${id}-more`} className="st-more-body">
                 <div className="st-slider-row">
                   <label htmlFor={`${id}-line-width`}>{ui.lineWidth}</label>
                   <input
@@ -337,7 +336,6 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                 </div>
               </div>
             )}
-          </div>
 
           <div className="st-actions">
             <button type="button" className="st-primary"
