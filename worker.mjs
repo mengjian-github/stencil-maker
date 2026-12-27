@@ -22,6 +22,73 @@
 const cspManifestCache = new WeakMap();
 
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { currentEntitlement, fulfillStripeEvent, verifyStripeSignature } from "./lib/payments.mjs";
+
+// ---------------------------------------------------------------------------
+// Platform mounts. Both modules answer with null when the request is not
+// theirs, so every other route reaches the site's own handlers below.
+// ---------------------------------------------------------------------------
+async function runPlatformMounts(request, env) {
+  const projectId = env.SHIPSITE_PROJECT_ID;
+  const authResponse = await handleShipsiteAuth(request, env, { projectId });
+  if (authResponse) return authResponse;
+  const relayResponse = await handleShipsiteRelay(request, env, {
+    projectId,
+    fulfill: (event, e) => fulfillStripeEvent(event, e),
+  });
+  if (relayResponse) return relayResponse;
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Site session helpers. The auth module writes shipsite_sessions (id,
+// token_hash = SHA-256 hex of the shipsite_session cookie token, user_sub,
+// user_email, expires_at ISO); these read the same table so sessions stay
+// valid whichever mount created them.
+// ---------------------------------------------------------------------------
+async function cookieToken(request, name) {
+  const header = request.headers.get("Cookie") || "";
+  for (const part of header.split(";")) {
+    const item = part.trim();
+    if (item.startsWith(`${name}=`)) return decodeURIComponent(item.slice(name.length + 1));
+  }
+  return "";
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function readSession(request, env) {
+  if (!env.DB) return null;
+  const token = await cookieToken(request, "shipsite_session");
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB.prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1")
+    .bind(tokenHash).first();
+  if (!row) return null;
+  if (row.expires_at && Date.parse(row.expires_at) < Date.now()) return null;
+  let name = null;
+  let picture = null;
+  try {
+    const identity = await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ? LIMIT 1")
+      .bind(row.user_sub).first();
+    name = identity?.name ?? null;
+    picture = identity?.picture ?? null;
+  } catch { /* identity table not migrated yet: email-only session */ }
+  return { userSub: String(row.user_sub ?? ""), email: row.user_email ?? null, name, picture };
+}
+
+async function clearSessionCookies(request) {
+  const secure = new URL(request.url).protocol === "https:";
+  const suffix = `Path=/; Max-Age=0; SameSite=Lax${secure ? "; Secure" : ""}`;
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `shipsite_session=; HttpOnly; ${suffix}`);
+  headers.append("Set-Cookie", `shipsite_session_hint=; ${suffix}`);
+  return headers;
+}
 
 // ---------------------------------------------------------------------------
 // The site's own /api routes. The tool runs entirely in the browser, so these
@@ -55,25 +122,52 @@ async function handleApi(request, env, ctx) {
   let pathname = "/";
   try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { /* keep default */ }
 
-  // Unified Google sign-in broker (when its secrets are bound it serves
-  // /api/auth/config, /me, /logout and the Google start/callback itself).
-  try {
-    const authResponse = await handleShipsiteAuth(request, env, {});
-    if (authResponse) return authResponse;
-  } catch (error) {
-    console.warn("shipsite_auth_route_failed", String(error?.message ?? error).slice(0, 160));
-    if (pathname === "/api/auth/config") return apiJson({ signInEnabled: false });
-  }
 
   switch (pathname) {
     // ---- sign-in (site fallbacks when the broker is not bound) ----
     case "/api/auth/config":
       return apiJson({ signInEnabled: false });
-    case "/api/auth/me":
-      return apiJson({ signedIn: false });
+    case "/api/auth/me": {
+      if (request.method !== "GET") return apiJson({ error: "method_not_allowed" }, 405);
+      try {
+        const session = await readSession(request, env);
+        if (!session) return apiJson({ signedIn: false }, 401);
+        const entitlement = await currentEntitlement(env, session.userSub, session.email);
+        return apiJson({
+          signedIn: true,
+          user: { email: session.email, name: session.name, picture: session.picture },
+          plan: entitlement?.plan || "free",
+          subscription: entitlement?.subscription === true,
+        });
+      } catch (error) {
+        console.warn("session_read_failed", String(error?.message ?? error).slice(0, 160));
+        return apiJson({ signedIn: false }, 401);
+      }
+    }
     case "/api/auth/logout": {
-      const headers = { "Cache-Control": "no-store", "Set-Cookie": "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax" };
-      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
+      const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
+      const headers = await clearSessionCookies(request);
+      try {
+        const token = await cookieToken(request, "shipsite_session");
+        if (token && env.DB) {
+          const tokenHash = await sha256Hex(token);
+          await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+        }
+      } catch (error) {
+        console.warn("logout_revoke_failed", String(error?.message ?? error).slice(0, 160));
+      }
+      if (wantsHtml) {
+        headers.set("Location", "/");
+        return new Response(null, { status: 303, headers });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    }
+    case "/api/auth/google/start":
+    case "/api/auth/google/callback": {
+      // No provider on this site: never a dead link, never a fallback flow.
+      const wantsHtml = (request.headers.get("Accept") || "").includes("text/html");
+      if (wantsHtml) return Response.redirect(new URL("/", request.url).href, 303);
+      return apiJson({ error: "sign_in_unavailable", message: "Sign-in is not available on this site yet." }, 409);
     }
 
     // ---- pricing contract: the plans the site sells, always answered so
@@ -94,8 +188,23 @@ async function handleApi(request, env, ctx) {
       return Response.redirect(new URL("/", request.url).href, 303);
     case "/api/pay/portal":
       return Response.redirect(new URL("/", request.url).href, 303);
-    case "/api/pay/webhook":
-      return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+    case "/api/pay/webhook": {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+      const secret = env.STRIPE_WEBHOOK_SECRET;
+      if (!secret) return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
+      const raw = await request.text();
+      const ok = await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret);
+      if (!ok) return apiJson({ error: "invalid_signature" }, 400);
+      let event;
+      try { event = JSON.parse(raw); } catch { return apiJson({ error: "invalid_json" }, 400); }
+      try {
+        await fulfillStripeEvent(event, env);
+        return apiJson({ received: true });
+      } catch (error) {
+        console.warn("webhook_fulfill_failed", String(error?.message ?? error).slice(0, 200));
+        return apiJson({ error: "fulfill_failed" }, 500);
+      }
+    }
 
     // ---- contact form: stored in D1, burst-limited ----
     case "/api/_site/contact": {
@@ -328,6 +437,12 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      try {
+        const mounted = await runPlatformMounts(request, env);
+        if (mounted) return mounted;
+      } catch (error) {
+        console.warn("shipsite_mount_failed", String(error?.message ?? error).slice(0, 160));
+      }
       return handleApi(request, env, ctx);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
