@@ -10,15 +10,20 @@
       "primary": true
     }
   ],
+  "closing": {
+    "title": "Ready when you are",
+    "line": "Drop in your picture and watch the stencil appear — nothing to install, no account, nothing uploaded.",
+    "label": "Add an image to make a stencil"
+  },
   "sections": [
     {
       "id": "how-it-works",
       "title": "How to turn an image into a stencil",
-      "body": "Four steps, and the first three happen on one screen. Every adjustment updates the preview beside your original, so you can see exactly what you will cut.",
+      "body": "Four steps, and the first three happen on one screen. If a result looks wrong, the [common fixes](#questions) below cover it.",
       "steps": [
         {
           "title": "Drop in your image",
-          "body": "Upload a PNG, JPEG or WebP, or start from the built-in example to see how a finished stencil looks before you commit your own picture. Transparent backgrounds are kept, so a logo on a clear background comes through as clear.",
+          "body": "Upload a PNG, JPEG or WebP. Transparent backgrounds are kept, so a logo on a clear background comes through as clear.",
           "image": {
             "src": "/images/slots/home-upload.png",
             "alt": "Stencil maker upload area with a sample image loaded beside its black-and-white result",
@@ -28,34 +33,15 @@
         },
         {
           "title": "Set the black and the white",
-          "body": "The threshold control decides which parts of your picture become solid stencil and which become open space. Invert swaps them when you need the pattern cut the other way, while denoise, smoothing and detail remove speckles, soften jagged edges or keep fine lines. Watch the comparison view as you move each control, and undo or reset any time."
+          "body": "The threshold decides what becomes solid stencil and what stays open; invert swaps them. Denoise, smoothing and detail clean up speckles and jagged edges, and the comparison view updates as you move each control."
         },
         {
           "title": "Mark cut and keep regions",
-          "body": "Black areas are cut away and white areas stay, and the tool shows the two clearly before you export. Where an enclosed piece would otherwise fall out — the middle of an O or an A — add a bridge across it, and that island stays attached to the rest of the sheet."
+          "body": "Black is cut away, white stays. Where an enclosed piece — the middle of an O or an A — would fall out, add a bridge across it and it stays attached to the sheet."
         },
         {
           "title": "Export and cut",
-          "body": "Download a high-resolution PNG, an SVG export made of clean closed vector paths with no embedded raster, or an actual-size PDF for A4 or Letter paper. The PDF prints at the size you set, shown in cm or inches, with a calibration line to check your printer, margins, and overlap marks that line pages up when a design is tiled across several sheets."
-        }
-      ]
-    },
-    {
-      "id": "stencil-islands",
-      "title": "Islands and bridges, without the scrap",
-      "body": "The most common way a homemade stencil is ruined is a piece that drops out the moment you lift the knife. Stencil islands are the enclosed parts of a letter or pattern — the centre of an O, the hole in an A, the background inside a closed loop.",
-      "items": [
-        {
-          "title": "What falls out",
-          "body": "Cut a letter O as plain rings and the centre disc has nothing holding it to the sheet. It shifts, tears, or ends up on the floor halfway through the job."
-        },
-        {
-          "title": "What a bridge does",
-          "body": "A bridge is a thin bar of stencil material left in place across an island, joining it to the rest. The finished print keeps the shape, and the bridge line reads as part of the design."
-        },
-        {
-          "title": "Edit where it matters",
-          "body": "Bridges are editable: place them where they least show, move them, or remove them. You decide which islands stay and which you would rather cut loose and position by hand."
+          "body": "Download the file in the format your next step needs: the PDF prints at actual size with a calibration line and page-overlap marks for tiled designs."
         }
       ]
     },
@@ -71,37 +57,6 @@
         {
           "title": "Line-art mode for tattoo transfer",
           "body": "Tattoo stencil maker mode turns a reference image into clean printable line-art, with line width control and a mirror option so the transfer lands the right way round on skin. Print it on transfer paper straight from the PDF export."
-        }
-      ]
-    },
-    {
-      "id": "use-cases",
-      "title": "What people make with it",
-      "body": "Any picture with a clear shape works. These are the jobs this picture stencil maker is used for most.",
-      "items": [
-        {
-          "title": "Letter stencils",
-          "body": "Names, house numbers and shop signs cut from fonts or hand lettering, with the islands in B, O, R and D kept in place by bridges."
-        },
-        {
-          "title": "Spray paint stencils",
-          "body": "Multi-layer-ready single cutouts for walls, skate decks and canvas, sized exactly before you cut so the finished piece lands where you planned."
-        },
-        {
-          "title": "Tattoo transfers",
-          "body": "Line-art with mirrored output and adjustable line width, printed actual size on thermal or transfer paper."
-        },
-        {
-          "title": "Cookie and craft stencils",
-          "body": "Patterns for icing, fabric paint, wood burning and etching, resized to fit a cookie, a tote or a board cover."
-        },
-        {
-          "title": "Photo stencils",
-          "body": "Portraits and pet photos reduced to strong shapes with the denoise and detail controls, then cut as one-piece silhouette stencils."
-        },
-        {
-          "title": "Wall-sized designs",
-          "body": "Large murals printed across several A4 or Letter pages that tile together with overlap marks, so a design bigger than any printer is still cut at full size."
         }
       ]
     },
@@ -132,86 +87,6 @@
       "id": "free-and-paid",
       "title": "Free to use, with a paid step up",
       "body": "The tool, the adjustments and the exports are free and anonymous — no account, and your files are never uploaded. Paid plans exist for people who need larger exports and a higher monthly allowance; the [pricing page](/pricing/) lists what each plan adds."
-    },
-    {
-      "id": "start-now",
-      "title": "Start with your own picture",
-      "body": "The tool is at the top of this page, ready before you scroll.",
-      "items": [
-        {
-          "title": "Try it on a sample first",
-          "body": "Not sure how your photo will convert? Load the built-in example, watch the controls change the result, then drop in your own file. Nothing to install, nothing to cancel."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example: a family monogram sign",
-      "body": "Here is a real job from start to file, with the settings that made it cuttable. Follow it with the built-in sample open and you will recognise every control.",
-      "steps": [
-        {
-          "title": "The input",
-          "body": "A scanned family monogram: two initials inside a wreath, drawn with a felt tip on white paper, photographed on a phone at 2,400 pixels wide. The scan is slightly grey and the pen lines are uneven, which is exactly the kind of input that produces a messy first result."
-        },
-        {
-          "title": "The pass through the controls",
-          "body": "Threshold moved to about 55% to push the grey paper to white and keep the ink black. Denoise raised two steps to clear the paper texture. Smoothing one step, to take the wobble out of the cut line without rounding the wreath leaves. Detail left high, because the wreath is the part worth keeping."
-        },
-        {
-          "title": "Bridges on the letters",
-          "body": "The first result dropped both counters — the enclosed centres of the initials. Two bridges added across each counter held them, placed along the letters' lower curves where a cut line is least visible on the finished sign."
-        },
-        {
-          "title": "The checked output",
-          "body": "Exported as an actual-size PDF for a 30 cm sign board, printed on Letter paper, and checked against the calibration line before cutting: the printed 10 cm test line measured 10 cm with a ruler, so the scale was right. The SVG export went to a cutting machine as a backup copy of the same design."
-        }
-      ]
-    },
-    {
-      "id": "choosing-a-format",
-      "title": "Which export fits the job",
-      "body": "The same stencil exports three ways, and the right one depends on what happens after you download it.",
-      "items": [
-        {
-          "title": "Cutting by hand from paper",
-          "body": "Print the PDF. It carries the exact size, the calibration line and the page overlaps, so what you cut is what you designed at the size you chose."
-        },
-        {
-          "title": "Cutting with a machine",
-          "body": "Take the SVG. Cutting software reads its vector paths directly, so the machine follows the true outline at any size instead of tracing a bitmap."
-        },
-        {
-          "title": "Sharing or editing further",
-          "body": "Use the PNG when the stencil goes into a design program, a social post or a print shop that asks for an image file. It is the high-resolution bitmap of the finished sheet."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "When the result is not right",
-      "body": "Almost every bad-looking first result is one of these five, and each has a control that fixes it.",
-      "items": [
-        {
-          "title": "Everything came out black",
-          "body": "The threshold sits below your image's brightness range, so the whole picture reads as solid. Raise it until the background opens up; invert if the picture should be the dark part."
-        },
-        {
-          "title": "Everything came out empty",
-          "body": "The opposite setting: the threshold sits above the whole image. Lower it step by step and watch the comparison view for the first black shapes to appear."
-        },
-        {
-          "title": "The edges are jagged",
-          "body": "Speckled, stair-stepped edges clear up with smoothing, and leftover single-pixel dots go with denoise. Keep detail high only where fine lines matter."
-        },
-        {
-          "title": "Islands dropped out of the export",
-          "body": "Compare the preview to the download before you cut. If an enclosed piece is missing from the file that was on the screen, add a bridge there and export again — the download should always match the preview."
-        },
-        {
-          "title": "The PDF printed the wrong size",
-          "body": "Check two things: the print dialog must be set to actual size rather than fit-to-page, and the calibration line on the printed sheet must measure true with a ruler. If the line is off, the printer is scaling the page."
-        }
-      ]
     }
   ],
   "faq": [

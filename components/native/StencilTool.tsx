@@ -243,6 +243,12 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             </label>
           </div>
 
+          <div className="st-sample-line">
+            <button type="button" className="st-quiet" onClick={() => pick(sampleAsFile(), true)} data-shipsite-sample="trigger">
+              {ui.trySample}
+            </button>
+          </div>
+
           <div className="st-modes" role="radiogroup" aria-label={ui.toolTitle}>
             <button
               type="button"
@@ -265,25 +271,6 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
           </div>
 
           <div className="st-slider-row">
-            <label htmlFor={`${id}-line-width`}>{ui.lineWidth}</label>
-            <input
-              id={`${id}-line-width`}
-              className="st-number"
-              type="number"
-              data-tool-input="line-width"
-              min={1}
-              max={20}
-              value={lineWidth}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setLineWidth(Number.isFinite(v) ? v : 4);
-                setParams((p) => (p.mode === "lineArt" ? p : { ...p, mode: "lineArt" }));
-              }}
-            />
-            <span className="st-unit">pt</span>
-          </div>
-
-          <div className="st-slider-row">
             <label htmlFor={`${id}-threshold`}>{ui.threshold}</label>
             <input
               id={`${id}-threshold`}
@@ -298,37 +285,68 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             <output htmlFor={`${id}-threshold`}>{params.threshold}%</output>
           </div>
 
-          <div className="st-slider-row">
-            <label htmlFor={`${id}-bridges`}>{ui.bridgeWidth}</label>
-            <input
-              id={`${id}-bridges`}
-              className="st-number"
-              type="number"
-              data-tool-input="bridges"
-              min={1}
-              max={10}
-              value={bridgeWidth}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setBridgeWidth(Number.isFinite(v) ? v : 2);
-              }}
-            />
-            <span className="st-unit">pt</span>
+          <div className="st-more">
+            <button
+              type="button"
+              className="st-quiet st-more-btn"
+              aria-expanded={moreOpen}
+              aria-controls={`${id}-more`}
+              onClick={() => setMoreOpen((o) => !o)}
+            >
+              {ui.moreOptions}
+            </button>
+            {moreOpen && (
+              <div id={`${id}-more`} className="st-more-body">
+                <div className="st-slider-row">
+                  <label htmlFor={`${id}-line-width`}>{ui.lineWidth}</label>
+                  <input
+                    id={`${id}-line-width`}
+                    className="st-number"
+                    type="number"
+                    data-tool-input="line-width"
+                    min={1}
+                    max={20}
+                    value={lineWidth}
+                    onFocus={() => setMoreOpen(true)}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      setLineWidth(Number.isFinite(v) ? v : 4);
+                      setParams((p) => (p.mode === "lineArt" ? p : { ...p, mode: "lineArt" }));
+                    }}
+                  />
+                  <span className="st-unit">pt</span>
+                </div>
+
+                <div className="st-slider-row">
+                  <label htmlFor={`${id}-bridges`}>{ui.bridgeWidth}</label>
+                  <input
+                    id={`${id}-bridges`}
+                    className="st-number"
+                    type="number"
+                    data-tool-input="bridges"
+                    min={1}
+                    max={10}
+                    value={bridgeWidth}
+                    onFocus={() => setMoreOpen(true)}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      setBridgeWidth(Number.isFinite(v) ? v : 2);
+                    }}
+                  />
+                  <span className="st-unit">pt</span>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="st-actions">
-            <button
-              type="button"
-              className="st-primary"
+            <button type="button" className="st-primary"
               data-jtbd-action="run"
               aria-disabled={notReady || state === "working"}
               aria-busy={state === "working"}
               onClick={() => run()}
             >
               {state === "working" ? ui.working : notReady ? ui.notReady : ui.ready}
-            </button>
-            <button type="button" className="st-quiet" onClick={() => pick(sampleAsFile(), true)} data-shipsite-sample="trigger">
-              {ui.trySample}
             </button>
           </div>
 

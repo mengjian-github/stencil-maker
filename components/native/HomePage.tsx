@@ -26,6 +26,7 @@ type HomeContent = {
   heroText?: string;
   ctas?: PageCta[];
   faq?: Array<{ question: string; answer: string }>;
+  closing?: { title: string; line: string; label: string };
   sections: HomeSection[];
 };
 
@@ -147,6 +148,19 @@ export default function HomePage() {
           <Section id="questions" title="Questions" band>
             <Faq items={content.faq.map((item) => ({ ...item, key: item.question }))} />
           </Section>
+        ) : null}
+
+        {content.closing ? (
+          <Closing
+            id={`${toolId}-again`}
+            title={content.closing.title}
+            line={content.closing.line}
+            action={
+              <a className="btn btn-primary" href="#tool">
+                {content.closing.label}
+              </a>
+            }
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />
