@@ -945,9 +945,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/slots/home-upload.png",
   "brandLogo": null,
   "footerGroups": [

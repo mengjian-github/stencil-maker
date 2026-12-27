@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import "../lib/defer-telemetry";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
