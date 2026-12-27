@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PARAMS,
   applyBridges,
+  bridgeAt,
   convert,
   countIslands,
   download,
@@ -37,70 +38,123 @@ const STAGE_SHARE: [keyof UiStrings, number][] = [
 
 export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: string }) {
   const [source, setSource] = useState<Source | null>(null);
-  const [params, setParams] = useState<StencilParams>(DEFAULT_PARAMS);
+  const [params, setParams] = useState<StencilParams>({ ...DEFAULT_PARAMS, lineWidth: 4 });
   const [state, setState] = useState<ToolState>("idle");
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [stageKey, setStageKey] = useState<keyof UiStrings | null>(null);
   const [progress, setProgress] = useState(0);
   const [mask, setMask] = useState<Mask | null>(null);
-  const [bridges, setBridges] = useState<Bridge[]>([]);
-  const [islands, setIslands] = useState(0);
-  const [cutPixels, setCutPixels] = useState({ black: 0, total: 0 });
   const [moreOpen, setMoreOpen] = useState(false);
-  const [pdfW, setPdfW] = useState(20);
-  const [pdfH, setPdfH] = useState(14);
   const [bridgeWidth, setBridgeWidth] = useState(2);
-  const [lineWidth, setLineWidth] = useState(4);
+  const [edits, setBridges] = useState<Bridge[]>([]);
+  const [pdfW, setPdfW] = useState("20");
+  const [pdfH, setPdfH] = useState("14");
+  const [convertedAt, setConvertedAt] = useState("");
+  const [moving, setMoving] = useState<string | null>(null);
+  const gate = useRef(0);
+  const fileUrl = useRef("");
+  const regenerate = useRef(false);
+  const lineWidth = params.lineWidth;
+  const centimeters = (v: string) => Math.max(1, Math.min(200, Number(v) || 1));
+  const bridges = useMemo(() => !mask ? [] : edits.map((bar) => {
+    const span = bar.dx ? mask.height : mask.width;
+    const cm = centimeters(bar.dx ? pdfH : pdfW);
+    const thickness = Math.min(span, Math.max(1, Math.round(bridgeWidth * 2.54 * span / (72 * cm))));
+    return { ...bar, thickness };
+  }), [bridgeWidth, edits, mask, pdfH, pdfW]);
+  const stats = useMemo(() => {
+    if (!mask || state !== "success") return null;
+    const current = applyBridges(mask, bridges);
+    return {
+      islands: countIslands(current),
+      black: current.data.reduce((n, v) => n + v, 0),
+      total: current.data.length,
+    };
+  }, [mask, bridges, state]);
   const [dragOver, setDragOver] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
-  const sourceThumbRef = useRef<HTMLImageElement>(null);
 
-  const pick = useCallback(
-    (file: File | null, sample = false) => {
-      if (!file) return;
-      const okType = GOOD_TYPES.includes(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
-      if (!okType) {
-        setErrorKey("errorType");
-        setState("error");
-        return;
-      }
-      if (file.size > MAX_BYTES) {
-        setErrorKey("errorSize");
-        setState("error");
-        return;
-      }
+  const reset = useCallback(() => {
+    gate.current++;
+    regenerate.current = false;
+    if (fileUrl.current) URL.revokeObjectURL(fileUrl.current);
+    fileUrl.current = "";
+    setSource(null);
+    setMask(null);
+    setBridges([]);
+    setMoving(null);
+    setErrorKey(null);
+    setStageKey(null);
+    setState("idle");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }, []);
+
+  useEffect(() => () => {
+    gate.current++;
+    if (fileUrl.current) URL.revokeObjectURL(fileUrl.current);
+  }, []);
+
+  const pick = useCallback(async (file: File | null, sample = false) => {
+    if (!file) return;
+    reset();
+    const epoch = gate.current;
+    function reject(reason: "errorSize" | "errorType" | "errorDecode") {
+      if (epoch !== gate.current) return;
+      if (fileUrl.current) URL.revokeObjectURL(fileUrl.current);
+      fileUrl.current = "";
+      setErrorKey(reason);
+      setState("error");
+    }
+    if (file.size > MAX_BYTES) return reject("errorSize");
+    if ((file.type && !GOOD_TYPES.includes(file.type)) || !/\.(png|jpe?g|webp)$/i.test(file.name)) {
+      return reject("errorType");
+    }
+    try {
+      const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      if (gate.current !== epoch) return;
+      const sig = String.fromCharCode(...head);
+      const type = sig.startsWith("\x89PNG\r\n\x1a\n") ? "image/png"
+        : sig.startsWith("\xff\xd8\xff") ? "image/jpeg"
+        : sig.startsWith("RIFF") && sig.slice(8, 12) === "WEBP" ? "image/webp" : "";
+      if (!type || (file.type && type !== file.type)) return reject("errorDecode");
       const url = URL.createObjectURL(file);
-      loadImage(url)
-        .then((img) => {
-          setErrorKey(null);
-          const loaded: Source = { name: file.name, url, img, sample };
-          setSource(loaded);
-          setState("ready");
-          setMask(null);
-          setBridges([]);
-          const w = img.naturalWidth || 1;
-          const h = img.naturalHeight || 1;
-          setPdfW(Math.round((w / h) * 14 * 10) / 10);
-          setPdfH(14);
-          // A sample shows its result straight away: load it, then run.
-          if (sample) runRef.current(loaded);
-        })
-        .catch(() => {
-          setErrorKey("errorDecode");
-          setState("error");
-        });
-    },
-    [],
-  );
+      fileUrl.current = url;
+      const img = await loadImage(url);
+      if (epoch !== gate.current) return;
+      const aspect = img.naturalWidth / img.naturalHeight;
+      const height = Math.min(14, 200 / aspect);
+      setPdfW(String(Math.max(1, Math.round(height * aspect * 10) / 10)));
+      setPdfH(String(Math.max(1, Math.round(height * 10) / 10)));
+      regenerate.current = sample;
+      setSource({ name: file.name, url, img, sample });
+      setState("ready");
+    } catch {
+      reject("errorDecode");
+    }
+  }, [reset]);
 
-  const run = useCallback(async (srcArg?: Source) => {
-    const current = srcArg ?? source;
-    if (!current) {
+  const update = (patch: Partial<StencilParams>) => {
+    if (source) gate.current++;
+    if (mask || state === "working") regenerate.current = true;
+    setParams((p) => ({ ...p, ...patch }));
+    setMask(null);
+    setMoving(null);
+    setBridges([]);
+    if (source) setState("ready");
+  };
+
+  const run = useCallback(async () => {
+    if (!source) {
       fileInputRef.current?.focus();
       return;
     }
+    if (state === "working") return;
+    const epoch = ++gate.current;
+    regenerate.current = false;
+    setMoving(null);
+    setErrorKey(null);
     setState("working");
     setProgress(0);
     const wait = (ms = 40) => new Promise((r) => setTimeout(r, ms));
@@ -112,12 +166,14 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
         setProgress(value);
         // eslint-disable-next-line no-await-in-loop
         await wait();
+        if (epoch !== gate.current) return;
         if (key === "stageThreshold") {
-          const m = convert(current.img, params);
+          const m = convert(source.img, params, [centimeters(pdfW), centimeters(pdfH)]);
           localMask = m;
           setMask(m);
+          setConvertedAt(pdfW + "/" + pdfH);
           const black = m.data.reduce((n, v) => n + v, 0);
-          setCutPixels({ black, total: m.data.length });
+
           if (black === 0) {
             setState("empty");
             setStageKey(null);
@@ -127,66 +183,80 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
         if (key === "stageBridge" && localMask) {
           localBridges = suggestBridges(localMask);
           setBridges(localBridges);
-          setIslands(countIslands(applyBridges(localMask, localBridges)));
+
         }
       }
       setState("success");
       setStageKey(null);
-      canvasHostRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+
     } catch {
       setErrorKey("errorDecode");
       setState("error");
       setStageKey(null);
     }
-  }, [source, params]);
+  }, [source, params, state, pdfW, pdfH]);
 
-  const runRef = useRef(run);
-  runRef.current = run;
+  useEffect(() => {
+    if (!source || state !== "ready" || !regenerate.current) return;
+    const timer = setTimeout(run, 140);
+    return () => clearTimeout(timer);
+  }, [source, state, run]);
 
   // Draw the preview whenever the mask, bridges or params change after a run.
   useEffect(() => {
     const host = canvasHostRef.current;
     if (!host || !mask || (state !== "success" && state !== "empty")) return;
-    const canvas = renderCanvas(mask, bridges, 1);
+    const canvas = renderCanvas(mask, bridges, 1, true);
     canvas.style.width = "100%";
     canvas.style.height = "auto";
     canvas.style.display = "block";
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label", ui.resultTitle);
     host.replaceChildren(canvas);
-    return () => host.replaceChildren();
+    return () => { host.replaceChildren(); };
   }, [mask, bridges, state, ui.resultTitle]);
 
-  const toggleBridge = (bid: string) =>
+  const toggleBridge = (bid: string) => {
+    gate.current++;
+    setMoving(null);
     setBridges((bs) => bs.map((b) => (b.id === bid ? { ...b, on: !b.on } : b)));
+  };
+  const editBridge = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!mask || !canvasHostRef.current) return;
+    const rect = canvasHostRef.current.querySelector("canvas")?.getBoundingClientRect();
+    if (!rect) return;
+    const scale = Math.min(rect.width / mask.width, rect.height / mask.height);
+    const x = Math.floor((e.clientX - rect.left - (rect.width - mask.width * scale) / 2) / scale);
+    const y = Math.floor((e.clientY - rect.top - (rect.height - mask.height * scale) / 2) / scale);
+    const choice = bridgeAt(mask, x, y);
+    if (!choice) return;
+    const existing = bridges.find((b) => b.id === choice.id);
+    if (existing && !moving) return toggleBridge(existing.id);
+    gate.current++;
+    setBridges((bs) => [...bs.filter((b) => b.id !== moving && b.id !== choice.id), choice]);
+    setMoving(null);
+  };
 
+  const canExport = !!stats && stats.black > 0 && (params.mode !== "lineArt" || convertedAt === pdfW + "/" + pdfH);
+  const validSize = [Number(pdfW), Number(pdfH)].every((n) => Number.isFinite(n) && n >= 1 && n <= 200);
   const exportPng = () => {
-    if (!mask) return;
-    renderCanvas(mask, bridges, 1).toBlob((blob) => blob && download(blob, "stencil.png"), "image/png");
+    if (!mask || !canExport) return;
+    const epoch = gate.current;
+    renderCanvas(mask, bridges).toBlob((blob) => {
+      if (blob && epoch === gate.current) download(blob, "stencil.png");
+    }, "image/png");
   };
   const exportSvg = () => {
-    if (!mask) return;
+    if (!mask || !canExport) return;
     const blob = new Blob([toSvg(mask, bridges)], { type: "image/svg+xml" });
     download(blob, "stencil.svg");
   };
   const exportPdf = () => {
-    if (!mask) return;
-    const canvas = renderCanvas(mask, bridges, 1);
-    download(toPdf(canvas, pdfW, pdfH), "stencil.pdf");
+    if (!mask || !canExport || !validSize) return;
+    const canvas = renderCanvas(mask, bridges);
+    download(toPdf(canvas, Number(pdfW) * 10, Number(pdfH) * 10), "stencil.pdf");
   };
-
-  const startOver = () => {
-    setSource(null);
-    setMask(null);
-    setBridges([]);
-    setState("idle");
-    setErrorKey(null);
-    setStageKey(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  const notReady = state === "idle" || state === "error";
-  const ready = state === "ready" || state === "success";
+  const notReady = !source || state === "error";
 
   return (
     <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
@@ -209,9 +279,9 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             {source ? (
               <div className="st-file">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img ref={sourceThumbRef} src={source.url} alt="" className="st-thumb" />
+                <img src={source.url} alt="" className="st-thumb" />
                 <span className="st-filename">{source.name}</span>
-                <button type="button" className="st-quiet" onClick={startOver}>
+                <button type="button" className="st-quiet" onClick={reset}>
                   {ui.removeImage}
                 </button>
               </div>
@@ -258,6 +328,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
             </button>
           </div>
 
+          <p className="st-size-note">{ui.printHint}</p>
           {/* Mode chips are an advanced setting: folded behind "More options" so
               the first screen holds only the input, the start and the threshold. */}
           <div className="st-slider-row">
@@ -270,7 +341,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
               min={0}
               max={100}
               value={params.threshold}
-              onChange={(e) => setParams((p) => ({ ...p, threshold: Number(e.target.value) }))}
+              onChange={(e) => update({ threshold: Number(e.target.value) })}
             />
             <output htmlFor={`${id}-threshold`}>{params.threshold}%</output>
           </div>
@@ -283,7 +354,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                   role="radio"
                   aria-checked={params.mode === "solid"}
                   className={`st-chip${params.mode === "solid" ? " is-on" : ""}`}
-                  onClick={() => setParams((p) => ({ ...p, mode: "solid" }))}
+                  onClick={() => update({ mode: "solid" })}
                 >
                   {ui.modeSolid}
                 </button>
@@ -292,7 +363,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                   role="radio"
                   aria-checked={params.mode === "lineArt"}
                   className={`st-chip${params.mode === "lineArt" ? " is-on" : ""}`}
-                  onClick={() => setParams((p) => ({ ...p, mode: "lineArt" }))}
+                  onClick={() => update({ mode: "lineArt" })}
                 >
                   {ui.modeLineArt}
                 </button>
@@ -311,8 +382,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                     onFocus={() => setMoreOpen(true)}
                     onChange={(e) => {
                       const v = Number(e.target.value);
-                      setLineWidth(Number.isFinite(v) ? v : 4);
-                      setParams((p) => (p.mode === "lineArt" ? p : { ...p, mode: "lineArt" }));
+                      update({ mode: "lineArt", lineWidth: Math.max(1, Math.min(20, Math.round(v || 1))) });
                     }}
                   />
                   <span className="st-unit">pt</span>
@@ -331,7 +401,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                     onFocus={() => setMoreOpen(true)}
                     onChange={(e) => {
                       const v = Number(e.target.value);
-                      setBridgeWidth(Number.isFinite(v) ? v : 2);
+                      setBridgeWidth(Math.max(1, Math.min(10, Math.round(v || 1))));
                     }}
                   />
                   <span className="st-unit">pt</span>
@@ -371,11 +441,14 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
           <div className="st-result" data-tool-output="stencil" data-shipsite-sample={source?.sample ? "true" : undefined}>
             {state === "empty" ? (
               <div className="st-empty">
-                <p>{ui.emptyResult}</p>
+                <h3>{ui.resultTitle}</h3>
+                <p className="st-mode-line">{params.mode === "lineArt" ? ui.modeLineArt : ui.modeSolid}</p>
+                <p role="status">{ui.emptyResult}</p>
                 <p className="st-empty-hint">{ui.emptyResultHint}</p>
+                <button type="button" className="st-quiet" onClick={reset}>{ui.startOver}</button>
               </div>
             ) : (
-              <>
+              stats && <>
                 <div className="st-result-head">
                   <h3>{ui.resultTitle}</h3>
                   <p className="st-mode-line">
@@ -383,45 +456,51 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                       ? formatMessage(ui.lineArtStats, { n: lineWidth })
                       : formatMessage(ui.solidStats, { n: bridgeWidth })}
                   </p>
+
                   <p className="st-stats">
-                    {formatMessage(ui.cutStats, cutPixels)} · {islands === 0 ? ui.islandsNone : formatMessage(ui.islandsCount, { count: islands })}
+                    {formatMessage(ui.cutStats, { black: stats.black, total: stats.total })} · {stats.islands === 0 ? ui.islandsNone : formatMessage(ui.islandsCount, { count: stats.islands })}
                   </p>
                 </div>
-                <div ref={canvasHostRef} className="st-canvas-host" />
-                {bridges.length > 0 && (
-                  <div className="st-bridges">
-                    <p className="st-bridges-hint">{ui.bridgesHint}</p>
-                    <div className="st-bridge-list">
-                      {bridges.map((b, i) => (
-                        <button
-                          key={b.id}
-                          type="button"
-                          className={`st-chip st-bridge${b.on ? " is-on" : ""}`}
-                          aria-pressed={b.on}
-                          onClick={() => toggleBridge(b.id)}
-                        >
-                          {`${ui.bridgeOn} ${i + 1}`}
+                <div ref={canvasHostRef} className="st-canvas-host" onClick={editBridge} />
+                <div className="st-bridges">
+                  <p className="st-bridges-hint" aria-live="polite">{moving ? ui.bridgeTarget : ui.bridgesHint}</p>
+                  <div className="st-bridge-list">
+                    {bridges.map((b, i) => (
+                      <div key={b.id} className="st-bridge-item">
+                        <button type="button" className={"st-chip st-bridge" + (b.on ? " is-on" : "")}
+                          aria-pressed={b.on} onClick={() => toggleBridge(b.id)}>
+                          {ui.bridgeOn} {i + 1}
                         </button>
-                      ))}
-                    </div>
+                        <button type="button" className="st-quiet" aria-pressed={moving === b.id}
+                          onClick={() => setMoving(moving === b.id ? null : b.id)}>
+                          {moving === b.id ? ui.cancelMove : ui.moveBridge} {i + 1}
+                        </button>
+                      </div>
+                    ))}
                   </div>
-                )}
+                  <button type="button" className="st-quiet" onClick={() => {
+                    gate.current++;
+                    setBridges(suggestBridges(mask));
+                    setMoving(null);
+                  }}>{ui.undoBridges}</button>
+                  {stats.black === 0 && <p role="status">{ui.emptyResultHint}</p>}
+                </div>
                 <div className="st-exports">
                   <div className="st-sizes">
                     <label htmlFor={`${id}-w`}>{ui.widthCm}</label>
-                    <input id={`${id}-w`} type="number" min={1} max={200} step={0.5} value={pdfW} onChange={(e) => setPdfW(Number(e.target.value) || 1)} />
+                    <input id={`${id}-w`} type="number" min={1} max={200} step="any" value={pdfW} onChange={(e) => setPdfW(e.target.value)} onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }} />
                     <label htmlFor={`${id}-h`}>{ui.heightCm}</label>
-                    <input id={`${id}-h`} type="number" min={1} max={200} step={0.5} value={pdfH} onChange={(e) => setPdfH(Number(e.target.value) || 1)} />
-                    <span className="st-size-note">{ui.cutSizeNote} · {ui.paperNote}</span>
+                    <input id={`${id}-h`} type="number" min={1} max={200} step="any" value={pdfH} onChange={(e) => setPdfH(e.target.value)} onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }} />
+                    <span className="st-size-note" role="status">{validSize ? ui.cutSizeNote + " · " + ui.paperNote : ui.invalidSize}</span>
                   </div>
                   <div className="st-export-buttons">
-                    <button type="button" className="st-secondary" onClick={exportPng}>{ui.exportPng}</button>
-                    <button type="button" className="st-secondary" onClick={exportSvg}>{ui.exportSvg}</button>
-                    <button type="button" className="st-secondary" onClick={exportPdf}>{ui.exportPdf}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport} onClick={exportPng}>{ui.exportPng}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport} onClick={exportSvg}>{ui.exportSvg}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || !validSize} onClick={exportPdf}>{ui.exportPdf}</button>
                   </div>
                 </div>
                 <div className="st-again">
-                  <button type="button" className="st-quiet" onClick={startOver}>{ui.startOver}</button>
+                  <button type="button" className="st-quiet" onClick={reset}>{ui.startOver}</button>
                 </div>
               </>
             )}

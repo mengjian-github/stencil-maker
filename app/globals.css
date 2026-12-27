@@ -1365,3 +1365,16 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
   padding: 12px;
 }
 .site-header .nav-mobile-account > [data-shipsite-account="signed-in"] :is(a, button):focus-visible { outline: 2px solid var(--mat); outline-offset: 0; }
+.st-tool .st-bridge-list, .st-tool .st-bridge-item, .st-tool .st-export-buttons {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.6rem;
+}
+.st-tool .st-result, .st-tool .st-canvas-host, .st-tool .st-input { min-width:0; }
+.st-tool .st-result { overflow-wrap:anywhere; }
+.st-tool .st-canvas-host canvas { max-width:100%; height:auto; object-fit:contain; cursor:crosshair; }
+.st-tool .st-bridge-item { padding:.25rem; }
+.st-tool .st-bridge-item button, .st-tool .st-exports button { min-height:44px; }
+.st-tool .st-bridges-hint, .st-tool .st-size-note { font-size:.94rem; line-height:1.5; }
+.st-tool .st-sizes { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; gap:.65rem; }
+.st-tool .st-sizes input { width:min(100%,9rem); min-width:0; }
+.st-tool .st-size-note { grid-column:1/-1; }
+@media(max-width:480px) { .st-tool .st-export-buttons button { width:100%; } }

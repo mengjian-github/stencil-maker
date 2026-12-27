@@ -13,6 +13,7 @@ export type StencilParams = {
   detail: number; // 0–100, edge emphasis (line-art sensitivity)
   invert: boolean; // cut the light areas instead of the dark ones
   mirror: boolean;
+  lineWidth: number;
 };
 
 export type Bridge = {
@@ -21,6 +22,8 @@ export type Bridge = {
   y: number;
   dx: number; // unit direction across the cut gap
   dy: number;
+  length: number;
+  thickness: number;
   on: boolean;
 };
 
@@ -34,6 +37,7 @@ export const DEFAULT_PARAMS: StencilParams = {
   detail: 30,
   invert: false,
   mirror: false,
+  lineWidth: 1,
 };
 
 /* ------------------------------------------------------------------ image */
@@ -55,13 +59,15 @@ export function toGray(
 ): { gray: Float32Array; width: number; height: number } {
   const iw = "naturalWidth" in img ? img.naturalWidth : img.width;
   const ih = "naturalHeight" in img ? img.naturalHeight : img.height;
-  const scale = Math.min(1, Math.sqrt(maxPixels / (iw * ih)));
+  const scale = Math.min(1, 8192 / Math.max(iw, ih), Math.sqrt(maxPixels / (iw * ih)));
   const w = Math.max(1, Math.round(iw * scale));
   const h = Math.max(1, Math.round(ih * scale));
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
   ctx.imageSmoothingQuality = "high";
   if (mirror) {
     ctx.translate(w, 0);
@@ -127,6 +133,7 @@ function sobel(src: Float32Array, w: number, h: number): Float32Array {
 export function convert(
   source: HTMLImageElement | HTMLCanvasElement,
   params: StencilParams,
+  printCm?: [number, number],
 ): Mask {
   const { gray, width: w, height: h } = toGray(source, params.mirror);
   const cut = new Uint8Array(w * h);
@@ -138,7 +145,7 @@ export function convert(
     if (params.detail > 0) {
       const k = params.detail / 100; // unsharp: base + k * (gray - blurred)
       for (let i = 0; i < base.length; i++) {
-        base[i] = Math.max(0, Math.min(255, gray[i] + k * (gray[i] - base[i])));
+        base[i] = Math.max(0, Math.min(255, base[i] + k * (gray[i] - base[i])));
       }
     }
     for (let i = 0; i < cut.length; i++) {
@@ -152,6 +159,28 @@ export function convert(
     const limit = Math.max(0.04, 0.45 - (params.threshold / 100) * 0.4 - (params.detail / 100) * 0.15);
     for (let i = 0; i < cut.length; i++) {
       cut[i] = edges[i] >= limit ? 1 : 0;
+    }
+    // Convert the requested stroke in points to the selected print size.
+    // Use sliding windows so even a wide stroke still takes two linear passes.
+    if (printCm && params.lineWidth > 0) {
+      const grow = (span: number, rows: number, stride: number, step: number, cm: number) => {
+        const size = Math.min(span, Math.max(1, Math.round(params.lineWidth * 2.54 * span / (72 * cm))));
+        if (size < 2) return;
+        const before = Math.floor(size / 2), after = size - 1 - before;
+        const src = cut.slice();
+        for (let row = 0; row < rows; row++) {
+          const base = row * stride;
+          let count = 0;
+          for (let u = 0; u < after; u++) count += src[base + u * step];
+          for (let x = 0; x < span; x++) {
+            if (x + after < span) count += src[base + (x + after) * step];
+            if (x > before) count -= src[base + (x - before - 1) * step];
+            cut[base + x * step] = count > 0 ? 1 : 0;
+          }
+        }
+      };
+      grow(w, h, w, 1, printCm[0]);
+      grow(h, w, 1, w, printCm[1]);
     }
     if (params.invert) for (let i = 0; i < cut.length; i++) cut[i] = cut[i] ? 0 : 1;
   }
@@ -186,118 +215,130 @@ function denoise(mask: Uint8Array, w: number, h: number, steps: number): void {
 
 /* ---------------------------------------------------------------- bridges */
 
-/**
- * Flood-fill the keep areas; any keep region not touching the border is an
- * island that would fall out when cut. For each island, suggest one bridge:
- * a short bar of "keep" pixels joining it to the surrounding material.
- */
-export function suggestBridges(mask: Mask, max = 60): Bridge[] {
-  const { data, width: w, height: h } = mask;
-  const label = new Int32Array(w * h).fill(-1);
-  let regions = 0;
-  const touches: boolean[] = [];
-  const stack: number[] = [];
+// All paper touching a sheet edge belongs to region 1. Other four-way
+// connected components need support. Zero is ink, not another region.
+function paperRegions({ data, width: w, height: h }: Mask) {
+  const ids = new Int32Array(data.length);
+  const queue = new Int32Array(data.length);
+  let n = 0, regions = 1;
+  const add = (i: number) => {
+    if (!data[i] && !ids[i]) {
+      ids[i] = regions;
+      queue[n++] = i;
+    }
+  };
+  const flood = () => {
+    for (let j = 0; j < n; j++) {
+      const i = queue[j];
+      if (i % w) add(i - 1);
+      if (i % w < w - 1) add(i + 1);
+      if (i >= w) add(i - w);
+      if (i + w < data.length) add(i + w);
+    }
+    n = 0;
+  };
+  for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { add(y * w); add(y * w + w - 1); }
+  flood();
   for (let i = 0; i < data.length; i++) {
-    if (data[i] === 0 && label[i] === -1) {
-      const id = regions++;
-      touches.push(false);
-      stack.length = 0;
-      stack.push(i);
-      label[i] = id;
-      while (stack.length) {
-        const p = stack.pop()!;
-        const x = p % w;
-        const y = (p / w) | 0;
-        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) touches[id] = true;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-          const xx = x + dx, yy = y + dy;
-          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-          const q = yy * w + xx;
-          if (data[q] === 0 && label[q] === -1) {
-            label[q] = id;
-            stack.push(q);
-          }
-        }
-      }
-    }
+    if (data[i] || ids[i]) continue;
+    regions++;
+    add(i);
+    flood();
   }
-
-  const bridges: Bridge[] = [];
-  const seen = new Set<number>();
-  // Scan: where an island pixel borders the main (touching) keep region,
-  // suggest a bar running from the island across the cut gap.
-  const gap = Math.max(3, Math.round(Math.min(w, h) / 160));
-  for (let y = gap + 1; y < h - gap - 1 && bridges.length < max; y++) {
-    for (let x = gap + 1; x < w - gap - 1 && bridges.length < max; x++) {
-      const i = y * w + x;
-      if (data[i] !== 0 || touches[label[i]]) continue;
-      const id = label[i];
-      if (seen.has(id)) continue;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-        const j = ny * w + nx;
-        if (data[j] === 0 && touches[label[j]]) {
-          seen.add(id);
-          bridges.push({ id: `b${id}`, x, y, dx, dy, on: true });
-          break;
-        }
-      }
-    }
-  }
-  return bridges;
+  return { ids, regions };
 }
 
-/** Apply the switched-on bridges to the mask (keep pixels along the bar). */
+export function countIslands(mask: Mask) {
+  return paperRegions(mask).regions - 1;
+}
+
+function bar(x: number, y: number, dx: number, length: number, thickness: number): Bridge {
+  return { id: [x, y, dx].join("-"), x, y, dx, dy: 1 - dx, length, thickness, on: true };
+}
+
+// Find the shortest complete cut between each pair of paper regions.
+// Connect a spanning forest so nested islands can reach the border too.
+export function suggestBridges(mask: Mask, max = 60): Bridge[] {
+  const { width: w, height: h } = mask;
+  const { ids, regions } = paperRegions(mask);
+  if (regions === 1) return [];
+  const limit = Math.min(regions, max + 1);
+  const choices = new Map<number, { a: number; b: number; span: Bridge }>();
+  const thickness = Math.max(1, Math.round(Math.min(w, h) / 100));
+  function scan(horizontal: boolean) {
+    const rows = horizontal ? h : w, cols = horizontal ? w : h;
+    for (let row = 0; row < rows; row++) {
+      let left = 1, start = 0;
+      for (let col = 0; col <= cols; col++) {
+        const right = col === cols ? 1 : ids[horizontal ? row * w + col : col * w + row];
+        if (!right) continue;
+        const length = col - start;
+        if (length && right !== left && left <= limit && right <= limit) {
+          const key = Math.min(left, right) * (limit + 1) + Math.max(left, right);
+          const old = choices.get(key)?.span;
+          const mid = (rows - 1) / 2;
+          if (!old || length < old.length ||
+              (length === old.length && Math.abs(row - mid) < Math.abs((old.dx ? old.y : old.x) - mid))) {
+            const span = horizontal ? bar(start, row, 1, length, thickness) : bar(row, start, 0, length, thickness);
+            choices.set(key, { a: left, b: right, span });
+          }
+        }
+        start = col + 1;
+        left = right;
+      }
+    }
+  }
+  scan(true);
+  scan(false);
+  const parent = Array.from({ length: limit + 1 }, (_, i) => i);
+  const root = (i: number) => {
+    while (parent[i] !== i) i = parent[i];
+    return i;
+  };
+  const result: Bridge[] = [];
+  for (const { a, b, span } of [...choices.values()].sort((p, q) => p.span.length - q.span.length)) {
+    const first = root(a), second = root(b);
+    if (first === second) continue;
+    parent[second] = first;
+    result.push(span);
+  }
+  return result;
+}
+
+// A click on the cut selects a complete run, never a short fixed dab.
+export function bridgeAt(mask: Mask, x: number, y: number): Bridge | null {
+  const { width: w, height: h, data } = mask;
+  if (x < 0 || x >= w || y < 0 || y >= h || !data[y * w + x]) return null;
+  let l = x, r = x, t = y, b = y;
+  while (l > 0 && data[y * w + l - 1]) l--;
+  while (r + 1 < w && data[y * w + r + 1]) r++;
+  while (t > 0 && data[(t - 1) * w + x]) t--;
+  while (b + 1 < h && data[(b + 1) * w + x]) b++;
+  const thickness = Math.max(1, Math.round(Math.min(w, h) / 100));
+  return r - l <= b - t ? bar(l, y, 1, r - l + 1, thickness) : bar(x, t, 0, b - t + 1, thickness);
+}
+
+function bounds(b: Bridge): [number, number, number, number] {
+  const shift = Math.floor(b.thickness / 2);
+  return [b.x - b.dy * shift, b.y - b.dx * shift, b.dx ? b.length : b.thickness, b.dy ? b.length : b.thickness];
+}
+
 export function applyBridges(mask: Mask, bridges: Bridge[]): Mask {
+  const { width: w, height: h } = mask;
+  if (!bridges.some((b) => b.on)) return mask;
   const data = mask.data.slice();
-  const gap = Math.max(3, Math.round(Math.min(mask.width, mask.height) / 160));
   for (const b of bridges) {
     if (!b.on) continue;
-    for (let s = 1; s <= gap + 1; s++) {
-      const x = b.x + b.dx * s;
-      const y = b.y + b.dy * s;
-      if (x < 0 || y < 0 || x >= mask.width || y >= mask.height) break;
-      data[y * mask.width + x] = 0;
+    const [x, y, width, height] = bounds(b);
+    for (let row = Math.max(0, y); row < Math.min(h, y + height); row++) {
+      data.fill(0, row * w + Math.max(0, x), row * w + Math.min(w, x + width));
     }
   }
-  return { data, width: mask.width, height: mask.height };
+  return { data, width: w, height: h };
 }
 
-export function countIslands(mask: Mask): number {
-  const { data, width: w, height: h } = mask;
-  const label = new Int32Array(w * h).fill(-1);
-  let regions = 0;
-  const stack: number[] = [];
-  for (let i = 0; i < data.length; i++) {
-    if (data[i] === 0 && label[i] === -1) {
-      stack.length = 0;
-      stack.push(i);
-      label[i] = regions;
-      while (stack.length) {
-        const p = stack.pop()!;
-        const x = p % w;
-        const y = (p / w) | 0;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-          const xx = x + dx, yy = y + dy;
-          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-          const q = yy * w + xx;
-          if (data[q] === 0 && label[q] === -1) {
-            label[q] = regions;
-            stack.push(q);
-          }
-        }
-      }
-      regions++;
-    }
-  }
-  return regions;
-}
-
-/* ----------------------------------------------------------------- render */
-
-/** The stencil as pixels: white sheet, black cut, amber bridges. */
-export function renderCanvas(mask: Mask, bridges: Bridge[], scale = 1): HTMLCanvasElement {
+export function renderCanvas(mask: Mask, bridges: Bridge[], scale = 1, highlight = false): HTMLCanvasElement {
   const final = applyBridges(mask, bridges);
   const { data, width: w, height: h } = final;
   const canvas = document.createElement("canvas");
@@ -318,126 +359,65 @@ export function renderCanvas(mask: Mask, bridges: Bridge[], scale = 1): HTMLCanv
   tmp.getContext("2d")!.putImageData(px, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
-  // amber bridge bars on top
-  ctx.strokeStyle = "#e9a33b";
-  for (const b of bridges) {
-    if (!b.on) continue;
-    const s = Math.max(1, scale);
-    ctx.lineWidth = Math.max(1.5, s);
-    ctx.beginPath();
-    ctx.moveTo((b.x + 0.5) * s, (b.y + 0.5) * s);
-    ctx.lineTo((b.x + b.dx * (gapOf(mask) + 1) + 0.5) * s, (b.y + b.dy * (gapOf(mask) + 1) + 0.5) * s);
-    ctx.stroke();
+  if (highlight) {
+    ctx.fillStyle = "#e9a33b";
+    for (const b of bridges) {
+      if (!b.on) continue;
+      const [x, y, width, height] = bounds(b);
+      ctx.fillRect(x * scale, y * scale, width * scale, height * scale);
+    }
   }
   return canvas;
 }
 
-function gapOf(mask: Mask): number {
-  return Math.max(3, Math.round(Math.min(mask.width, mask.height) / 160));
-}
-
-/* --------------------------------------------------------------- contours */
-
-/**
- * Trace the boundary loops of the cut areas (each cut/keep edge becomes a
- * directed unit segment; segments are stitched into closed loops).
- */
-export function traceContours(mask: Mask): number[][] {
-  const { data, width: w, height: h } = mask;
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : data[y * w + x]);
-  type Seg = { x1: number; y1: number; x2: number; y2: number; used: boolean };
-  const from = new Map<string, Seg[]>();
-  const key = (x: number, y: number) => `${x},${y}`;
-  const add = (s: Seg) => {
-    const list = from.get(key(s.x1, s.y1));
-    if (list) list.push(s);
-    else from.set(key(s.x1, s.y1), [s]);
-  };
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (!at(x, y)) continue;
-      if (!at(x, y - 1)) add({ x1: x, y1: y, x2: x + 1, y2: y, used: false });
-      if (!at(x, y + 1)) add({ x1: x + 1, y1: y + 1, x2: x, y2: y + 1, used: false });
-      if (!at(x - 1, y)) add({ x1: x, y1: y + 1, x2: x, y2: y, used: false });
-      if (!at(x + 1, y)) add({ x1: x + 1, y1: y, x2: x + 1, y2: y + 1, used: false });
-    }
+// Directed edges have ink on the right. At a diagonal contact, turn
+// right first to close each boundary. Keep holes in one compound path.
+// One byte per grid vertex, even for a highly detailed photograph.
+function outline({ data, width: w, height: h }: Mask): string {
+  const stride = w + 1;
+  const edges = new Uint8Array(stride * (h + 1));
+  for (let i = 0; i < data.length; i++) {
+    if (!data[i]) continue;
+    const x = i % w, j = i + Math.floor(i / w);
+    if (!data[i - w]) edges[j] |= 1;
+    if (x === w - 1 || !data[i + 1]) edges[j + 1] |= 2;
+    if (!data[i + w]) edges[j + stride + 1] |= 4;
+    if (!x || !data[i - 1]) edges[j + stride] |= 8;
   }
-  // fix a mistyped literal above defensively: rebuild missing edges
-  const loops: number[][] = [];
-  for (const list of from.values()) {
-    for (const start of list) {
-      if (start.used) continue;
-      const loop: number[] = [];
-      let cur = start;
-      let guard = 0;
-      while (cur && !cur.used && guard++ < w * h) {
-        cur.used = true;
-        loop.push(cur.x1, cur.y1);
-        const nexts = from.get(key(cur.x2, cur.y2));
-        cur = nexts?.find((s) => !s.used) as Seg | undefined ?? undefined as unknown as Seg;
-        if (!cur) break;
+  const delta = [1, stride, -1, -stride];
+  const path: string[] = [];
+  let chunk = "";
+  for (let start = 0; start < edges.length; start++) {
+    while (edges[start]) {
+      let index = start, direction = 0;
+      while (!(edges[start] & (1 << direction))) direction++;
+      chunk += "M" + (start % stride) + " " + Math.floor(start / stride);
+      for (;;) {
+        edges[index] &= ~(1 << direction);
+        index += delta[direction];
+        if (index === start) break;
+        const options = edges[index];
+        if (!options) throw new Error("Unclosed boundary");
+        let next = (direction + 1) % 4;
+        while (!(options & (1 << next))) next = (next + 3) % 4;
+        if (direction !== next) {
+          chunk += direction % 2 ? "V" + Math.floor(index / stride) : "H" + (index % stride);
+        }
+        direction = next;
       }
-      if (loop.length >= 8) loops.push(loop);
+      chunk += "Z";
+      if (chunk.length > 16384) { path.push(chunk); chunk = ""; }
     }
   }
-  return loops;
+  path.push(chunk);
+  return path.join("");
 }
 
-function rdp(points: number[], eps: number): number[] {
-  if (points.length <= 8) return points;
-  const keep = new Uint8Array(points.length / 2);
-  keep[0] = 1;
-  keep[keep.length - 1] = 1;
-  const stack: [number, number][] = [[0, keep.length - 1]];
-  while (stack.length) {
-    const [a, b] = stack.pop()!;
-    if (b - a < 2) continue;
-    const ax = points[a * 2], ay = points[a * 2 + 1];
-    const bx = points[b * 2], by = points[b * 2 + 1];
-    const dx = bx - ax, dy = by - ay;
-    const len = Math.hypot(dx, dy) || 1;
-    let worst = -1, wi = -1;
-    for (let i = a + 1; i < b; i++) {
-      const d = Math.abs((points[i * 2] - ax) * dy - (points[i * 2 + 1] - ay) * dx) / len;
-      if (d > worst) { worst = d; wi = i; }
-    }
-    if (worst > eps) { keep[wi] = 1; stack.push([a, wi], [wi, b]); }
-  }
-  const out: number[] = [];
-  for (let i = 0; i < keep.length; i++) if (keep[i]) out.push(points[i * 2], points[i * 2 + 1]);
-  return out;
-}
-
-/* ----------------------------------------------------------------- export */
-
-export function toSvg(mask: Mask, bridges: Bridge[], simplify = 1.2): string {
-  const final = applyBridges(mask, bridges);
-  const loops = traceContours(final);
-  const step = Math.max(1, Math.round(Math.max(mask.width, mask.height) / 600));
-  let paths = "";
-  for (const loop of loops) {
-    const pts = rdp(loop, simplify * step);
-    if (pts.length < 8) continue;
-    let d = `M${pts[0]} ${pts[1]}`;
-    for (let i = 2; i < pts.length; i += 2) d += `L${pts[i]} ${pts[i + 1]}`;
-    d += "Z";
-    paths += `<path d="${d}"/>`;
-  }
-  const bridgeRects = bridges
-    .filter((b) => b.on)
-    .map((b) => {
-      const g = gapOf(mask) + 1;
-      const x1 = b.x + 0.5, y1 = b.y + 0.5;
-      const x2 = b.x + b.dx * g + 0.5, y2 = b.y + b.dy * g + 0.5;
-      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e9a33b" stroke-width="2" stroke-linecap="round"/>`;
-    })
-    .join("");
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${mask.width}" height="${mask.height}" ` +
-    `viewBox="0 0 ${mask.width} ${mask.height}">` +
-    `<rect width="100%" height="100%" fill="#ffffff"/>` +
-    `<g fill="#000000" fill-rule="evenodd">${paths}</g>${bridgeRects}</svg>`
-  );
+export function toSvg(mask: Mask, bridges: Bridge[]): string {
+  const path = outline(applyBridges(mask, bridges));
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + mask.width + '" height="' + mask.height +
+    '" viewBox="0 0 ' + mask.width + ' ' + mask.height + '"><rect width="100%" height="100%" fill="white"/>' +
+    '<path fill="black" fill-rule="evenodd" d="' + path + '"/></svg>';
 }
 
 /** Build a one-page PDF (millimetres) with the stencil drawn full-bleed. */
@@ -480,7 +460,7 @@ export function toPdf(canvas: HTMLCanvasElement, widthMm: number, heightMm: numb
     `<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} ` +
     `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${png.length} >>\nstream\n`;
   offsets.push(pos);
-  push(obj(5, imgHead));
+  push("5 0 obj\n" + imgHead);
   pushBin(png);
   push("\nendstream\nendobj\n");
   const xref = pos;

@@ -43,7 +43,11 @@ const primary = {
   bridgesSuggested: "Suggested bridges",
   bridgeOn: "Keep bridge",
   bridgesNone: "No isolated islands in this image — nothing to bridge.",
-  bridgesHint: "Click a bridge to toggle it. Amber bars keep islands attached to the sheet.",
+  moveBridge: "Move",
+  cancelMove: "Cancel",
+  bridgeTarget: "Choose a black point on the stencil to move the selected bridge.",
+  invalidSize: "Enter a width and height from 1 to 200 cm to download the PDF.",
+  bridgesHint: "Select a black area to add a bridge. Amber bars show paper kept in place. Use the buttons to move or remove a bridge.",
   undoBridges: "Undo bridge changes",
 
   // ---- tool: primary action -------------------------------------------
@@ -63,7 +67,7 @@ const primary = {
   // ---- tool: result ----------------------------------------------------
   resultTitle: "Stencil preview",
   islandsCount: "{count} islands need bridges to stay attached",
-  islandsNone: "Everything attached — 0 bridges needed, safe to cut",
+  islandsNone: "All regions are connected. Check the stencil before cutting.",
   exportPng: "Download PNG",
   exportSvg: "Download SVG",
   exportPdf: "Download PDF (actual size)",
@@ -75,11 +79,12 @@ const primary = {
   startOver: "Start over",
 
   // ---- tool: states ----------------------------------------------------
-  emptyResult: "The picture cuts empty at this threshold — lower it until the outline appears.",
-  emptyResultHint: "Dark pictures cut with a high threshold; light ones need a lower setting. Still empty? The picture may be blank — PNG, JPEG and WebP are the accepted formats.",
+  emptyResult: "The preview is empty at this threshold. There are no cuts to export.",
+  emptyResultHint: "Increase the threshold to include lighter shapes, or choose a larger picture with clearer edges. PNG, JPEG and WebP are the accepted formats.",
   lineArtStats: "Line art mode — printable line art, {n}pt lines",
-  solidStats: "Solid cutout mode — one dark shape, {n}pt bridge bars",
-  paperNote: "PDF exports at actual size for A4 and Letter paper.",
+  solidStats: "Solid cutout mode · {n} pt bridges",
+  printHint: "Set bridge width in More options. For A4 or Letter, check the printable area before exporting.",
+  paperNote: "Print at 100% on paper large enough for your design.",
   errorType: "Use a PNG, JPEG or WebP file.",
   errorSize: "This file is over {limit}. Trim it or pick a smaller one.",
   errorDecode: "This image could not be read. Try re-saving it as a PNG or JPEG.",
