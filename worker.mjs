@@ -363,6 +363,15 @@ async function handleApi(request, env, ctx) {
       return Response.redirect(new URL("/", request.url).href, 303);
     case "/api/pay/webhook":
       return handleStripeWebhook(request, env);
+    case "/api/pay/status": {
+      // The key checkout would charge with, picked by environment like
+      // checkout does — never by whichever key happens to be present.
+      const liveKey = env.STRIPE_SECRET_KEY || "";
+      const testKey = env.SHIPSITE_ENVIRONMENT === "preview" ? (env.STRIPE_SECRET_KEY_TEST || "") : "";
+      const key = /^sk_live_|^rk_live_/.test(liveKey) ? liveKey : (env.SHIPSITE_ENVIRONMENT === "preview" ? testKey : "");
+      const mode = key ? (/^sk_live_|^rk_live_/.test(key) ? "live" : "test") : "setup";
+      return apiJson({ keysBound: Boolean(key), mode, project: env.SHIPSITE_PROJECT_ID ?? null });
+    }
 
     // ---- contact form: stored in D1, burst-limited ----
     case "/api/_site/contact": {
