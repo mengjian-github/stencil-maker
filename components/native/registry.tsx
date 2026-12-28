@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import StencilBridgesPage from "./StencilBridgesPage";
+import HowToMakeStencilPage from "./HowToMakeStencilPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/stencil-bridges/": StencilBridgesPage,
+  "/how-to-make-a-stencil/": HowToMakeStencilPage,
   "/terms/": TermsPage,
 };
 

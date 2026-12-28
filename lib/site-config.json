@@ -220,6 +220,17 @@
       "navLabel": "Stencil bridges",
       "lastModified": "2026-12-27",
       "canonical": "/stencil-bridges/"
+    },
+    {
+      "path": "/how-to-make-a-stencil/",
+      "contentKey": "how-to-make-a-stencil",
+      "role": "guide",
+      "title": "How to Make a Stencil: Step-by-Step Guide (From Image to Cut)",
+      "description": "Turn a photo or logo into a cut-ready stencil in your browser: threshold, invert, bridges and line-art settings, then export SVG or print an actual-size PDF.",
+      "index": true,
+      "navLabel": "How to make a stencil",
+      "lastModified": "2026-12-28",
+      "canonical": "/how-to-make-a-stencil/"
     }
   ],
   "nav": [
@@ -970,6 +981,10 @@
         {
           "label": "Stencil bridges",
           "href": "/stencil-bridges/"
+        },
+        {
+          "label": "How to make a stencil",
+          "href": "/how-to-make-a-stencil/"
         }
       ]
     },
