@@ -77,6 +77,10 @@ const primary = {
   heightCm: "Height (cm)",
   cutStats: "{black} of {total} pixels cut",
   startOver: "Start over",
+  exportWorking: "Writing your file…",
+  exportRetry: "Try again",
+  exportErrorEncode: "The browser could not write the file at this size. Try a smaller output — reduce the cut size or download the SVG.",
+  exportErrorUnknown: "The file could not be written. Check your connection and try again — your image, edits and preview are untouched.",
 
   // ---- tool: states ----------------------------------------------------
   emptyResult: "The preview is empty at this threshold. There are no cuts to export.",

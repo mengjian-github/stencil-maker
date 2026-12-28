@@ -36,7 +36,15 @@ const STAGE_SHARE: [keyof UiStrings, number][] = [
   ["stageRender", 100],
 ];
 
-export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: string }) {
+export default function StencilTool({
+  ui,
+  id = "tool",
+  sampleOnMount = false,
+}: {
+  ui: UiStrings;
+  id?: string;
+  sampleOnMount?: boolean;
+}) {
   const [source, setSource] = useState<Source | null>(null);
   const [params, setParams] = useState<StencilParams>({ ...DEFAULT_PARAMS, lineWidth: 4 });
   const [state, setState] = useState<ToolState>("idle");
@@ -51,6 +59,9 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
   const [pdfH, setPdfH] = useState("14");
   const [convertedAt, setConvertedAt] = useState("");
   const [moving, setMoving] = useState<string | null>(null);
+  const [exportBusy, setExportBusy] = useState<"png" | "svg" | "pdf" | null>(null);
+  const [exportErrorKey, setExportErrorKey] = useState<string | null>(null);
+  const lastExportKind = useRef<"png" | "svg" | "pdf">("png");
   const gate = useRef(0);
   const fileUrl = useRef("");
   const regenerate = useRef(false);
@@ -204,6 +215,10 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
 
   // Draw the preview whenever the mask, bridges or params change after a run.
   useEffect(() => {
+    if (sampleOnMount && !source) pick(sampleAsFile(), true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
     const host = canvasHostRef.current;
     if (!host || !mask || (state !== "success" && state !== "empty")) return;
     const canvas = renderCanvas(mask, bridges, 1, true);
@@ -239,23 +254,41 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
 
   const canExport = !!stats && stats.black > 0 && (params.mode !== "lineArt" || convertedAt === pdfW + "/" + pdfH);
   const validSize = [Number(pdfW), Number(pdfH)].every((n) => Number.isFinite(n) && n >= 1 && n <= 200);
-  const exportPng = () => {
-    if (!mask || !canExport) return;
+
+  // One awaited export path: the download starts only after the file is fully
+  // written, failures keep the image, the edits and the last preview, and the
+  // error is shown in place with a retry that does not rerun the conversion.
+  const runExport = useCallback(async (kind: "png" | "svg" | "pdf") => {
+    if (!mask || !canExport || exportBusy) return;
+    if (kind === "pdf" && !validSize) return;
     const epoch = gate.current;
-    renderCanvas(mask, bridges).toBlob((blob) => {
-      if (blob && epoch === gate.current) download(blob, "stencil.png");
-    }, "image/png");
-  };
-  const exportSvg = () => {
-    if (!mask || !canExport) return;
-    const blob = new Blob([toSvg(mask, bridges)], { type: "image/svg+xml" });
-    download(blob, "stencil.svg");
-  };
-  const exportPdf = () => {
-    if (!mask || !canExport || !validSize) return;
-    const canvas = renderCanvas(mask, bridges);
-    download(toPdf(canvas, Number(pdfW) * 10, Number(pdfH) * 10), "stencil.pdf");
-  };
+    lastExportKind.current = kind;
+    setExportErrorKey(null);
+    setExportBusy(kind);
+    try {
+      if (kind === "png") {
+        const blob = await new Promise<Blob | null>((resolve) => renderCanvas(mask, bridges).toBlob(resolve, "image/png"));
+        if (epoch !== gate.current) return;
+        if (!blob) throw Object.assign(new Error("The PNG could not be encoded."), { name: "EncodeError" });
+        download(blob, "stencil.png");
+      } else if (kind === "svg") {
+        const svg = toSvg(mask, bridges);
+        if (epoch !== gate.current) return;
+        download(new Blob([svg], { type: "image/svg+xml" }), "stencil.svg");
+      } else {
+        const canvas = renderCanvas(mask, bridges);
+        const blob = toPdf(canvas, Number(pdfW) * 10, Number(pdfH) * 10);
+        if (epoch !== gate.current) return;
+        download(blob, "stencil.pdf");
+      }
+      setExportBusy(null);
+    } catch (err) {
+      setExportBusy(null);
+      if (epoch !== gate.current) return;
+      setExportErrorKey(err && (err as { name?: string }).name === "EncodeError" ? "exportErrorEncode" : "exportErrorUnknown");
+    }
+  }, [mask, bridges, canExport, validSize, pdfW, pdfH, exportBusy]);
+
   const notReady = !source || state === "error";
 
   return (
@@ -423,7 +456,7 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
           {state === "working" && (
             <div className="st-progress">
               <div className="st-stage" aria-live="polite">{stageKey ? ui[stageKey] : ""}</div>
-              <div className="st-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+              <div className="st-bar" role="progressbar" aria-label="Processing progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
                 <div className="st-bar-fill" style={{ width: `${progress}%` }} />
               </div>
             </div>
@@ -494,10 +527,17 @@ export default function StencilTool({ ui, id = "tool" }: { ui: UiStrings; id?: s
                     <span className="st-size-note" role="status">{validSize ? ui.cutSizeNote + " · " + ui.paperNote : ui.invalidSize}</span>
                   </div>
                   <div className="st-export-buttons">
-                    <button type="button" className="st-secondary" disabled={!canExport} onClick={exportPng}>{ui.exportPng}</button>
-                    <button type="button" className="st-secondary" disabled={!canExport} onClick={exportSvg}>{ui.exportSvg}</button>
-                    <button type="button" className="st-secondary" disabled={!canExport || !validSize} onClick={exportPdf}>{ui.exportPdf}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "png"} onClick={() => runExport("png")}>{ui.exportPng}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "svg"} onClick={() => runExport("svg")}>{ui.exportSvg}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || !validSize || exportBusy !== null} aria-busy={exportBusy === "pdf"} onClick={() => runExport("pdf")}>{ui.exportPdf}</button>
                   </div>
+                  {exportBusy && <p className="st-size-note" role="status">{ui.exportWorking}</p>}
+                  {exportErrorKey && (
+                    <p className="st-error" role="alert">
+                      {exportErrorKey === "exportErrorEncode" ? ui.exportErrorEncode : ui.exportErrorUnknown}{" "}
+                      <button type="button" className="st-quiet" onClick={() => runExport(lastExportKind.current)}>{ui.exportRetry}</button>
+                    </p>
+                  )}
                 </div>
                 <div className="st-again">
                   <button type="button" className="st-quiet" onClick={reset}>{ui.startOver}</button>

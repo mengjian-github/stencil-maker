@@ -658,6 +658,8 @@ a { color: inherit; }
 /* ── Pricing comparison table ────────────────────────────────────────── */
 .compare-table { margin: 28px 0 0; }
 .compare-table .ss-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Comparison tables keep readable columns: the scroll box scrolls instead of squeezing cells. */
+.st-compare-scroll > table { min-inline-size: 44rem; }
 .compare-table table {
   width: 100%;
   min-width: 520px;
@@ -1092,6 +1094,7 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
 }
 .st-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
 .st-actions > .st-primary { min-height: 48px; flex: 1 1 auto; }
+.st-actions > .st-primary[aria-disabled="true"] { flex: 0 1 auto; min-width: min(320px, 100%); justify-content: center; }
 .st-input > * + * { margin-top: 12px; }
 .st-quiet-links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 12px; }
 .st-linkbtn {

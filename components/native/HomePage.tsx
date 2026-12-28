@@ -14,11 +14,17 @@ type HomeSection = {
   title: string;
   body?: string | Array<{ title?: string; text: string } | string>;
   lead?: string;
-  steps?: Array<{ title: string; body: string }>;
-  items?: Array<{ title: string; body: string }>;
+  steps?: Array<{ title: string; text?: string; body?: string }>;
+  items?: Array<{ title: string; text?: string; body?: string }>;
   points?: Array<{ title?: string; text?: string }>;
   faq?: Array<{ question: string; answer: string }>;
   action?: string;
+  /** A comparison table rendered in the layout kit's scroll box. */
+  table?: { head: string[]; rows: string[][] };
+  /** Embeds the real stencil tool (a second, independent instance) below the copy. */
+  tool?: boolean;
+  /** An extra in-page anchor for links that name this section differently. */
+  altId?: string;
 };
 
 type HomeContent = {
@@ -85,9 +91,8 @@ export default function HomePage() {
         </HeroTool>
 
         {content.sections.map((section, index) => {
-          const last = index === content.sections.length - 1;
           const sectionId = section.id === "action" ? `${toolId}-again` : section.id;
-          const closing = last && Boolean(section.action);
+          const closing = Boolean(section.action) && Boolean(actionFor(section.action!));
 
           if (closing) {
             const cta = actionFor(section.action!);
@@ -113,14 +118,15 @@ export default function HomePage() {
               // ink over the mat (axe: #12241f on #14403a, 1.4:1).
               band={false}
             >
+              {section.altId ? <span id={section.altId} aria-hidden="true" /> : null}
               {bodyNode(section)}
-              {section.steps?.length ? <Steps steps={section.steps} /> : null}
+              {section.steps?.length ? <Steps steps={section.steps.map((s) => ({ title: s.title, body: s.body ?? s.text ?? "" }))} /> : null}
               {section.items?.length ? (
                 <Cards>
                   {section.items.map((item) => (
                     <article key={item.title}>
                       <h3>{item.title}</h3>
-                      <p>{inlineBody(item.body)}</p>
+                      <p>{inlineBody(item.body ?? item.text ?? "")}</p>
                     </article>
                   ))}
                 </Cards>
@@ -137,6 +143,37 @@ export default function HomePage() {
                   ))}
                 </ul>
               ) : null}
+              {section.table?.rows?.length ? (
+                <div className="ss-scroll st-compare-scroll" tabIndex={0} role="region" aria-label={section.title}>
+                  <table className="ss-table">
+                    <thead>
+                      <tr>
+                        {section.table.head.map((cell) => (
+                          <th key={cell} scope="col">
+                            {cell}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={rowIndex}>
+                          {row.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th key={cellIndex} scope="row">
+                                {cell}
+                              </th>
+                            ) : (
+                              <td key={cellIndex}>{inlineBody(cell)}</td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {section.tool ? <StencilTool id={`${sectionId}-tool`} ui={ui} sampleOnMount /> : null}
               {section.faq?.length ? (
                 <Faq items={section.faq.map((item) => ({ ...item, key: item.question }))} />
               ) : null}
@@ -152,7 +189,7 @@ export default function HomePage() {
 
         {content.closing ? (
           <Closing
-            id={`${toolId}-again`}
+            id="start-now"
             title={content.closing.title}
             line={content.closing.line}
             action={
