@@ -175,7 +175,7 @@
       },
       "body": [
         "The table is the short version; the reasoning behind it is simple. The threshold decides which pixels are black at all, the line width decides how those pixels read as strokes at print scale, and mirror decides the orientation of everything downstream. Because each stage feeds the next, fix them in that order: settle the threshold first, then the line width, then mirror last.",
-        "The failure column earns its place because most bad first results are one of exactly those four failures. Speckled, dirty output is nearly always threshold too high; a design that looks starved is threshold too low; strokes that vanish are line width too low; a patch of merged black is line width too high. Match your symptom to its row and change one control at a time — two changes at once make it impossible to tell which one helped."
+        "The failure column earns its place because most bad first results are one of exactly those four failures. Speckled, dirty output is nearly always threshold too high; a design that looks starved is threshold too low; strokes that vanish are line width too low; a patch of merged black is line width too high. Match your symptom to its row and change one control at a time — two changes at once make it impossible to tell which one helped. For the full walk-through from choosing an image to cutting, see the [how to make a stencil guide](/how-to-make-a-stencil/)."
       ]
     },
     {

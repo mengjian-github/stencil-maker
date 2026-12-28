@@ -1,0 +1,66 @@
+{
+  "title": "How to Make a Stencil: Step-by-Step Guide (From Image to Cut)",
+  "description": "Turn a photo or logo into a cut-ready stencil in your browser: threshold, invert, bridges and line-art settings, then export SVG or print an actual-size PDF.",
+  "h1": "How to Make a Stencil: From Image to Clean Cut",
+  "heroText": "A stencil is a black-and-white decision: every pixel either gets cut away or stays. This guide walks the full path in the free stencil maker — choosing a source image, cleaning the conversion, bridging the islands, then exporting SVG or an actual-size PDF you can cut or print. Everything runs in your browser; the image is never uploaded.",
+  "ctas": [
+    {
+      "label": "Make a stencil in the free tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Bridge widths and placement",
+      "href": "/stencil-bridges/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "choosing-a-source-image",
+      "title": "Start from a high-contrast image",
+      "body": "The converter traces the picture you give it, so the picture decides most of the result before you touch a control. A logo, line drawing, bold lettering or a photo with a clear subject against a plain background converts cleanly; a low-contrast or busy photo gives the threshold a hard job and the result a speckled look.\n\nPractical preparation, none of it fancy:\n\n- Crop to the shape you actually want to cut — extra background becomes extra material to hold.\n- Prefer an image where the subject is clearly darker (or clearly lighter) than its background. If the subject is lighter, the tool's invert control swaps black and white for you, so either polarity works.\n- PNG, JPEG and WebP all work, up to 25 MB per file. The conversion happens locally in your browser — nothing is uploaded, and there is no sign-up.\n\nDo not pre-process the image into pure black and white yourself. The tool's threshold control does that live, and doing it on the preview means you can move one slider and watch the answer instead of round-tripping files through an editor."
+    },
+    {
+      "id": "step-by-step",
+      "title": "Step by step: from upload to cut-ready file",
+      "body": "Open [the stencil maker](/) and follow the same order every time — the settings feed each other, so settle them top-down:\n\n1. **Drop in your image.** Upload a PNG, JPEG or WebP (up to 25 MB), or start from the built-in word or portrait samples to learn the controls without a file of your own. Everything after this step happens in your browser.\n2. **Set the threshold.** This decides what becomes solid stencil and what stays open. Move it until the shapes read as solid black on white; the preview updates as you go, and the black-coverage figure under the result tells you when you have swung too far.\n3. **Use invert when the polarity is wrong.** If your subject came out as a white hole instead of a black shape, flip it with invert rather than re-editing the source image.\n4. **Clean up with denoise, smoothing and detail.** Denoise removes the speckles a photo background leaves behind — every speckle is a micro-island you would otherwise have to bridge — while smoothing and detail tidy jagged edges. Raise denoise until speckles vanish, then stop.\n5. **Mark cut and keep regions.** Black is cut away, white stays. Use the cut/keep marking to tell the tool which enclosed pieces must stay attached.\n6. **Bridge every island.** The middle of an O, the counters of a B, the triangle of an A: draw a short bridge at each island's narrowest point so it survives the lift. Two bridges per island is enough in almost every craft case. For exact widths per material and placement rules, see the [stencil bridges guide](/stencil-bridges/).\n7. **Export.** SVG for cutting machines and vector work, PNG for a high-resolution raster, or the actual-size PDF for printing — set the cut size in centimetres and the paper size first, and the PDF prints at that real size with a calibration line you can measure to confirm your printer did not scale it.\n\nThe tool's contract is download equals preview: what you see in the result panel is what the exported file contains. If something differs, fix the setting and export again rather than patching the file."
+    },
+    {
+      "id": "bridge-widths-for-islands",
+      "title": "Bridging the enclosed shapes (O, A, B)",
+      "body": "Any enclosed region — the counter of an O, the two counters of a B, the triangle inside an A — is an island: cut the outline without a bridge and it drops out of the stencil the moment you lift it. The fix is a short uncut span from each island to the surrounding frame.\n\nThe width that survives depends on your material: paper tears easily and wants wider spans, machine-cut vinyl and mylar film can go narrower, and spray paint at a distance needs a wider printed break so the bridge still reads as a break. Exact starting ranges per material are in the [stencil bridges guide](/stencil-bridges/) — treat the first cut as the measurement, not the number.\n\nPlacement, briefly, from that same guide: bridge each island at its narrowest point, keep bridges short and few, and place the pair asymmetrically so a round island does not read as a bar through the letter. In the tool, bridging is manual — you draw each bridge on the live preview, so you can judge it on the shape it interrupts — and bridges survive SVG export, so what you drew is what the file contains. If a bridge tears when cut, redraw it wider and export again."
+    },
+    {
+      "id": "cutout-vs-line-art",
+      "title": "Solid cutout or tattoo line-art: which settings",
+      "body": "The tool works in two modes, and the mode decides which controls matter.\n\nFor a **solid cutout** — painting, spray work, signs — you want solid black shapes with islands bridged. Threshold does the heavy lifting; denoise keeps photo backgrounds from speckling; invert fixes polarity; bridges hold the counters. Export SVG for a cutting machine or the actual-size PDF to cut by hand.\n\nFor **tattoo line-art**, switch to line-art mode in [the stencil maker](/). There the outcome is strokes, not fills: line width (set in points at the printed size) decides how the traced lines read — roughly 2–6 pt for lettering and fine line work, 8–12 pt for bold pieces — and the mirror option flips the design so a transfer lands the right way round on skin. Print it on transfer paper straight from the PDF export, again at the actual size you set. Line art with a nonzero island count still needs bridging if it will ever be cut rather than transferred."
+    },
+    {
+      "id": "materials-and-troubleshooting",
+      "title": "Materials, cutting and paint bleed",
+      "body": "The file is half the job; the material and the cut are the other half.\n\n- **Paper and cardstock** are cheapest and fine for one-off use, but tear and soak through quickly. **Mylar or stencil film** costs more, survives reuse and cleaning, and rewards you on anything you will spray more than once.\n- **Blade depth**: set the blade to cut through the stencil material only, not the mat underneath. Score a test corner first; a blade too deep drags and widens every line, a blade too shallow leaves bridges that look cut but hold together.\n- **Adhesion**: spray the back of the stencil with a repositionable stencil adhesive before laying it down, especially on curved or vertical surfaces. A stencil that lifts at an edge is how paint gets where it does not belong.\n- **Paint bleed**: almost always too much paint in one place. Use light coats — mist passes from a distance, drying between each — rather than one wet coat pressed or brushed hard. Brushing drags paint under the edges; spray from far enough that the force does not push paint under the cut.\n\nIf edges still fuzz after light coats, the culprit is usually the surface (texture or dust) or a stencil that was lifted before the last coat had tacked off. And if the printed PDF comes out the wrong physical size, the printer scaled it: reprint at 100% or 'actual size' in the print dialog, and confirm with the calibration line before cutting."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I make a stencil from a photo?",
+      "answer": "Yes — drop the photo into [the stencil maker](/), set the threshold until the subject reads as solid black, and use invert if it comes out the wrong polarity. Photos with a busy or low-contrast background need more denoise, and fine details may need the detail control or a closer crop. The conversion runs entirely in your browser; the photo never leaves your device."
+    },
+    {
+      "question": "How do I stop the middle of letters falling out?",
+      "answer": "Those middles are stencil islands, and they need bridges: short uncut spans from each island to the surrounding frame, drawn by hand on the live preview. Bridge at the island's narrowest point, keep them short and few, and place the pair asymmetrically. The [stencil bridges guide](/stencil-bridges/) gives width ranges per material and worked examples for O, A and B."
+    },
+    {
+      "question": "What file should I export for cutting or printing?",
+      "answer": "SVG for a cutting machine or any vector workflow, PNG when you need a high-resolution raster image, and the actual-size PDF to print and cut by hand — set the cut size in centimetres and paper size first, then confirm the calibration line with a ruler so you know the printer did not scale the page. What you download always matches the preview."
+    },
+    {
+      "question": "Why is paint bleeding under the edges of my stencil?",
+      "answer": "Almost always too much paint applied at once. Use light, misted coats with drying time between them instead of one wet coat, spray from a sensible distance rather than pressing a brush against the cut, and stick the stencil down with a repositionable stencil adhesive so no edge lifts while you paint. Textured or dusty surfaces bleed more than smooth, clean ones."
+    },
+    {
+      "question": "Do I need an account or do I pay to use the tool?",
+      "answer": "No. The stencil maker is free, runs in your browser with no sign-up, and nothing you drop in is uploaded anywhere. You can go from upload to a downloaded SVG, PNG or actual-size PDF without an account."
+    }
+  ]
+}
