@@ -206,7 +206,7 @@ export default function StencilTool({
       setStageKey(null);
 
     } catch {
-      setErrorKey("errorDecode");
+      setErrorKey("errorProcess");
       setState("error");
       setStageKey(null);
     } finally {
@@ -262,6 +262,17 @@ export default function StencilTool({
   const canExport = !!stats && stats.black > 0 && (params.mode !== "lineArt" || convertedAt === pdfW + "/" + pdfH);
   const validSize = [Number(pdfW), Number(pdfH)].every((n) => Number.isFinite(n) && n >= 1 && n <= 200);
 
+  // Action-handler rejection guard: an unhandled promise rejection keeps the
+  // image, the edits and the last preview, shows a visible error and leaves the
+  // free conversion button enabled for an in-place retry.
+  const guard = (p: unknown) => {
+    void Promise.resolve(p).catch(() => {
+      setErrorKey("errorProcess");
+      setStageKey(null);
+      setState("error");
+    });
+  };
+
   // One awaited export path: the download starts only after the file is fully
   // written, failures keep the image, the edits and the last preview, and the
   // error is shown in place with a retry that does not rerun the conversion.
@@ -299,7 +310,7 @@ export default function StencilTool({
     }
   }, [mask, bridges, canExport, validSize, pdfW, pdfH, exportBusy]);
 
-  const notReady = !source || state === "error";
+  const notReady = !source;
 
   return (
     <section id={id === "tool" ? "tool-controls" : id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
@@ -316,7 +327,7 @@ export default function StencilTool({
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
-              pick(e.dataTransfer.files?.[0] ?? null);
+              guard(pick(e.dataTransfer.files?.[0] ?? null));
             }}
           >
             {source ? (
@@ -341,7 +352,7 @@ export default function StencilTool({
                 data-tool-input="image"
                 accept="image/png,image/jpeg,image/webp"
                 className="st-file-input"
-                onChange={(e) => pick(e.target.files?.[0] ?? null)}
+                onChange={(e) => guard(pick(e.target.files?.[0] ?? null))}
               />
               <button
                 type="button"
@@ -357,7 +368,7 @@ export default function StencilTool({
           </div>
 
           <div className="st-quiet-links">
-            <button type="button" className="st-linkbtn" onClick={() => pick(sampleAsFile(), true)} data-shipsite-sample="trigger">
+            <button type="button" className="st-linkbtn" onClick={() => guard(pick(sampleAsFile(), true))} data-shipsite-sample="trigger">
               {ui.trySample}
             </button>
             <button
@@ -458,7 +469,7 @@ export default function StencilTool({
               data-jtbd-action="run"
               disabled={notReady || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => run()}
+              onClick={() => guard(run())}
             >
               {state === "working" ? ui.working : notReady ? ui.notReady : ui.ready}
             </button>
@@ -474,7 +485,7 @@ export default function StencilTool({
           )}
 
           {state === "error" && errorKey && (
-            <p className="st-error" role="alert" data-error={errorKey === "errorSize" ? "size" : errorKey === "errorType" ? "type" : "decode"}>
+            <p className="st-error" role="alert" data-error={errorKey === "errorSize" ? "size" : errorKey === "errorType" ? "type" : errorKey === "errorProcess" ? "process" : "decode"}>
               {errorKey === "errorSize" ? formatMessage(ui.errorSize, { limit: "25 MB" }) : ui[errorKey as "errorType"]}
             </p>
           )}
@@ -538,15 +549,15 @@ export default function StencilTool({
                     <span className="st-size-note" role="status">{validSize ? ui.cutSizeNote + " · " + ui.paperNote : ui.invalidSize}</span>
                   </div>
                   <div className="st-export-buttons">
-                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "png"} onClick={() => runExport("png")}>{ui.exportPng}</button>
-                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "svg"} onClick={() => runExport("svg")}>{ui.exportSvg}</button>
-                    <button type="button" className="st-secondary" disabled={!canExport || !validSize || exportBusy !== null} aria-busy={exportBusy === "pdf"} onClick={() => runExport("pdf")}>{ui.exportPdf}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "png"} onClick={() => guard(runExport("png"))}>{ui.exportPng}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || exportBusy !== null} aria-busy={exportBusy === "svg"} onClick={() => guard(runExport("svg"))}>{ui.exportSvg}</button>
+                    <button type="button" className="st-secondary" disabled={!canExport || !validSize || exportBusy !== null} aria-busy={exportBusy === "pdf"} onClick={() => guard(runExport("pdf"))}>{ui.exportPdf}</button>
                   </div>
                   {exportBusy && <p className="st-size-note" role="status">{ui.exportWorking}</p>}
                   {exportErrorKey && (
                     <p className="st-error" role="alert">
                       {exportErrorKey === "exportErrorEncode" ? ui.exportErrorEncode : ui.exportErrorUnknown}{" "}
-                      <button type="button" className="st-quiet" onClick={() => runExport(lastExportKind.current)}>{ui.exportRetry}</button>
+                      <button type="button" className="st-quiet" onClick={() => guard(runExport(lastExportKind.current))}>{ui.exportRetry}</button>
                     </p>
                   )}
                 </div>

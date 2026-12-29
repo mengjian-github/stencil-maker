@@ -92,6 +92,7 @@ const primary = {
   errorType: "Use a PNG, JPEG or WebP file.",
   errorSize: "This file is over {limit}. Trim it or pick a smaller one.",
   errorDecode: "This image could not be read. Try re-saving it as a PNG or JPEG.",
+  errorProcess: "The stencil could not be cut from this image. Your image, edits and last preview are untouched — press Make stencil to try again.",
   statusIdle: "Waiting for an image — nothing is uploaded, ever.",
   statusReady: "Image ready. Press Make stencil.",
   statusWorking: "Working in your browser — no upload.",

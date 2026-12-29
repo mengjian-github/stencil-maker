@@ -42,7 +42,7 @@
     {
       "id": "bridge-placement",
       "title": "Where to place bridges",
-      "body": "Width decides whether a bridge survives; placement decides whether the letter still reads. Three placement rules cover almost every case, including the O, A and B islands in the tool's built-in word sample.",
+      "body": "Width decides whether a bridge survives; placement decides whether the letter still reads. Three placement rules cover almost every case, including the O, A and B islands in the tool's built-in word sample. Placement depends on clean shapes to begin with — if your source image still has noise or half-open outlines, the [how to make a stencil guide](/how-to-make-a-stencil/) covers the conversion steps that come first.",
       "items": [
         {
           "title": "Bridge each island at its narrowest point",
