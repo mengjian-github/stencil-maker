@@ -1099,7 +1099,79 @@ details.st-details > summary:focus-visible { outline: 3px solid var(--accent); o
 /* One constant shape: the start action keeps the same width, height,
    padding and radius whether it is ready or not (only its contrast
    changes), so the layout never jumps when a file is chosen. */
-.st-actions > .st-primary { min-height: 56px; min-width: 320px; flex: 0 0 auto; }
+.st-actions > .st-primary {
+  min-height: 56px;
+  min-width: 0;
+  width: min(100%, 320px);
+  padding-inline: clamp(12px, 4vw, 30px);
+  white-space: normal;
+  flex: 0 1 auto;
+}
+.st-tool { container-type: inline-size; }
+.st-tool .st-input { padding: clamp(12px, 2cqi, 24px); }
+.st-tool .st-file { min-width: 0; }
+.st-tool .st-filename { min-width: 0; text-align: left; }
+.st-tool .st-file .st-quiet { flex: none; }
+.st-tool .st-slider { min-width: 0; }
+.st-tool .st-slider-row > output { min-width: 4.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.st-tool .st-slider-row > :is(label, output) { white-space: nowrap; }
+.st-tool .st-number, .st-tool .st-sizes input {
+  min-width: 0;
+  width: min(100%, 7rem);
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+}
+.st-tool .st-number { flex: 0 1 6rem; }
+.st-tool .st-linkbtn { min-height: 40px; }
+.st-tool .st-result { margin-top: 24px; }
+.st-tool .st-canvas-host { justify-self: center; max-width: 100%; }
+.st-tool .st-exports { display: grid; gap: 16px; }
+.st-tool .st-modes { display: flex; flex-wrap: wrap; gap: 10px; }
+.st-tool .st-more-body { padding: 14px; background: var(--surface-alt); border-radius: var(--radius-small); }
+.st-tool .st-more-body .st-slider-row { display: grid; grid-template-columns: minmax(0, 1fr) 5em 1em; }
+.st-tool .st-more-body label { white-space: normal; overflow-wrap: normal; }
+.st-tool .st-more-body .st-number { width: 100%; }
+@container (min-width: 810px) {
+  .st-tool .st-input {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 320px;
+    gap: 16px 32px;
+    align-items: center;
+  }
+  .st-input > * { grid-column: 1/-1; }
+  .st-input > * + * { margin-top: 0; }
+  .st-input > .st-quiet-links { grid-column: 1; grid-row: 2; }
+  .st-tool .st-input > .st-size-note { grid-column: 2/-1; grid-row: 2; margin: 0; }
+  .st-input > .st-slider-row { grid-column: 1/3; grid-row: 3; }
+  .st-input > .st-more-body { grid-row: 4; grid-template-columns: max-content 1fr 1fr; align-items: center; gap: 24px; }
+  .st-tool .st-more-body .st-slider-row { grid-template-columns: minmax(0, max-content) 5em 1em; justify-content: end; }
+  .st-input > .st-actions { grid-column: 3; grid-row: 3; }
+  .st-input:has(> .st-more-body) > .st-slider-row { grid-column: 1/-1; }
+  .st-input:has(> .st-more-body) > .st-actions { grid-row: 5; }
+}
+@container (max-width: 520px) {
+  .st-input .st-file {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    width: 100%;
+  }
+  .st-input .st-file .st-quiet { grid-column: 1/-1; justify-self: center; }
+  .st-input .st-drop { padding: 18px 12px; grid-template-columns: minmax(0, 1fr); }
+  .st-input .st-slider-row { gap: 9px; }
+  .st-input .st-quiet-links { margin-top: 6px; gap: 8px 18px; }
+  .st-input .st-size-note { margin-block: 4px 12px; }
+  .st-input .st-actions { justify-content: center; }
+}
+@container (max-width: 340px) {
+  .st-tool .st-more-body { padding: 10px; }
+  .st-actions > .st-primary { font-size: 16px; padding-inline: 8px; }
+  .st-input .st-choose-btn { padding-inline: 14px; }
+}
 .st-input > * + * { margin-top: 12px; }
 .st-quiet-links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 12px; }
 .st-linkbtn {

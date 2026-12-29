@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PARAMS,
   applyBridges,
@@ -292,7 +292,7 @@ export default function StencilTool({
   const notReady = !source || state === "error";
 
   return (
-    <section id={id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
+    <section id={id === "tool" ? "tool-controls" : id} className="st-tool" data-capability="stencil-export" data-operation="file-transform" data-state={state === "empty" ? "success" : state}>
   <div className="st-panel" data-capability="stencil-conversion" data-state={state === "empty" ? "success" : state}>
         {/* input ------------------------------------------------------- */}
         <div className="st-input">
@@ -354,7 +354,7 @@ export default function StencilTool({
               type="button"
               className="st-linkbtn"
               aria-expanded={moreOpen}
-              aria-controls={`${id}-more`}
+              aria-controls={moreOpen ? `${id}-more` : undefined}
               onClick={() => setMoreOpen((o) => !o)}
             >
               {ui.moreOptions}
@@ -369,6 +369,7 @@ export default function StencilTool({
             <input
               id={`${id}-threshold`}
               className="st-slider"
+              style={{ "--fill": `${params.threshold}%` } as CSSProperties}
               type="range"
               data-tool-input="threshold"
               min={0}
