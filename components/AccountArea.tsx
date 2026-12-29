@@ -238,9 +238,17 @@ function ContinueHere({ here, options, googleReady, words }: {
     return () => { controller.abort(); sdk?.cancel(); };
   }, [visible, options.google, googleReady]);
   return <>
-    <button type="button" style={look.signIn} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.signIn}</button>
+    <button type="button" style={look.signIn} onClick={() => {
+      const modal_ = modal.current;
+      if (!modal_) return;
+      // iOS Safari on older releases has no HTMLDialogElement.show(); open it
+      // the plain way so the tap always produces a visible dialog.
+      if (typeof modal_.show === "function") { if (!modal_.open) modal_.show(); } else modal_.setAttribute("open", "");
+      modal_.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true});
+      show(true);
+    }}>{words.signIn}</button>
     <dialog ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}
-      style={{position:"fixed",inset:0,margin:"auto",zIndex:1000,boxShadow:"0 8px 48px #0003",width:"min(23rem,90vw)",padding:"1.4rem",boxSizing:"border-box",border:0,borderRadius:18}}>
+      style={{display:visible?"block":"none",position:"fixed",inset:0,margin:"auto",zIndex:1000,boxShadow:"0 8px 48px #0003",width:"min(23rem,90vw)",maxWidth:"90vw",padding:"1.4rem",boxSizing:"border-box",border:0,borderRadius:18}}>
       <div style={{display:"grid",gap:16}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
           <strong id={title}>{words.signIn}</strong>

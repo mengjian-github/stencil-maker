@@ -101,6 +101,9 @@ function usePhoneMenu(open: boolean, setOpen: (next: boolean) => void, menuId: s
       button.focus({ preventScroll: true });
     };
     const outside = (event: Event) => {
+      // While the account sign-in dialog is open (including when Google's
+      // One Tap iframe takes focus), the menu must not close under it.
+      if (nav.querySelector("dialog[open]")) return;
       if (event.target instanceof Node && !nav.contains(event.target) && !button.contains(event.target)) setOpen(false);
     };
     nav.querySelector("a")?.focus({ preventScroll: true });

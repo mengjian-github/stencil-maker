@@ -63,6 +63,10 @@ export default function StencilTool({
   const [exportErrorKey, setExportErrorKey] = useState<string | null>(null);
   const lastExportKind = useRef<"png" | "svg" | "pdf">("png");
   const gate = useRef(0);
+  // Synchronous locks: a second click in the same frame (before React has
+  // re-rendered with the new busy state) must not start a second run/export.
+  const workingLock = useRef(false);
+  const exportLock = useRef(false);
   const fileUrl = useRef("");
   const regenerate = useRef(false);
   const lineWidth = params.lineWidth;
@@ -161,7 +165,8 @@ export default function StencilTool({
       fileInputRef.current?.focus();
       return;
     }
-    if (state === "working") return;
+    if (state === "working" || workingLock.current) return;
+    workingLock.current = true;
     const epoch = ++gate.current;
     regenerate.current = false;
     setMoving(null);
@@ -204,6 +209,8 @@ export default function StencilTool({
       setErrorKey("errorDecode");
       setState("error");
       setStageKey(null);
+    } finally {
+      workingLock.current = false;
     }
   }, [source, params, state, pdfW, pdfH]);
 
@@ -259,9 +266,10 @@ export default function StencilTool({
   // written, failures keep the image, the edits and the last preview, and the
   // error is shown in place with a retry that does not rerun the conversion.
   const runExport = useCallback(async (kind: "png" | "svg" | "pdf") => {
-    if (!mask || !canExport || exportBusy) return;
+    if (!mask || !canExport || exportBusy || exportLock.current || workingLock.current) return;
     if (kind === "pdf" && !validSize) return;
     const epoch = gate.current;
+    exportLock.current = true;
     lastExportKind.current = kind;
     setExportErrorKey(null);
     setExportBusy(kind);
@@ -286,6 +294,8 @@ export default function StencilTool({
       setExportBusy(null);
       if (epoch !== gate.current) return;
       setExportErrorKey(err && (err as { name?: string }).name === "EncodeError" ? "exportErrorEncode" : "exportErrorUnknown");
+    } finally {
+      exportLock.current = false;
     }
   }, [mask, bridges, canExport, validSize, pdfW, pdfH, exportBusy]);
 
@@ -446,7 +456,7 @@ export default function StencilTool({
           <div className="st-actions">
             <button type="button" className="st-primary"
               data-jtbd-action="run"
-              aria-disabled={notReady || state === "working"}
+              disabled={notReady || state === "working"}
               aria-busy={state === "working"}
               onClick={() => run()}
             >
