@@ -50,6 +50,51 @@ function paymentNotConnected() {
   return apiJson({ error: "payment_not_connected", message: "Payments are not connected on this site yet." }, 503);
 }
 
+// ---- page events intake (owner-accounts.md, "Events") --------------------
+// Pages may report only visitor-side action names. Checkout, purchase and
+// refund outcomes are server-only: the page cannot report them (400), and
+// their server ids are "evs_" + 16 lowercase hex, never "evt_".
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "checkout_expired",
+  "checkout_error", "payment_failed", "purchase", "refund", "paid_task",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_PROP_BLOCKED = /^(?:email|e_mail|phone|tel|name|first_name|last_name|full_name|address|ip|ip_address|message|password|token|secret|sid|session|user_id|customer_id)$/i;
+
+function newEventId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return prefix + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Flat, bounded props only: strings, finite numbers and booleans; no contact fields. */
+function sanitizeEventProps(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  let count = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (count >= 24) break;
+    if (!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(key) || EVENT_PROP_BLOCKED.test(key)) continue;
+    if (typeof value === "string") { out[key] = value.slice(0, 200); count++; }
+    else if (typeof value === "number" && Number.isFinite(value)) { out[key] = value; count++; }
+    else if (typeof value === "boolean") { out[key] = value; count++; }
+  }
+  return count ? out : null;
+}
+
+// Per-isolate burst guard: one visit sends a handful of events, never hundreds.
+const eventRate = new Map();
+function eventRateLimited(visitorKey) {
+  const now = Date.now();
+  if (eventRate.size > 5000) eventRate.clear();
+  const entry = eventRate.get(visitorKey);
+  if (!entry || now - entry.start > 60000) {
+    eventRate.set(visitorKey, { start: now, count: 1 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > 240;
+}
+
 function cookieValue(request, name) {
   const raw = request.headers.get("cookie") || "";
   for (const part of raw.split(";")) {
@@ -66,6 +111,22 @@ function cookieValue(request, name) {
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Base64Url(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  let binary = "";
+  for (const byte of new Uint8Array(digest)) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// Server-only outcome events (checkout_started, checkout_completed, purchase,
+// refund) are written here, straight into shipsite_events with an "evs_" + 16
+// lowercase hex id. Pages can never post these names (400 above).
+function serverEventStatement(db, name, props) {
+  const clean = sanitizeEventProps(props || {});
+  return db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(newEventId("evs_"), name, "/", clean ? JSON.stringify(clean) : null, new Date().toISOString(), null);
 }
 
 function wantsJsonRequest(request) {
@@ -172,6 +233,7 @@ function ensureBillingTables(db) {
         db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS shipsite_payment_events_biz ON shipsite_payment_events(business_key) WHERE business_key IS NOT NULL"),
         db.prepare("CREATE TABLE IF NOT EXISTS shipsite_orders (order_id TEXT PRIMARY KEY, session_id TEXT, payment_intent TEXT, customer_id TEXT, email TEXT, tier TEXT, price_id TEXT, currency TEXT, amount_total INTEGER, livemode INTEGER, status TEXT, updated_at INTEGER NOT NULL)"),
         db.prepare("CREATE TABLE IF NOT EXISTS shipsite_plans (client_ref TEXT PRIMARY KEY, tier TEXT, status TEXT, current_period_end TEXT, updated_at INTEGER)"),
+        db.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)"),
       ]);
     })().catch((error) => { billingReady.delete(db); throw error; });
     billingReady.set(db, pending);
@@ -230,6 +292,22 @@ export async function fulfillStripeEvent(event, env) {
           .bind(String(clientRef), tier, "active", null, now),
       );
     }
+    if (paid) {
+      const amountUsd = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
+      const orderDigest = await sha256Base64Url(sessionId);
+      const versionProps = env.SHIPSITE_EVENT_VERSION ? { site_version_id: String(env.SHIPSITE_EVENT_VERSION) } : {};
+      const testProps = livemode ? {} : { test: true };
+      statements.push(serverEventStatement(db, "checkout_completed", {
+        plan: tier, amount_usd: amountUsd, ...testProps, ...versionProps,
+      }));
+      if (tier && KNOWN_PLAN_IDS.has(tier)) {
+        const offer = typeof obj.metadata?.shipsite_offer === "string" && /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(obj.metadata.shipsite_offer)
+          ? obj.metadata.shipsite_offer : null;
+        statements.push(serverEventStatement(db, "purchase", {
+          plan: tier, ...(offer ? { offer } : {}), amount_usd: amountUsd, provider: "stripe", order_id: orderDigest, ...testProps, ...versionProps,
+        }));
+      }
+    }
   } else if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
     const subId = String(obj.id || "");
     if (!subId) return false;
@@ -254,12 +332,30 @@ export async function fulfillStripeEvent(event, env) {
     if (!businessId) return false;
     businessKey = `refund:${businessId}`;
     const fullRefund = event.type === "charge.refunded" && typeof obj.amount === "number" && obj.amount === obj.amount_refunded;
+    let related = null;
     if (paymentIntent) {
       statements.push(
         db.prepare("UPDATE shipsite_orders SET status=?, updated_at=? WHERE payment_intent=?")
           .bind(fullRefund ? "refunded" : "partially_refunded", now, paymentIntent),
       );
+      related = await db.prepare("SELECT session_id, tier FROM shipsite_orders WHERE payment_intent=? LIMIT 1")
+        .bind(paymentIntent).first().catch(() => null);
     }
+    const refundTier = String(obj.metadata?.shipsite_tier_id || related?.tier || "");
+    const refundCents = event.type === "charge.refunded"
+      ? (typeof obj.amount_refunded === "number" ? obj.amount_refunded : (typeof obj.amount === "number" ? obj.amount : null))
+      : (typeof obj.amount === "number" ? obj.amount : null);
+    const refundOpaque = related?.session_id ? String(related.session_id) : (paymentIntent || String(obj.id || ""));
+    const refundDigest = refundOpaque ? await sha256Base64Url(refundOpaque) : null;
+    const versionProps = env.SHIPSITE_EVENT_VERSION ? { site_version_id: String(env.SHIPSITE_EVENT_VERSION) } : {};
+    statements.push(serverEventStatement(db, "refund", {
+      plan: refundTier,
+      amount_usd: refundCents == null ? null : refundCents / 100,
+      provider: "stripe",
+      order_id: refundDigest,
+      ...(livemode ? {} : { test: true }),
+      ...versionProps,
+    }));
   } else {
     // Unhandled Stripe event types: acknowledge without side effects (the
     // relay's other handlers / future event types stay non-breaking).
@@ -403,15 +499,21 @@ async function handleApi(request, env, ctx) {
       if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
       let body;
       try { body = await request.json(); } catch { return apiJson({ error: "invalid_json" }, 400); }
-      const name = String(body?.name ?? "").slice(0, 80);
-      if (!name) return apiJson({ error: "invalid_event" }, 400);
+      const name = String(body?.name ?? "").trim();
+      if (SERVER_ONLY_EVENT_NAMES.has(name)) return apiJson({ error: "server_only_event" }, 400);
+      if (!EVENT_NAME_RE.test(name)) return apiJson({ error: "invalid_event" }, 400);
+      const visitorKey = (request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "anonymous").slice(0, 80);
+      if (eventRateLimited(visitorKey)) return apiJson({ error: "rate_limited" }, 429);
       if (env.DB) {
         try {
-          const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 4000) : null;
-          await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
-            .bind(name, String(body?.path ?? "").slice(0, 200), props, Date.now()).run();
+          const cleanProps = sanitizeEventProps(body?.props);
+          const props = cleanProps ? JSON.stringify(cleanProps) : null;
+          const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : null;
+          await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+            .bind(newEventId("evt_"), name, String(body?.path ?? "").slice(0, 200), props, new Date().toISOString(), sid).run();
         } catch (error) {
           console.warn("event_store_failed", String(error?.message ?? error).slice(0, 160));
+          return apiJson({ error: "storage_failed" }, 503);
         }
       }
       return apiJson({ ok: true });

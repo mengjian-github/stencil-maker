@@ -1,0 +1,30 @@
+
+ ⛅️ wrangler 4.148.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                                                    Resource                     Mode
+env.DB (stencil-maker-db-preview)                                          D1 Database                  local
+env.ASSETS                                                                 Assets                       local
+env.CF_VERSION_METADATA                                                    Worker Version Metadata      local
+env.NEXT_PUBLIC_SITE_URL ("https://prj-68b57b74-033-stencil-make...")      Environment Variable         local
+env.SHIPSITE_ENVIRONMENT ("preview")                                       Environment Variable         local
+env.SHIPSITE_PROJECT_ID ("prj_68b57b74-033")                               Environment Variable         local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:8799
+[wrangler:info] GET / 200 OK (21ms)
+[wrangler:info] POST /api/_site/events 200 OK (31ms)
+[wrangler:info] POST /api/_site/events 200 OK (10ms)
+[wrangler:info] POST /api/_site/events 200 OK (11ms)
+[wrangler:info] POST /api/_site/events 200 OK (12ms)
+[wrangler:info] POST /api/_site/events 400 Bad Request (5ms)
+[wrangler:info] POST /api/_site/events 400 Bad Request (5ms)
+[wrangler:info] POST /api/_site/events 400 Bad Request (6ms)
+[wrangler:info] POST /api/_site/events 400 Bad Request (5ms)
+⎔ Reloading local server...
+⎔ Local server updated and ready
+[wrangler:info] GET /api/plans 404 Not Found (13ms)
+⎔ Reloading local server...
+⎔ Local server updated and ready
+[wrangler:info] POST /api/_site/events 400 Bad Request (12ms)
+[wrangler:info] POST /api/_site/events 200 OK (14ms)
