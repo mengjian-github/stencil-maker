@@ -541,11 +541,37 @@ export default function StencilTool({
                   {stats.black === 0 && <p role="status">{ui.emptyResultHint}</p>}
                 </div>
                 <div className="st-exports">
-                  <div className="st-sizes">
-                    <label htmlFor={`${id}-w`}>{ui.widthCm}</label>
-                    <input id={`${id}-w`} type="number" min={1} max={200} step="any" value={pdfW} onChange={(e) => setPdfW(e.target.value)} onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }} />
-                    <label htmlFor={`${id}-h`}>{ui.heightCm}</label>
-                    <input id={`${id}-h`} type="number" min={1} max={200} step="any" value={pdfH} onChange={(e) => setPdfH(e.target.value)} onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }} />
+                  <div className="st-sizes" role="group" aria-label={ui.cutSize}>
+                    <label className="st-size-field" htmlFor={`${id}-w`}>
+                      <span className="st-size-label">{ui.widthCm}</span>
+                      <input
+                        id={`${id}-w`}
+                        type="number"
+                        inputMode="decimal"
+                        min={1}
+                        max={200}
+                        step="any"
+                        value={pdfW}
+                        onFocus={(e) => e.currentTarget.select()}
+                        onChange={(e) => setPdfW(e.target.value)}
+                        onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }}
+                      />
+                    </label>
+                    <label className="st-size-field" htmlFor={`${id}-h`}>
+                      <span className="st-size-label">{ui.heightCm}</span>
+                      <input
+                        id={`${id}-h`}
+                        type="number"
+                        inputMode="decimal"
+                        min={1}
+                        max={200}
+                        step="any"
+                        value={pdfH}
+                        onFocus={(e) => e.currentTarget.select()}
+                        onChange={(e) => setPdfH(e.target.value)}
+                        onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }}
+                      />
+                    </label>
                     <span className="st-size-note" role="status">{validSize ? ui.cutSizeNote + " · " + ui.paperNote : ui.invalidSize}</span>
                   </div>
                   <div className="st-export-buttons">
