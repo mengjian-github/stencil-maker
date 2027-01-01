@@ -1,11 +1,11 @@
 {
-  "title": "Stencil Bridges: Width, Placement and How to Add Them",
-  "description": "Stencil bridges explained: why islands fall out, how wide they should be and where to place them — with a worked example that exports SVG and actual-size PDF.",
+  "title": "Stencil Bridges for Letters and Rings | Width and Placement",
+  "description": "Learn how stencil bridges hold letters together. Move a support, add a second one and see how width and print size affect a ring in real PNG exports.",
   "h1": "Stencil Bridges: Why Islands Fall Out and How to Add Them",
-  "heroText": "Cut a stencil of the word BOO and the holes inside the O, B and A want to fall out. Bridges are the thin connections that hold those pieces in place — and placing them well is the difference between a readable stencil and scrap material. This guide covers bridge width, placement and a full worked example you can reproduce in the tool on the home page, ending with SVG and an actual-size PDF.",
+  "heroText": "See how stencil bridges keep loose centres in place. Try moving one support and adding another, then compare the exported gaps before you cut.",
   "ctas": [
     {
-      "label": "Try the worked example in the tool",
+      "label": "Open the stencil maker",
       "href": "/",
       "primary": true
     }
@@ -13,82 +13,78 @@
   "sections": [
     {
       "id": "what-are-stencil-bridges",
-      "title": "What stencil bridges are",
-      "body": "A stencil bridge — sometimes called a tie, connector or stencil island bridge — is a thin strip of the base material you deliberately leave uncut so that an enclosed shape stays attached to the rest of the stencil. In letterforms, those enclosed shapes are called stencil islands: the counter of an O, the two counters of a B, the triangle inside an A, the bowl of a P or R. Cut the outline and every island is a loose disc of paper or mylar sitting in the hole. Lift the stencil and the islands stay on the cutting mat — or worse, fall onto your work surface after the paint has been laid down, smudging the letter they belonged to.\n\nBridges solve this physically, not chemically: you leave two (or three) thin uncut spans between each island and the surrounding frame, and the island rides along with the stencil. The trade-off is visual. Every bridge interrupts the printed shape, leaving a small unpainted gap in the middle of the letter. Good bridging is therefore a balance: enough connection that the island cannot shift or tear free, but short and few enough that the eye still reads the letter without effort. That balance is what the rest of this page is about — width first, then placement, then a complete worked example you can follow in the free stencil maker at [/](/)."
+      "title": "Why the middle of an O falls out",
+      "body": "Stencil bridges are narrow strips of material that join an enclosed piece of a stencil to the rest of the sheet. Imagine a black ring printed on white card. If you remove the entire black band, a white disc drops out. Leave a narrow strip across the band and the disc stays where you drew it. The little blank interruption in the painted ring is the trace of that strip.\n\nYou can see the problem before you touch a sheet of paper. Open the [stencil maker](/) and choose Try a sample. Find the large ring between the S and the M. Follow the white area at its centre towards the outside of the design. The short white passage through the top of the ring is easy to miss until you enlarge the exported image.\n\nThere are two ways to judge stencil bridges. First, ask whether the centre is connected at all. A single path can answer that question. Then ask whether the path will hold a real piece of paper in position while you work. The connected message in the preview answers the first question. You have to test the second with your material.\n\nFor a word like BOO, look inside the B and each O separately. A typical capital B has two enclosed spaces. The Os add another two. A break that holds the top of the B may do nothing for its bottom half. The number of enclosed spaces matters more than the number of letters.\n\nA useful habit is to start at the white border and work inwards. Trace each path with a pencil on a proof. Put a small dot inside any white region you cannot reach without crossing black. Those dots are your list of places to inspect in the preview."
     },
     {
       "id": "bridge-width",
-      "title": "How wide should a bridge be?",
-      "body": "There is no single correct bridge width. The number that matters is simple physics: the bridge has to survive handling — lifting the stencil off the mat, peeling tape, laying paint — without tearing, while staying narrow enough to read as a break rather than a bar across the letter. The right width moves with your material and with how you cut. Use the ranges below as starting points for a test cut, not as rules: cut one stencil, handle it the way you actually will (peel, spray, wipe), and widen or narrow the next attempt based on what tears or what dominates the letter.\n\nThese ranges are commonly cited starting points in craft, sign-painting and cutting-machine practice; treat them as a first attempt to test on your own material, since blade sharpness, material batch and paint pressure all move the result.",
+      "title": "Choose a width at the intended print size",
+      "body": "The width of stencil bridges in the tool is expressed in points. There are 72 points in an inch. A 2 pt strip is about 0.71 mm wide on paper at the intended scale. A 6 pt strip is about 2.12 mm. These are nominal widths. Pixels are discrete, and the printed result also depends on the scale you choose in the print dialog.\n\nWe tested a drawing 640 pixels wide with a dark ring on the left and a fine horizontal line on the right. At a page width of 22.4 cm the top gap in our ring crossed two columns of pixels at the 2 pt setting. We reduced the page dimensions to 11.2 by 7 cm and kept the same drawing and setting. The gap now crossed four columns. At 6 pt on the smaller page it crossed twelve.\n\nWhy did the pixel count double? The same 640 columns now cover half the physical distance. It takes more of them to represent a given strip of paper. This is why copying a pixel measurement from someone else's screenshot can give you the wrong width for your own stencil bridges.\n\nFor a useful comparison, make three proofs at the size you actually intend to use. Leave the support in the same place. Change the width between proofs and label the spare corner of each print. Try lifting the centre and placing it back against the surface. Compare the visible gap with the amount of movement you can tolerate.",
       "items": [
         {
-          "title": "Paper and cardstock, hand-cut with a hobby knife",
-          "body": "Roughly 1–2 mm. Paper is weak and tears easily, so lean towards the wide end if you handle the stencil a lot, and accept you may only get a few uses before a bridge fails."
+          "title": "Start with scrap paper",
+          "body": "Use paper for the first comparison so you can see where an edge bends. Lay each proof over a dark surface. Look for a shadow under the centre of the letter as you lift a corner."
         },
         {
-          "title": "Vinyl, cut on a craft cutting machine",
-          "body": "Roughly 1–1.5 mm. Cutting machines cut cleanly and consistently, so you can go narrower than hand cutting; the limiting factor is weeding — a too-thin bridge can stretch or lift when you pull the excess vinyl."
+          "title": "Check heavier card",
+          "body": "A thick sheet may resist bending but leave a raised edge. Press the proof down lightly near the opening and see whether the centre lies level with the rest of the sheet."
         },
         {
-          "title": "Mylar or stencil film, hand-cut",
-          "body": "Roughly 1.5–3 mm. Film is tougher than paper and survives narrower bridges than a knife would suggest, but a hand-cut span under about 1.5 mm is hard to keep straight. Wider bridges also help when the stencil will be reused many times."
+          "title": "Try the final material",
+          "body": "If you will use a flexible film, test a scrap of that film. A strip that feels strong in paper can stretch when you lift the film from a curved object."
         },
         {
-          "title": "Spray paint at distance (poster-scale stencils)",
-          "body": "Roughly 3–5 mm of visual width in the printed result. Overspray softens small gaps, so a bridge that reads crisply up close disappears entirely in a spray piece; make the printed break wider than you think you need and step back to check."
+          "title": "Keep the chosen width",
+          "body": "Write the setting beside the best proof. Keep its physical dimensions too. You will want both pieces of information if you later make the same pattern for a smaller object."
         }
       ]
     },
     {
       "id": "bridge-placement",
-      "title": "Where to place bridges",
-      "body": "Width decides whether a bridge survives; placement decides whether the letter still reads. Three placement rules cover almost every case, including the O, A and B islands in the tool's built-in word sample. Placement depends on clean shapes to begin with — if your source image still has noise or half-open outlines, the [how to make a stencil guide](/how-to-make-a-stencil/) covers the conversion steps that come first.",
+      "title": "Place a support where the break makes sense",
+      "body": "The shortest route through a dark shape is a useful starting point for stencil bridges. A short link leaves less unsupported paper hanging in the middle of the design. But a support in the wrong place can change the character of a letter. A cut through the leg of an R, for example, can make the letter hard to recognise at a distance.\n\nTry putting a break where the shape already changes direction. Check the result from the distance at which someone will read the sign. A narrow interruption can disappear visually at that distance, while repeated breaks along a row of letters can become a distracting stripe.\n\nTo move an existing support in the tool, select Move beside its number and choose a different black area in the preview. To add another support, finish the move first and then select the next area. After each change, trace the white paths back to the border. Keep a PNG of any arrangement you particularly like before trying the next one.\n\nA large centre can twist around one attachment. Two stencil bridges on different sides may reduce that movement. Decide whether the extra interruption is worth it by trying a proof. On a lightweight card you may prefer two small connections. On a design with very fine lettering you may need to enlarge the letter to make room for even one.",
       "items": [
         {
-          "title": "Bridge each island at its narrowest point",
-          "body": "The inside of an O is an oval, but you never bridge across its widest part — you pick two spots where the island's edge comes closest to the frame, usually roughly opposite each other (top-left and bottom-right is a common pairing). A bridge across the widest span is both longer (more visible) and, in an oval, it sits where the eye most expects continuous curve."
+          "title": "A round badge",
+          "body": "Try the break at the top first. Move it to the bottom and view the design the right way up. Choose the position that draws less attention to the gap."
         },
         {
-          "title": "Keep bridges short",
-          "body": "A bridge only has to cross the gap between island and frame, not span the island. Short bridges interrupt less of the shape. On a B, the two counters sit close to the stem, so bridges from each counter to the stem (or to the nearest outer edge) are naturally short. On an A, the triangle counter almost touches the crossbar and the legs — connect it to whichever surface is nearest rather than reaching across to the far side."
+          "title": "Two openings in a B",
+          "body": "Inspect the upper and lower openings independently. Vary the angle of the two links and check that the middle bar still reads as part of the letter."
         },
         {
-          "title": "Keep bridges few, and place them asymmetrically",
-          "body": "Two bridges hold an island securely in almost every craft case; a third only earns its place on large islands that could still twist. Avoid placing bridges directly opposite each other on a round island — a symmetrical horizontal pair reads as a bar through the letter and makes an O look like a theta. An offset, diagonal pair preserves the roundness of the shape."
+          "title": "A row of numbers",
+          "body": "Compare an 8 with a 6 or a 9. Ask someone to read the row quickly. Move a connection if it hides a curve that distinguishes one number from another."
         },
         {
-          "title": "Intricate shapes: follow the drawing, not a grid",
-          "body": "On detailed artwork — faces, foliage, logos — the islands are irregular and a fixed bridge pattern will fight the drawing. Bridge each enclosed region at whatever point is naturally narrowest, vary the angle from one island to the next so the pattern does not dominate, and accept that a busy stencil will carry more bridges than a letterform; the goal is that no single bridge is wide enough to draw attention."
+          "title": "A long narrow opening",
+          "body": "Try supporting the far end as well as the near end. Look at how much of the printed feature remains visible before you settle on that arrangement."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: adding bridges in the tool",
-      "body": "Everything above is reproducible in the stencil maker on the [home page](/), using only the built-in samples — no upload needed. The tool works in solid cutout mode for this task, and every step below happens in your browser: the image is never sent anywhere.\n\n1. **Load the samples.** Open [/](/), switch to solid cutout mode, and load the built-in word sample — it is chosen because it contains O, B and A islands, exactly the shapes this page describes. Then load the built-in portrait sample to see how bridges behave on a detailed figure rather than letterforms.\n2. **Clean the conversion.** Set the threshold until the shapes read as solid black on white, then raise denoise until the speckles around the edges vanish. Speckles matter here: each tiny black dot is a micro-island the tool would otherwise need its own bridge for.\n3. **Mark cut and keep regions.** Use the cut/keep marking to tell the tool which areas must cut out and which must stay solid. On the word sample, marking the letter strokes as cut and their counters as keep is what isolates the islands in the preview.\n4. **Draw each bridge by hand.** With the islands isolated, draw a short bridge at each island's narrowest point, following the placement rules above — an offset pair on the O, a short span to the stem on each B counter, a connection to the crossbar on the A. You are editing the actual stencil preview, so you can judge each bridge on the shape it interrupts, not on a separate diagram.\n5. **Export and verify.** Export SVG for cutting machines and vector work, and the PDF for printing.\n\n**Check your output before you cut.** Open the downloaded SVG and confirm every bridge you drew is present in the paths — bridges survive SVG export, so what you drew is what the file contains. Print the PDF and confirm it comes out at actual size, using the calibration line printed on the sheet: measure it against a ruler, and if it matches, every other measurement on the sheet is trustworthy too. Finally, compare each downloaded file against the on-screen preview — the tool's contract is download equals preview, so any difference you find is worth checking rather than working around.\n\n**Limitations and troubleshooting.** Bridges you draw are manual — the tool does not auto-generate them for you in this mode, so very complex images mean more drawing. If a bridge looks right in the preview but tears when cut, it was too narrow for your material: go back, redraw it wider, export again. If the PDF calibration line does not measure true, your printer scaled the page — reprint with scaling set to 100% or 'actual size' in the print dialog, not with the file changed. If speckles reappear after denoise, the source contrast is low: raise the threshold before touching denoise again."
+      "title": "A ring you can move, disconnect and restore",
+      "body": "This exercise shows what changes when you move stencil bridges and what stays the same. Start with the built-in sample if you just want to explore the controls. For the figures below we used a separate drawing of a round black band with a two-pixel line to its right. The drawing was 640 by 400 pixels. The exact totals will vary with your artwork.\n\n1. Select your drawing in the [home tool](/). Open More options and choose Solid. Use a threshold of 50% and a bridge width of 2 pt. Make the stencil. The example opened at 22.4 by 14 cm. Keep both measurements fixed for the first experiment.\n2. Download a PNG. On our ring the tool placed a short support near the top. The preview said all regions were connected and counted 44,196 cut pixels. In the saved image we could see a gap two pixels wide through the dark band.\n3. Switch off Keep bridge 1. Look at the centre of the ring. The dark band now forms a complete loop. Our preview reported one island and 44,308 cut pixels. The extra 112 pixels are the space that had held the centre in place.\n4. Choose Undo bridge changes. Download a fresh PNG. On our example the file matched the original byte for byte. Try comparing the top of the ring in your two copies. Check that the white route has returned.\n5. Choose Move 1 and select the bottom of the band. The gap moved from the top to the bottom. The cut count returned to 44,196 even though the design now looked different. A matching count alone cannot confirm the position of a support.\n6. Select the band again near its right edge, away from the lower support. A second connection appeared. The preview showed Keep bridge 1 and Keep bridge 2. We now had 44,084 cut pixels, with a gap below the centre and another at the right.\n7. Save that arrangement before choosing Undo bridge changes again. In this example one press removed the extra support and returned the lower one to its original position at the top. We compared the resulting PNG with the starting file and found them identical.\n\nThe last step is worth remembering. If you liked a manual placement and only wanted to remove the extra support, use the numbered Keep control for that support. The general undo command can put all the suggested stencil bridges back at once.\n\nLook at the separate horizontal line in each export too. In our files the line was still two pixels high and 160 pixels long. Keeping an unrelated detail in the picture makes it easier to notice if you accidentally altered the threshold or changed modes while concentrating on the ring."
     },
     {
       "id": "manual-vs-automatic",
-      "title": "Manual vs automatic bridging",
-      "body": "Some stencil tools place bridges automatically: you set a spacing or a width and the software cuts bridges at regular intervals across every island. It is fast, and on simple, regular shapes it is often good enough. The cost is control — an automatic routine does not know where an oval is narrowest, that a face's eye should stay readable, or that you want this one B left unbridged so you can cut it as a separate piece. On intricate work, automatic bridging regularly lands in the wrong places and you spend your time unpicking its choices.\n\nIn this tool, bridging is manual: you draw each bridge by hand on the live preview, exactly where your placement judgment says it belongs. That costs more of your time on a busy image, and it means the quality of the result depends on the three rules in the placement section above. What you get in exchange is that every bridge is yours — you can make the O's bridges diagonal and the A's bridge to the crossbar, vary them across a portrait, or leave a shape clean. Nothing is placed for you, and nothing is placed badly for you. If speed on simple text matters more than control, an automatic tool may serve; if you are bridging a portrait or a logo you care about, hand placement is the honest cost of a readable result. If you are still at the stage before bridging — choosing an image and working through threshold and cleanup — the [how to make a stencil guide](/how-to-make-a-stencil/) walks through the whole process step by step."
+      "title": "When to keep the suggestion and when to change it",
+      "body": "Automatic stencil bridges give you an arrangement to test. They work particularly well as a first pass on a simple logo where each enclosed space has a short route to the edge. Review every centre even if the preview reports that all regions are connected. A very thin remaining strip may still fold on the first lift.\n\nKeep the suggestion when the subject reads clearly and the proof stays flat. Move a support if the break hides a detail that carries meaning. Add one when a long piece of paper swings out of position. If adding several supports leaves a row of distracting gaps, simplify the original drawing and try again at the same physical size.\n\nConsider a badge with a thin border around a large letter. The border itself can trap a large white area. The letter may also contain a smaller island. Follow the path from the smallest space outwards. If it reaches the inside of the border and stops, the whole inner part can still come loose. Check each level separately before you decide the work is finished.\n\nFor a reusable pattern, keep a record of the width, page size and placement of your stencil bridges. Photograph the first impression and another after a few repeats. If a corner begins to curl, mark the place on your paper proof. You now have a precise location to change when you reopen the source.\n\nWhen you export, use PNG to check the gaps pixel by pixel and SVG to inspect the outlines in your cutting software. For paper, set both PDF dimensions and print at actual size. Measure a known distance in the design. If you need help preserving the aspect ratio, follow the [half-size example](/how-to-make-a-stencil/).\n\nFinish by putting the proof on a surface close in colour to the one you plan to decorate. A white gap on a screen becomes the colour of the underlying surface in the finished impression. That difference can change how conspicuous the stencil bridges look, even when the physical width is exactly right."
     }
   ],
   "faq": [
     {
-      "question": "How wide should a stencil bridge be?",
-      "answer": "Start from the ranges in the width section above: about 1–2 mm for hand-cut paper, 1–1.5 mm for machine-cut vinyl, 1.5–3 mm for hand-cut mylar or stencil film, and 3–5 mm of printed width for spray paint viewed at a distance. All of these are starting points for a test cut on your own material — blade sharpness and handling move the result, so treat the first stencil as the measurement, not the number."
+      "question": "Is a white gap a mistake?",
+      "answer": "Follow it across the dark band. If it connects an enclosed area to the margin, it can hold that part of the sheet in place."
     },
     {
-      "question": "Does every island need a bridge?",
-      "answer": "Every island you intend to keep attached needs one; an unbridged island will come free when you lift the stencil. The exception is deliberate: some stencil makers cut a large island as a separate piece and position it by hand or tape it in place. If you do that, plan the taping before you cut — a loose island found after painting is not a plan."
+      "question": "Why did the count stay the same after a move?",
+      "answer": "Two positions can remove the same number of black pixels in different places. Look at the shape in the exported PNG before deciding which position works best."
     },
     {
-      "question": "Do cutting machines need different bridges than hand cutting?",
-      "answer": "Machine-cut bridges can be narrower, because the blade is more consistent than a knife in a hand. The placement rules are identical — narrowest point, short and few — but check that your machine and material can weed a thin bridge cleanly before going narrow across a whole design; stretching during weeding is the usual failure on vinyl."
-    },
-    {
-      "question": "How does the calibration line check my print?",
-      "answer": "The actual-size PDF prints a line of a stated length on the sheet. Measure it with a ruler after printing: if it matches, the printer did not scale the page, and every dimension in your stencil — bridge widths included — is true to the file. If the line measures short or long, reprint with printer scaling set to 100% rather than adjusting the file."
+      "question": "Can I compare placements later?",
+      "answer": "Save a separate PNG after each change. Use names such as top, bottom and two supports so you can identify each arrangement without reopening the tool."
     }
   ]
 }

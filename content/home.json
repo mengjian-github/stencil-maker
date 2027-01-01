@@ -1,8 +1,8 @@
 {
-  "title": "Stencil Maker – Free Image to Stencil Tool (PNG, SVG, PDF)",
-  "description": "Turn a photo, logo or drawing into a cut-ready stencil in your browser. Free, no sign-up, nothing uploaded. Export PNG, clean SVG or actual-size PDF.",
+  "title": "Stencil Maker for Images, PNG, SVG and PDF",
+  "description": "Use the stencil maker to turn a photo or drawing into a solid cutout or line art. Check small gaps, edit bridges and export PNG, SVG or a sized PDF.",
   "h1": "Stencil Maker",
-  "heroText": "Drop in a PNG, JPEG or WebP — a photo, logo or drawing — and this stencil maker turns it into a cut-ready template. Work in two modes: a solid cutout with bridges that hold the islands inside letters, or printable line-art for tattoo transfer. Export a high-resolution PNG, a clean vector SVG or an actual-size PDF, all without signing up. Nothing is uploaded: the conversion runs entirely in your own browser.",
+  "heroText": "Choose an image or try the sample. Use the stencil maker to prepare a solid shape or trace an outline. Cut away the black areas and keep the white paper.",
   "ctas": [
     {
       "label": "Make a stencil now",
@@ -18,12 +18,12 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How to turn an image into a stencil",
-      "body": "Four steps, and the first three happen on one screen. If a result looks wrong, the [common fixes](#questions) below cover it. Prefer to read the whole process first? The step-by-step [how to make a stencil](/how-to-make-a-stencil/) guide walks from picking a source image to a clean cut.",
+      "title": "How to read your first preview",
+      "body": "Start with an image that has a clear outline and at least one enclosed shape. A ring is useful because you can see at once whether the middle will stay attached. Open [how to make a stencil](/how-to-make-a-stencil/) for a complete first project or use the stencil maker above with the built-in sample.",
       "steps": [
         {
-          "title": "Drop in your image",
-          "body": "Upload a PNG, JPEG or WebP. Transparent backgrounds are kept, so a logo on a clear background comes through as clear.",
+          "title": "Choose a file",
+          "body": "Use a PNG, JPEG or WebP up to 25 MB. Give a dark subject some light space on all sides. If a shadow touches the edge of your subject, remove it in your original artwork before you trace the shape.",
           "image": {
             "src": "/images/slots/home-upload.png",
             "alt": "Stencil maker upload area with a sample image loaded beside its black-and-white result",
@@ -32,242 +32,242 @@
           }
         },
         {
-          "title": "Set the black and the white",
-          "body": "The threshold decides what becomes solid stencil and what stays open; invert swaps them. Denoise, smoothing and detail clean up speckles and jagged edges, and the comparison view updates as you move each control."
+          "title": "Make a first pass",
+          "body": "Keep the threshold at 50% and open More options to check that Solid is selected. Press Make stencil. Read the result from the outside edge in. Imagine lifting out every black area while leaving the white paper on your desk."
         },
         {
-          "title": "Mark cut and keep regions",
-          "body": "Black is cut away, white stays. Where an enclosed piece — the middle of an O or an A — would fall out, add a bridge across it and it stays attached to the sheet. For bridge widths, placement rules and a worked example, see the [stencil bridges guide](/stencil-bridges/)."
+          "title": "Follow a path to the margin",
+          "body": "Look for places where white is surrounded by black. Can you trace a white route from the middle of each letter to the edge of the sheet? The amber marks in the stencil maker show where material will stay. See [stencil bridges](/stencil-bridges/) for a placement exercise."
         },
         {
-          "title": "Export and cut",
-          "body": "Download the file in the format your next step needs: the PDF prints at actual size with a calibration line and page-overlap marks for tiled designs."
+          "title": "Open the download",
+          "body": "Save a PNG and look at it at full resolution. The amber marks become gaps in the black shape. Check a narrow detail as well as the broad outlines. Keep the source and this first export together so you can compare them when you adjust a setting."
         }
       ]
     },
     {
       "id": "two-modes",
       "altId": "stencil-islands",
-      "title": "Two jobs, two modes",
-      "body": "One tool covers both of the tasks people bring to a stencil maker, and the modes are set apart so you never mix them up.",
+      "title": "Choose the shape you want to leave behind",
+      "body": "Think about what you want to see on the finished surface. A broad painted circle with a white centre and two thin outlines of the same circle start from identical artwork. The mode in the stencil maker determines which drawing you get.",
       "items": [
         {
-          "title": "Solid cutout mode",
-          "body": "For signs, spray paint work, wall art and crafts: a black-and-white cutout with bridges holding every island. Cut it by hand, feed it to a cutting machine, or use it as a screen-printing mask."
+          "title": "Solid for filled shapes",
+          "body": "Try this for block lettering, a number on a storage box or a badge on a paper bag. The black part of a ring becomes one broad opening. Any connection you keep across it leaves a small break in the painted circle."
         },
         {
-          "title": "Line-art mode for tattoo transfer",
-          "body": "Tattoo stencil maker mode turns a reference image into clean printable line-art, with line width control and a mirror option so the transfer lands the right way round on skin. Print it on transfer paper straight from the PDF export."
+          "title": "Line art for contours",
+          "body": "Start here for a drawing that you plan to trace. A thick ring has an inside and an outside edge, so expect two outlines. Zoom in where lines run close together and check whether the white space between them is still visible."
         }
       ]
     },
     {
       "id": "know-before-you-start",
-      "title": "Good to know before you start",
-      "body": "This tool is honest about what it does and does not do, because a stencil you already cut is the wrong time to find out.",
+      "title": "Four decisions to make before cutting",
+      "body": "A few minutes with the stencil maker can save a second print. Pick one detail that must survive, such as the opening in a small letter. Use that point to judge every change.",
       "items": [
         {
-          "title": "Pictures with clear edges work best",
-          "body": "High-contrast images — dark shapes on a light ground — convert cleanly. A blurry or busy photo still works, but expect to spend longer on the denoise and threshold controls."
+          "title": "Lettering",
+          "body": "Read the lettering at its intended size. The middle of a small e can close up while an adjacent capital still looks perfect. Give the smaller letters more room in the source if you cannot keep them open."
         },
         {
-          "title": "It makes files, not cuts",
-          "body": "The result is a file you download: PNG, SVG or PDF. It does not drive a cutting machine or a knife directly."
+          "title": "Background",
+          "body": "A faint crease on a photographed sheet may become a cut. Put the original and your export next to each other. Look particularly at the outer corners where shadows are easy to miss."
         },
         {
-          "title": "No pattern generation",
-          "body": "It converts the picture you give it. It does not invent new designs, and it adds no text-to-pattern features."
+          "title": "Orientation",
+          "body": "If the design will be turned over during transfer, include a scrap with a letter on it. Try the same sequence of turns on paper. Prepare a reversed source in your image editor if the test comes out backwards."
         },
         {
-          "title": "Your work stays on your device",
-          "body": "Undo, reset and the before-and-after zoom all run locally. If a result ever looks wrong, tell us through the [contact page](/contact/) form and include the image and the setting you used."
+          "title": "Scale",
+          "body": "Write down the available width and height before entering either number. A small margin around the design makes it easier to hold in place. Leave enough space for that margin when you choose the final size."
         }
       ]
     },
     {
       "id": "free-and-paid",
-      "title": "Free to use, with a paid step up",
-      "body": "The tool, the adjustments and the exports are free and anonymous — no account, and your files are never uploaded. Paid plans exist for people who need larger exports and a higher monthly allowance; the [pricing page](/pricing/) lists what each plan adds."
+      "title": "Files and plans",
+      "body": "You can try the stencil maker without signing in. For a first check, download a PNG or SVG and inspect it before deciding whether you need an additional service. The [pricing page](/pricing/) lists export sizes, allowances and PDF options by plan. An available download button in a particular browser session is a poor way to determine your subscription or future allowance. Check the plan details before committing to a production run."
     },
     {
       "id": "direct-answer",
       "altId": "use-cases",
-      "title": "Photo to tattoo stencil: the direct answer and where it stops",
-      "lead": "Yes — drop a photo into this tattoo stencil maker and you get a printable, cut-ready tattoo line art stencil in seconds, entirely in your browser. What it will not do is draw for you: it traces the picture you give it.",
+      "title": "Turn a photograph into a printable drawing",
+      "lead": "A useful photo for the stencil maker has one obvious subject. Picture a dark leaf lying flat on light paper. Its outline, the gap at the stem and the direction of the main vein give you three landmarks to check after conversion.",
       "body": [
-        "A photo to tattoo stencil conversion answers one question: which lines survive as a tattooable guide? The tool reads your image pixel by pixel, separates dark marks from the light background at the threshold you set, and keeps only the shapes that read as line art at tattoo scale. The result is not a new drawing and not a tattoo design — it is your own picture, reduced to clean, printable lines.",
+        "Begin by looking at the leaf from a distance. If the tip merges into the background at that scale, the tool may join them at the threshold you choose. Cropping away a tabletop or a second leaf gives you fewer competing shapes to inspect.",
         {
-          "title": "Where it works well",
-          "text": "Lettering, simple logos, geometric marks, silhouettes and photos with one clear subject on an even background. These convert almost instantly and need at most a threshold nudge."
+          "title": "First pass",
+          "text": "Use Solid to find out what the silhouette alone can communicate. Save the result while the tip and the stem are both distinct. If the stem disappears before the paper looks clean, improve the lighting on the source."
         },
         {
-          "title": "Where it stops",
-          "text": "Soft-focus backgrounds, heavy colour gradients and busy textures do not become line art on their own; the threshold turns them into noise or erases them. If the subject is not clearly darker than its surroundings, pre-crop the photo or raise the contrast in any editor before you upload. The tool changes tones, never composition."
+          "title": "Second pass",
+          "text": "Switch to Line art, make the stencil again and inspect the main vein. A dark stripe has two edges. If you wanted a single stroke, simplify that stripe in your original drawing and bring the new version into the stencil maker."
         },
         {
-          "title": "Who uses it",
-          "text": "Artists preparing a quick reference stencil from a client's photo, hobbyists turning a sketch into line art, and anyone checking whether a picture carries enough contrast to survive as a tattoo line art stencil before committing to ink."
+          "title": "Transfer check",
+          "text": "For a tattoo design sketch or a paper pattern, try a small print of the most detailed area first. Look at the space between parallel lines. A clean outline at screen size can turn into a dark patch when reduced to a small print."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Editable worked example in line-art mode: source, settings and export, side by side",
-      "lead": "The tool below is loaded with the built-in sample image and a real result you can verify. It is fully live: every setting is a working control, and you can re-run it on your own picture at any point.",
+      "title": "Read the built-in sample and compare your own file",
+      "lead": "The stencil maker below starts with a sample. Look for an S, a large ring and an M above a long horizontal bar. The ring has an enclosed centre. The other shapes give you a quick way to check curves, corners and a straight edge.",
       "tool": true,
       "body": [
-        "Rather than describe a conversion, this section runs one. The embedded instance is the same tool as the one at the top of the page — same converter, same exports, no second engine — pre-loaded with the sample source so you can see a checked input and its real output together. Nothing here is a mocked-up screenshot.",
+        "With the sample in Solid mode at a threshold of 50% and a bridge width of 2 pt, our preview showed 58,369 cut pixels out of 256,000. Your own picture will have a different total. Look at the thin white break at the top of the ring in the downloaded PNG.",
         {
-          "title": "The settings used",
-          "text": "Line-art mode, line width 4 pt, black-and-white threshold near the middle of the range, no mirror (the sample is abstract; mirror it only when you have reversed text or a left/right placement you want flipped)."
+          "title": "A second image",
+          "text": "We also tried a separate 640 by 400 pixel drawing. It had a black ring on the left and a horizontal line just two pixels thick on the right. You can draw something similar to test a detail that matters in your own work."
         },
         {
-          "title": "What to verify in the result",
-          "text": "Three checks. First, the black-coverage figure under the result title: in line-art mode it should be far below half of the total pixels — you are keeping lines, not fills. Second, the island count: line art with a nonzero island count and no bridges added is your cue to visit the bridges guide below, because floating islands will fall out of a cut. Third, the preview: every line in the source should be a continuous dark path in the preview, not dotted."
+          "title": "Two checks",
+          "text": "The stencil maker reported 44,196 cut pixels and all regions connected. The output still contained the two rows of black pixels in the separate line. That tells us the line survived the digital conversion. Its behaviour on paper needs a separate test."
         },
         {
-          "title": "Verification differences you should see",
-          "text": "Move the threshold up a little and the line coverage figure rises while thin lines thicken and begin to merge; move it down and coverage drops while faint lines break apart. That contrast between the two runs is the verification: the number moves with the control, the preview changes accordingly, and the exported file always matches the last preview you saw — not an earlier one."
+          "title": "An experiment",
+          "text": "We turned off Keep bridge 1. The cut count rose to 44,308 and the preview reported one island. The ring now looked complete, but the centre had lost its only support. Undo bridge changes restored the first PNG exactly."
         },
         {
-          "title": "Stated limitations of this example",
-          "text": "The sample is drawn in code, so it converts cleanly; a photograph of a hand or a textured wall will demand threshold and line-width work this example does not demonstrate. The line width you set is in points at the printed size, so the same file printed smaller produces thinner strokes. And exports run locally in your browser — a failed export never overwrites your file, edits or last result."
+          "title": "An alternative",
+          "text": "We then used Line art at 4 pt on the smaller layout described below, with bridge width at 6 pt. The ring became two outlines. The small line became a much heavier stroke. Choose the version that suits the mark you want to leave."
         }
       ]
     },
     {
       "id": "choosing-a-format",
-      "title": "Line width, threshold and mirror: how to choose (with failure comparisons)",
-      "lead": "Three controls decide most of the outcome. Below, each one's working range sits next to the failure it produces when pushed too far — so you can name what went wrong instead of guessing.",
+      "title": "Match an export to the next job",
+      "lead": "The stencil maker offers three file types in the result area. A PNG shows a grid of pixels. An SVG carries paths. A PDF specifies a page size. Each answers a different question about your work.",
       "table": {
         "head": [
-          "Control",
-          "Good range",
-          "Failure when pushed too far",
-          "How to recover"
+          "Format or control",
+          "First check",
+          "Possible problem",
+          "Next step"
         ],
         "rows": [
           [
+            "PNG",
+            "Open at full resolution",
+            "The centre of a letter is loose",
+            "Look for a white route to the border and restore a support."
+          ],
+          [
+            "SVG",
+            "Inspect paths at the imported size",
+            "Two outlines around a broad band",
+            "Try Solid if you want one filled band."
+          ],
+          [
+            "PDF",
+            "Check width and height",
+            "The circle has become an oval",
+            "Scale the two dimensions by the same factor."
+          ],
+          [
             "Line width",
-            "2–6 pt for lettering and fine line work; 8–12 pt for bold walk-in pieces",
-            "Too low: hairline strokes break into dots and vanish when printed. Too high: neighbouring lines merge into a solid patch",
-            "Step by 1 pt and re-check the preview; stop at the widest width that still keeps gaps open"
-          ],
-          [
-            "Black-white threshold",
-            "Near the middle; nudge in steps of 5",
-            "Too high: grey background noise prints as dirty speckle. Too low: mid-tone detail is erased and the design thins out",
-            "Use the coverage figure as a guide: a background-less line art stencil usually sits far below half coverage"
-          ],
-          [
-            "Mirror",
-            "On for text stencils applied to skin (you read the transfer correctly from the other side)",
-            "Left off on lettering: the transfer arrives reversed and the client sees backwards text",
-            "Toggle mirror in More options and re-run; the preview flips with it, so check any text after flipping"
-          ],
-          [
-            "Cut size (cm)",
-            "Match the real placement size before export",
-            "Exporting at the default size and printing at fit-to-page: the printed stencil is the wrong physical size",
-            "Type width and height in centimetres, then print the PDF at 100% scale — see the printing section below"
+            "Look at neighbouring strokes",
+            "Narrow gaps have closed",
+            "Reduce line width and make the stencil again."
           ]
         ]
       },
       "body": [
-        "The table is the short version; the reasoning behind it is simple. The threshold decides which pixels are black at all, the line width decides how those pixels read as strokes at print scale, and mirror decides the orientation of everything downstream. Because each stage feeds the next, fix them in that order: settle the threshold first, then the line width, then mirror last.",
-        "The failure column earns its place because most bad first results are one of exactly those four failures. Speckled, dirty output is nearly always threshold too high; a design that looks starved is threshold too low; strokes that vanish are line width too low; a patch of merged black is line width too high. Match your symptom to its row and change one control at a time — two changes at once make it impossible to tell which one helped. For the full walk-through from choosing an image to cutting, see the [how to make a stencil guide](/how-to-make-a-stencil/)."
+        "For an inspection copy, use PNG and zoom in on an awkward corner. For a cutting program, open the SVG in that program and inspect the paths before sending a job. In our example the SVG kept a 640 by 400 viewBox. Check the imported physical dimensions separately.",
+        "For a paper template, use the PDF. Choose your dimensions in the stencil maker before downloading. Open the file in a PDF viewer and look at the page properties. You can check the proportions without using any paper."
       ]
     },
     {
       "id": "print-and-transfer",
-      "title": "Printing an actual-size PDF and testing transfer paper",
-      "lead": "The PDF export writes the exact centimetre size you set into the page. The remaining risk is the printer's own habits, so test before you trust it.",
+      "title": "Set a size and check the print",
+      "lead": "The width and height boxes in the stencil maker work independently. This matters even for a very small change. The easiest way to see the effect is to start with a circle and check whether it stays round.",
       "steps": [
         {
-          "title": "Set the real size",
-          "text": "In the result panel, type the placement width and height in centimetres. The tool converts the stencil at exactly that size, and the PDF is built in points so one centimetre in the tool is one centimetre on paper."
+          "title": "Save the starting dimensions",
+          "text": "Write down both numbers with their units. If you need to return to the original shape, you will have a reliable reference even after several experiments."
         },
         {
-          "title": "Download the PDF",
-          "text": "Use the actual-size PDF export. The file carries the stencil at the size you set, laid out for the paper size you selected."
+          "title": "Choose one scale factor",
+          "text": "Divide the width you want by the starting width. Our 11.2 divided by 22.4 gave one half. Multiply the starting height by the same factor to get 7 cm."
         },
         {
-          "title": "Print at 100% scale",
-          "text": "In the print dialog, choose Actual size or 100% — never Fit to page, which silently rescales the drawing and breaks the size you set."
+          "title": "Enter both values",
+          "text": "Set width to 11.2 and height to 7. If you are using Line art, press Make stencil again after a size change. Wait for the updated result before you export."
         },
         {
-          "title": "Check against a standard sheet",
-          "text": "A4 paper is 210 mm × 297 mm under ISO 216, so a known-size reference is always at hand: print the file and measure any straight run of the stencil with a ruler against the size you typed."
+          "title": "Inspect the bridge",
+          "text": "The stencil maker uses the physical dimensions when drawing the support. In our smaller Solid version the same 2 pt support took up four pixels across the ring instead of two. Check nearby detail again."
         },
         {
-          "title": "Test on transfer paper",
-          "text": "Print one copy on ordinary paper first to check darkness and line width, then print on thermal transfer or hectograph paper with the same settings."
+          "title": "Verify the page",
+          "text": "Open the PDF and check for a page measuring 112 by 70 mm in this example. Choose paper with enough printable space. Select actual size or 100% in the print dialog and check the orientation."
         },
         {
-          "title": "Transfer and inspect",
-          "text": "Apply to practice skin or the test surface, lift a corner, and inspect for broken lines and merged areas before touching real work."
+          "title": "Measure a proof",
+          "text": "Compare a known distance in the design with the same distance on paper. Allow for blank margins inside the image. The width of the printed ring alone will be less than the full width of the page."
         }
       ],
       "body": [
-        "If the measured print differs from the size you set, the cause is almost always the printer driver's scaling option rather than the file — the PDF itself stores exact dimensions, so a print at 100% cannot drift. Keep one measured test print taped inside your workstation as the permanent reference for that printer."
+        "Our ring drawing opened at 22.4 by 14 cm. When we changed only the width to 11.2, the PDF became 11.2 by 14 cm. The circle would appear tall and narrow. Here is how we prepared a half-size version instead."
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Troubleshooting: lost detail, broken lines and dirty backgrounds",
-      "lead": "Six symptoms cover nearly every bad result this tool produces, and each has one cause worth checking first.",
-      "body": "Photo to tattoo stencil results fail in the same handful of ways. Match what you see in the preview to the symptom below, change one setting at a time, and re-check the cut lines before you print.",
+      "title": "When a result looks wrong",
+      "lead": "Before changing several controls, save the result you have and choose a single problem to solve. Return to the same part of the image after each pass in the stencil maker.",
+      "body": "Keep your original drawing available. If a change makes the picture harder to read, start again with the file and settings that gave you the clearest outline.",
       "items": [
         {
-          "title": "Detail is gone",
-          "text": "The threshold is set too low for a low-contrast photo. Raise it in steps of 5 and watch faint lines reappear in the preview; stop before background texture starts to show."
+          "title": "The stroke has vanished",
+          "text": "Compare the source at full size with a PNG export. If a line is barely visible in the source, thicken it there and try the conversion again."
         },
         {
-          "title": "Lines break into dots",
-          "text": "The line width is too low for the print size, or the threshold is grazing the line's grey edge. Raise the width 1 pt at a time, or lift the threshold slightly so the whole stroke falls inside the black range."
+          "title": "A shadow became a shape",
+          "text": "Nudge the threshold down and run the conversion. Check that the shadow has cleared without losing the lightest part of the subject. An evenly lit source can give you more room to adjust."
         },
         {
-          "title": "The background prints dirty",
-          "text": "Speckle means the threshold is admitting background pixels. Lower the threshold until the preview background is clean, or clean the photo — crop, crop, brighten the background — before uploading."
+          "title": "The middle is loose",
+          "text": "Find the white area that has no path to the edge. Select a black area between it and the surrounding paper to add a support. Follow the white path again in the exported file."
         },
         {
-          "title": "Letters read backwards after transfer",
-          "text": "Mirror was left off. Switch it on in More options and re-run; text in the preview will flip, which is correct for skin."
+          "title": "The support is too obvious",
+          "text": "Use Move beside the bridge, then choose another position on the preview. Try a place where the eye expects a break, such as the end of a curve."
         },
         {
-          "title": "Islands keep falling out of the cut",
-          "text": "In solid mode every enclosed shape needs a bridge. See the bridge guide below, or switch to line-art mode where strokes connect naturally."
+          "title": "The download is unavailable",
+          "text": "Check whether you changed the size in Line art. In our test the PDF control became unavailable after a width change. Making the stencil again restored the download."
         },
         {
-          "title": "The export failed",
-          "text": "Nothing is lost: your file, edits and last result stay on screen, with an in-place retry next to the message. If the message mentions size, reduce the cut size and export again."
+          "title": "The print is stretched",
+          "text": "Compare both PDF dimensions with your starting ratio. If the file has the right shape, check the printer settings for scaling and review the paper preview before trying a second copy."
         }
       ]
     },
     {
       "id": "bridges-guide",
-      "title": "When solid cutting fights you: switching to bridge mode",
-      "lead": "Solid mode cuts whole shapes and holds their insides with bridges; line-art mode keeps strokes open. Knowing which one a design wants saves more time than any setting.",
+      "title": "Keep a usable master",
+      "lead": "When you are happy with the result, keep the source, the export and a short record of your settings. A useful file name includes the design and intended width. A few words about the smallest gap can save another round of trial and error.",
       "points": [
         {
-          "title": "Use solid cutout for",
-          "text": "Block lettering, badges and shapes with a few large islands — cut it as a silhouette, add bridges where the islands sit, and weed the paper."
+          "title": "For a one-off card",
+          "text": "A paper proof lets you judge spacing against the actual card. Lay it in position and read it from the distance at which someone will see it."
         },
         {
-          "title": "Use line-art mode for",
-          "text": "Script, fine illustration and anything that reads as drawn lines: the strokes are already connected paths, so few or no bridges are needed."
+          "title": "For a repeated motif",
+          "text": "Put two copies next to each other. Check the space between repeats as carefully as the stripe or letter itself. Add alignment marks on the spare margin of your paper proof."
         },
         {
-          "title": "Watch the island count",
-          "text": "The result panel reports islands live. In solid mode, every island needs a bridge before cutting; the count dropping as you add bridges is your progress meter."
+          "title": "For a reusable sheet",
+          "text": "Test a small area on the intended material. A connection that survives one lift may curl when you move the sheet to the next position."
         },
         {
-          "title": "Go deeper",
-          "text": "The full stencil bridges guide on this site — /stencil-bridges/ — walks through bridge placement, width and real cut tests; both it and the controls it describes link straight back to the tool above."
+          "title": "For a change of size",
+          "text": "Return to the stencil maker with your original artwork. Rebuild the new size and check the smallest connections again before replacing a file you already know works."
         }
       ],
       "body": [
-        "Switching modes is one click in More options, and the tool re-runs from your original image — the mode never edits your file, only the interpretation. If a design sits between the two jobs (lettering with a solid banner, for example), convert it in both modes and judge which preview weeds more cleanly; that judgement, made once per design, is the whole decision."
+        "Before leaving the stencil maker, open the downloaded file once more. Imagine the order in which you will lift out the pieces. Leave room around the outside of the design and avoid cutting through the narrow strips you decided to keep."
       ]
     }
   ],
@@ -278,23 +278,27 @@
     },
     {
       "question": "What kind of picture works best?",
-      "answer": "Dark shapes on a light background, with edges you can trace with your eye. Logos and lettering convert almost instantly. Portraits and pet photos convert too, but plan to spend a minute on the threshold, denoise and detail controls to get a cuttable result."
+      "answer": "Dark shapes on a light background, with edges you can trace with your eye. Check the smallest mark in your export before deciding on a threshold."
     },
     {
       "question": "Can I use it on a phone or tablet?",
-      "answer": "Yes. The layout adapts down to a 320-pixel screen, the comparison view stays usable, and the main actions are reachable by keyboard on a desktop. Files save straight to your device from the browser, so nothing else is needed on mobile."
+      "answer": "Yes. Save a PNG in your mobile browser and enlarge it in your photo viewer to check the narrowest gap."
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "Bigger export sizes, more exports per month and, on the higher tier, actual-size PDF printing. The free tool already does the full conversion, so a plan only matters when you outgrow the free allowance. Plan details and prices are on the [pricing page](/pricing/), and refund terms are on the [refund page](/refund/)."
+      "answer": "See the [pricing page](/pricing/) for larger export sizes, monthly allowances and PDF features. Verify the plan you need there before paying."
     },
     {
       "question": "Do I need to install anything?",
       "answer": "No. This is a browser tool: open the page, drop in an image and work. There is no app, no extension and no account, and the same address works on your next visit, so it is worth bookmarking for the next project."
     },
     {
-      "question": "How many bridges should a letter have?",
-      "answer": "As few as hold it. A wide counter like an O usually needs one; a narrow one like an e can hold with one thin bridge placed off-centre. Two is common on wide serif letters. Cut a test in paper first: a bridge that looks heavy on screen is easy to thin, but one that fails mid-cut wastes the sheet."
+      "question": "What can I try without a file?",
+      "answer": "Choose Try a sample and make a stencil. Look at the large ring between the two letters and check the gap at the top of the ring."
+    },
+    {
+      "question": "Which download should I use first?",
+      "answer": "Try PNG for a visual check, SVG for inspecting paths in cutting software and PDF for setting a physical page size. Check the pricing page for plan details."
     }
   ],
   "schema": {

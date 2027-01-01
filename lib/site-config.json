@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Stencil Maker – Free Image to Stencil Tool (PNG, SVG, PDF)",
-      "description": "Turn a photo, logo or drawing into a cut-ready stencil in your browser. Free, no sign-up, nothing uploaded. Export PNG, clean SVG or actual-size PDF.",
+      "title": "Stencil Maker for Images, PNG, SVG and PDF",
+      "description": "Use the stencil maker to turn a photo or drawing into a solid cutout or line art. Check small gaps, edit bridges and export PNG, SVG or a sized PDF.",
       "index": true,
       "canonical": "/",
       "navLabel": "Stencil Maker",
@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:fae3eccca57d34837c088b734cb517d3c2d8ac530f5497d1f60cb1ed28872ac7",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -214,22 +214,22 @@
       "path": "/stencil-bridges/",
       "contentKey": "stencil-bridges",
       "role": "guide",
-      "title": "Stencil Bridges: Width, Placement and How to Add Them",
-      "description": "Stencil bridges explained: why islands fall out, how wide they should be and where to place them — with a worked example that exports SVG and actual-size PDF.",
+      "title": "Stencil Bridges for Letters and Rings | Width and Placement",
+      "description": "Learn how stencil bridges hold letters together. Move a support, add a second one and see how width and print size affect a ring in real PNG exports.",
       "index": true,
       "navLabel": "Stencil bridges",
-      "lastModified": "2026-12-27",
+      "lastModified": "2026-12-30",
       "canonical": "/stencil-bridges/"
     },
     {
       "path": "/how-to-make-a-stencil/",
       "contentKey": "how-to-make-a-stencil",
       "role": "guide",
-      "title": "How to Make a Stencil: Step-by-Step Guide (From Image to Cut)",
-      "description": "Turn a photo or logo into a cut-ready stencil in your browser: threshold, invert, bridges and line-art settings, then export SVG or print an actual-size PDF.",
+      "title": "How to Make a Stencil From an Image and Print It to Scale",
+      "description": "Learn how to make a stencil from an image. Follow a ring and line test, keep letter centres attached and check both PDF dimensions before you print.",
       "index": true,
       "navLabel": "How to make a stencil",
-      "lastModified": "2026-12-28",
+      "lastModified": "2026-12-30",
       "canonical": "/how-to-make-a-stencil/"
     }
   ],
