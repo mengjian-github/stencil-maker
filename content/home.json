@@ -175,7 +175,7 @@
       },
       "body": [
         "For an inspection copy, use PNG and zoom in on an awkward corner. For a cutting program, open the SVG in that program and inspect the paths before sending a job. In our example the SVG kept a 640 by 400 viewBox. Check the imported physical dimensions separately.",
-        "For a paper template, use the PDF. Choose your dimensions in the stencil maker before downloading. Open the file in a PDF viewer and look at the page properties. You can check the proportions without using any paper."
+        "For a paper template, use the PDF. Choose your dimensions in the stencil maker before downloading. Open the file in a PDF viewer and look at the page properties. You can check the proportions without using any paper. If your design is larger than a single sheet, follow the guide to [print an image on multiple pages](/print-image-on-multiple-pages/) and tile it across A4 or US Letter."
       ]
     },
     {
