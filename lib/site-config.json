@@ -231,6 +231,16 @@
       "navLabel": "How to make a stencil",
       "lastModified": "2026-12-30",
       "canonical": "/how-to-make-a-stencil/"
+    },
+    {
+      "path": "/print-image-on-multiple-pages/",
+      "contentKey": "print-image-on-multiple-pages",
+      "role": "guide",
+      "title": "How to print image on multiple pages (A4 and Letter tiling)",
+      "description": "Print image on multiple pages: export an actual-size PDF, tile it in Acrobat Poster at 100% with 10 mm overlap, then trim and join A4 or US Letter sheets.",
+      "index": true,
+      "navLabel": "Print image on multiple pages",
+      "canonical": "/print-image-on-multiple-pages/"
     }
   ],
   "nav": [
