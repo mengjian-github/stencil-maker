@@ -1,0 +1,96 @@
+{
+  "title": "How to print image on multiple pages (A4 and Letter tiling)",
+  "description": "Print image on multiple pages: export an actual-size PDF, tile it in Acrobat Poster at 100% with 10 mm overlap, then trim and join A4 or US Letter sheets.",
+  "h1": "How to print image on multiple pages and assemble the template",
+  "heroText": "To print image on multiple pages, size the PDF once, split it into A4 or US Letter tiles with a measured overlap, then trim one side of each seam and join the grid. Every number below can be recomputed for your own artwork.",
+  "ctas": [
+    {
+      "label": "Open the stencil maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to make a stencil",
+      "href": "/how-to-make-a-stencil/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "size-and-export-the-pdf",
+      "title": "Preferred path: size the PDF in the tool, then tile it in the print dialog",
+      "body": "When you print image on multiple pages, the physical size of the PDF decides everything that follows. Set the dimensions once in the [stencil maker](/), download the PDF, and let the print dialog cut that page into A4 or US Letter tiles. The tool sizes the page; the print dialog does the tiling. Nothing is rescaled between those two steps, which is what keeps a 60 cm template 60 cm wide after eight sheets are joined.\n\n1. Open the [home tool](/) and choose a PNG, JPEG or WebP file up to 25 MB, or press Try a sample to follow this page with the built-in drawing.\n2. Leave the threshold at 50%, open More options, select Solid and set the bridge width to 2 pt. Press Make stencil and inspect the preview before you size anything.\n3. In the result area, type the finished size in centimetres. Both boxes accept 1 to 200 cm per side. For the worked example below, enter width 60 and height 40. To keep your own artwork's proportions, divide the width you want by the width shown and multiply the height by the same number: our sample opened at 22.4 by 14 cm, and 60 / 22.4 = 2.68, so 14 x 2.68 = 37.5 cm.\n4. Download the PDF from the export row. The browser export writes one page at exactly the size you typed and names it stencil.pdf, so 60 by 40 cm becomes a 600 by 400 mm page. Check that size in your viewer's document properties before printing. A 600 x 400 mm page is larger than any home sheet, so it has to be tiled, never fitted.\n5. Open the PDF in Adobe Acrobat Reader and print it with Poster, as set out in the next section. Keep the scale at 100% (Actual size) and turn off Fit, Shrink oversized pages and any choose-paper-source-by-PDF-page-size option. Fit would squeeze 600 mm of artwork into a 190 mm printable width, about 32% of the intended size.\n6. Print one tile first and measure a feature you know: a 100 mm bar in the artwork must measure 100 mm on paper. Only then print the remaining sheets.\n\nThe overlap, the cut marks and the sheet count all come from the print dialog, not from the export. Write down the two centimetre numbers, the tile scale, the overlap and the paper size beside the PDF. With that record, a second run reproduces the same grid exactly, and a damaged sheet can be replaced without redoing the whole template. If you are still choosing dimensions or checking bridges, work through [how to make a stencil](/how-to-make-a-stencil/) first and come back here to print it large."
+    },
+    {
+      "id": "acrobat-poster-settings",
+      "title": "Adobe Acrobat Poster: tile scale, overlap and a worked 60 x 40 cm example",
+      "body": "Acrobat Reader and Pro both tile a page from the print dialog. The settings below are the ones that decide whether the sheets line up afterwards.\n\n1. Open the exported PDF and choose File > Print.\n2. Under Page Sizing & Handling, select Poster. The preview changes from one sheet to a grid.\n3. Set Tile Scale to 100%. The PDF already carries the physical size, so any other value multiplies the whole template: 110% turns a 600 mm span into 660 mm.\n4. Set Overlap to 0.5 in (12.7 mm) or to 10 mm. The Overlap box uses the measurement unit chosen in Preferences > Units (Edit > Preferences on Windows, Acrobat > Settings on macOS), so switch that preference first if you want to type millimetres. 10 mm is enough for a home inkjet; 12.7 mm gives more room to trim a long seam.\n5. Tick Cut marks and Labels. Cut marks print small registration crosses at the tile corners; labels print the file name and each tile's row and column, so an eight-sheet grid can be reassembled without guessing.\n6. Set the paper size to A4 or US Letter and compare the total sheet count in the preview with the grid you calculated. Eight sheets for the example below. If the dialog offers nine or twelve, your overlap or paper size differs from the calculation.\n7. Print, then leave those settings untouched for any reprint.\n\nWorked example: 60 x 40 cm artwork on A4. The artwork is 600 x 400 mm. A4 is 210 x 297 mm. Assume the printer leaves 10 mm unprintable on every edge, so the printable area is 210 - 20 = 190 mm across and 297 - 20 = 277 mm down. The overlap is 10 mm.\n\nEvery tile after the first adds only its printable span minus the overlap, because that strip is printed twice: 190 - 10 = 180 mm across and 277 - 10 = 267 mm down. So tiles = ceil((span - overlap) / (printable span - overlap)), applied separately to each direction.\n\nAcross: (600 - 10) / (190 - 10) = 590 / 180 = 3.28, rounded up to 4. Down: (400 - 10) / (277 - 10) = 390 / 267 = 1.46, rounded up to 2. The grid is 4 x 2 = 8 sheets.\n\nCheck it by adding the coverage back up. Four columns cover 190 + 3 x 180 = 730 mm, comfortably over the 600 mm needed; three columns would cover only 190 + 2 x 180 = 550 mm and lose a 50 mm strip. Two rows cover 277 + 267 = 544 mm against 400 mm needed; a single 277 mm row cannot.\n\nThe same artwork with 0.5 in overlap gives the same grid: (600 - 12.7) / (190 - 12.7) = 587.3 / 177.3 = 3.31, so 4 columns, and (400 - 12.7) / (277 - 12.7) = 387.3 / 264.3 = 1.47, so 2 rows. On US Letter, 215.9 x 279.4 mm with 6.35 mm margins, the printable area is 203.2 x 266.7 mm and (600 - 12.7) / (203.2 - 12.7) = 3.08 while (400 - 12.7) / (266.7 - 12.7) = 1.52: again 4 x 2 = 8 sheets.\n\nIf you deliberately enlarge the template, do it once with Tile Scale and recompute. At 150% the span becomes 900 x 600 mm, so ceil(890 / 180) = 5 columns and ceil(590 / 267) = 3 rows, or 15 sheets. Record 150% beside the file; that number is now part of the design.\n\nKeep one unit inside one calculation. 1 in = 25.4 mm exactly, so 0.5 in is 12.7 mm and 10 mm is 0.39 in. In inches the example reads 23.62 x 15.75 in of artwork on 8.27 x 11.69 in paper. Millimetres avoid the rounding that appears when 0.39 in is typed for a 10 mm overlap, and they make the tile arithmetic above easy to check with a calculator.\n\nTile Scale must stay identical on every reprint. At 100%, a feature 300 mm from the left edge of the artwork lands 300 mm from the left edge of the assembled grid. Reprint one damaged tile at 105% and that feature lands 315 mm away, a 15 mm mismatch that is wider than the whole overlap you allowed. Scale, overlap, paper size and orientation are one set of settings: change any of them and the new sheet no longer belongs to the old grid."
+    },
+    {
+      "id": "printer-driver-poster",
+      "title": "The printer driver's own poster or page-layout option",
+      "body": "Most consumer printer drivers can tile a page without Acrobat. The option sits in the driver's own properties dialog, not in the application's print preview, and it usually offers fixed square grids rather than a free overlap value.\n\n1. On Windows, choose File > Print, then Printer properties or Preferences. Look on the Page Setup, Layout or Finishing tab for Page Layout or Multi-Page and select Poster Printing. Canon drivers list Poster (2x2, 3x3, 4x4) under Page Layout; Epson drivers put 2x2, 3x3 and 4x4 under Multi-Page with a Print Cutting Guides option; HP drivers label it Tiling or Poster on the Layout or Features tab.\n2. Compare the offered grid with your calculation before printing. A fixed 2x2 enlarges the artwork to fill four sheets, so it changes the scale; a 4x4 grid prints sixteen sheets and wastes the eight you do not need. Our 4 x 2 example is a reason to use Acrobat Poster instead, because most drivers only offer square grids.\n3. Switch on the driver's alignment or cutting guides if it has them, and set its overlap or guide margin to the same value you would use in Acrobat. If the driver offers no overlap at all, treat the sheets as butt joints and expect to lose the unprintable strip at every seam.\n4. If the driver offers borderless A4, the printable span becomes the full 210 x 297 mm and the same formula gives ceil(590 / 200) = 3 columns and ceil(390 / 287) = 2 rows, so 6 sheets instead of 8. Borderless modes often add a small expansion of the image, so measure a known 100 mm feature on the first tile and keep the expansion setting fixed for the whole run.\n5. On macOS, the system print dialog's Layout menu offers Pages per Sheet, which is N-up: it shrinks several document pages onto one sheet, the opposite of poster printing. There is no generic macOS poster setting, so use Acrobat's Poster mode or a poster utility supplied with your printer driver.\n\nPrefer the driver when its fixed grid already matches your calculation, when borderless printing genuinely saves sheets, or when no PDF viewer with Poster mode is installed. Prefer Acrobat when you need an exact overlap in millimetres or inches, cut marks and row-and-column labels, a non-square grid such as 4 x 2, or a specific tile scale you must be able to reproduce months later. Whichever you choose, do not enable both: driver poster printing on top of Acrobat Poster tiles the tiles."
+    },
+    {
+      "id": "trim-align-and-join",
+      "title": "Trim, align and join the tiles",
+      "body": "Assembly is where a correct grid is either kept or lost. Work on a flat surface larger than the finished template and do all the trimming with a metal rule and a sharp knife rather than scissors.\n\n1. Dry-lay the whole grid first, in the order the printed labels give, with every overlap still untrimmed. This shows a missing, duplicated or mis-scaled sheet before anything is cut.\n2. Trim one side of each overlap pair only. On a vertical seam, cut the right-hand overlap strip off the left sheet along the cut marks, then lay that trimmed edge over the untrimmed overlap of the sheet to its right. Two trimmed edges make a butt joint with nothing left to align on; one trimmed and one kept leaves 10 mm of image printed in common.\n3. Align on the cut marks and on image features, never on paper edges. Bring a continuous line or the corner of a letter across the seam into one straight run and check it with a straightedge. Paper edges differ by a millimetre or two between sheets, and trimming changes them again.\n4. Hold each seam with two small pieces of low-tack tape at its ends, re-check the alignment along the whole seam, then tape the full length from the back. Taping from the back keeps adhesive out of the areas you will cut or paint through.\n5. Repeat for the horizontal seams, then measure the assembled grid: 600 mm across, 400 mm down, and one long diagonal. Right overall dimensions with a bowed seam mean a trimming error, not a scale error.\n6. For a template you will reuse, mount the joined sheet on card with a glue stick spread thin from the centre outwards, or with a light spray mount, then weight it flat under books until dry. Trim the outer border only after the mount has dried, or the card will pull the seams apart.\n7. Plan the seams away from narrow supports before you cut. A bridge that crosses a taped seam is the first place a large template tears; see [stencil bridges](/stencil-bridges/) for where supports belong and [how to make a stencil](/how-to-make-a-stencil/) for the cutting order and the first-impression check."
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes and how to fix them",
+      "body": "Almost every failed multi-page print comes from one of six causes. Each has a specific fix, and none of them needs a new design.",
+      "items": [
+        {
+          "title": "A strip of the image is missing at every seam",
+          "body": "The unprintable margin ate it. Butt joints cannot work on a home printer: with 10 mm margins, two sheets placed edge to edge lose 20 mm of artwork at every seam. Set Overlap to 10 mm or 0.5 in (12.7 mm) and trim one side of the pair only, so the strip that the margin removed is printed on the neighbouring sheet."
+        },
+        {
+          "title": "One tile will not line up with its neighbours",
+          "body": "Almost always a different Tile Scale or paper size on a reprint. At 105% on a 600 mm span, features shift by 30 mm, far more than the overlap can absorb. Reprint that sheet at the recorded scale, overlap, paper size and orientation, or reprint the whole grid at one setting."
+        },
+        {
+          "title": "The finished template is much smaller than the size you entered",
+          "body": "Fit to page or Shrink oversized pages was left on. It scales a 600 mm page down to a 190 mm printable width, about 32% of the intended size. Select Poster, set Tile Scale to 100%, and measure a known 100 mm feature on the first tile before printing the rest."
+        },
+        {
+          "title": "Tiles come out mirrored, rotated or on both sides",
+          "body": "Duplex, booklet or rotate settings in the driver. Print single-sided, turn duplex and booklet off, clear any N-up or pages-per-sheet layout, and set orientation to Portrait or Auto without rotation. A sheet printed on the back of another cannot be aligned to the grid."
+        },
+        {
+          "title": "The sheet count changed when you switched paper",
+          "body": "A4 is 210 x 297 mm and US Letter is 215.9 x 279.4 mm: wider but shorter. Recompute rather than reuse the count. A 740 mm span needs ceil(730 / 180) = 5 columns on A4 with 10 mm margins and overlap, but ceil(727.3 / 190.5) = 4 on Letter with 6.35 mm margins and 12.7 mm overlap. Set the same stock in Acrobat and in the driver, and load that stock for the whole run."
+        },
+        {
+          "title": "Edges look soft or stair-stepped at full size",
+          "body": "The source is too small for the size you chose. The converter works on at most about 4 megapixels, so a 60 x 40 cm template carries roughly 2,450 x 1,630 pixels, about 104 dpi. That is fine for bold cut shapes. For fine detail, start from a larger and sharper original, reduce the finished size, or simplify the artwork in Solid mode instead of hunting for a threshold that cannot restore pixels."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many sheets will my image need?",
+      "answer": "Use tiles = ceil((span - overlap) / (printable span - overlap)) in each direction. For 600 x 400 mm artwork on A4 with 10 mm margins and 10 mm overlap that is ceil(590 / 180) = 4 across and ceil(390 / 267) = 2 down, so 8 sheets."
+    },
+    {
+      "question": "Does the tool export the tiles itself?",
+      "answer": "The browser export writes one PDF page at the size you type, from 1 to 200 cm per side. Poster printing in Acrobat or in your printer driver splits that page into A4 or US Letter sheets and adds the overlap, cut marks and labels."
+    },
+    {
+      "question": "How much overlap should I use?",
+      "answer": "10 mm is enough on a home inkjet. 0.5 in (12.7 mm) gives more room to trim and is easier to hold along a long seam. Below about 5 mm, the unprintable margin and small feed errors start to appear as gaps."
+    },
+    {
+      "question": "Can I reprint just one damaged tile?",
+      "answer": "Yes, if the tile scale, overlap, paper size, orientation and driver settings are identical to the first run. Acrobat re-tiles the whole page, so print the run again and keep the sheet you need; a driver with a tile-selection grid can print a single tile directly. Measure a shared feature against its neighbour before taping."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "How to print image on multiple pages (A4 and Letter tiling)",
+    "description": "Print image on multiple pages: export an actual-size PDF, tile it in Acrobat Poster at 100% with 10 mm overlap, then trim and join A4 or US Letter sheets.",
+    "url": "https://stencil-maker.org/print-image-on-multiple-pages/",
+    "inLanguage": "en"
+  }
+}
