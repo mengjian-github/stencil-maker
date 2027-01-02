@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PARAMS,
   applyBridges,
@@ -88,6 +88,14 @@ export default function StencilTool({
   }, [mask, bridges, state]);
   const [dragOver, setDragOver] = useState(false);
 
+  // Per-instance size ids. More than one tool can render in the same document
+  // (the hero tool and the worked-example tool), and the `id` prop alone is not
+  // unique: with a shared id the second result's Width/Height labels point at
+  // the first tool's inputs, so the click scrolls nowhere and reads as dead.
+  const instanceId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const widthInputId = `${id}-${instanceId}-w`;
+  const heightInputId = `${id}-${instanceId}-h`;
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
 
@@ -102,6 +110,10 @@ export default function StencilTool({
     setMoving(null);
     setErrorKey(null);
     setStageKey(null);
+    // A cancelled export must not leave its busy flag behind: the next
+    // stencil's download buttons would stay disabled for the whole session.
+    setExportBusy(null);
+    setExportErrorKey(null);
     setState("idle");
     if (fileInputRef.current) fileInputRef.current.value = "";
   }, []);
@@ -307,6 +319,9 @@ export default function StencilTool({
       setExportErrorKey(err && (err as { name?: string }).name === "EncodeError" ? "exportErrorEncode" : "exportErrorUnknown");
     } finally {
       exportLock.current = false;
+      // Also on the cancelled path (the gate moved while the file was being
+      // written): the export buttons must return to their enabled state.
+      setExportBusy(null);
     }
   }, [mask, bridges, canExport, validSize, pdfW, pdfH, exportBusy]);
 
@@ -542,12 +557,15 @@ export default function StencilTool({
                 </div>
                 <div className="st-exports">
                   <div className="st-sizes" role="group" aria-label={ui.cutSize}>
-                    <label className="st-size-field" htmlFor={`${id}-w`}>
+                    {/* The whole row is the label: clicking the wording or its
+                        unit suffix focuses (and selects) this instance's input. */}
+                    <label className="st-size-field" htmlFor={widthInputId}>
                       <span className="st-size-label">{ui.widthCm}</span>
                       <input
-                        id={`${id}-w`}
+                        id={widthInputId}
                         type="number"
                         inputMode="decimal"
+                        data-tool-input="pdf-width"
                         min={1}
                         max={200}
                         step="any"
@@ -557,12 +575,13 @@ export default function StencilTool({
                         onBlur={() => { if (params.mode === "lineArt" && validSize && convertedAt !== pdfW + "/" + pdfH) update({}); }}
                       />
                     </label>
-                    <label className="st-size-field" htmlFor={`${id}-h`}>
+                    <label className="st-size-field" htmlFor={heightInputId}>
                       <span className="st-size-label">{ui.heightCm}</span>
                       <input
-                        id={`${id}-h`}
+                        id={heightInputId}
                         type="number"
                         inputMode="decimal"
+                        data-tool-input="pdf-height"
                         min={1}
                         max={200}
                         step="any"
